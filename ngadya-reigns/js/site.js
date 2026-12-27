@@ -549,7 +549,7 @@
       if (to) {
         var subject = 'Website enquiry: ' + R.tab + ' (' + (form.elements.name.value || '').trim() + ')';
         var href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-        status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to ' + esc(to) + '. Your enquiry has not been sent until you press send there.</p><p><a class="more" href="' + href + '">Open it again ' + ARROW + '</a></p><details><summary>Show enquiry summary</summary><pre>' + esc(text) + '</pre></details>';
+        status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to the Ngadya Reigns team. Your enquiry has not been sent until you press send there.</p><p><a class="more" href="' + href + '">Open it again ' + ARROW + '</a></p><details><summary>Show enquiry summary</summary><pre>' + esc(text) + '</pre></details>';
         window.location.href = href;
       } else {
         status.innerHTML = '<h3>Preview mode: nothing was sent</h3><p>The form works, but no recipient email address has been set yet. To go live, add one as <code>site.email</code> in <code>js/content.js</code>, or connect a form service.</p><details open><summary>What would have been sent</summary><pre>' + esc(text) + '</pre></details>';
@@ -561,22 +561,16 @@
   /* Footer year */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* Contact details from content.js (shown as placeholders until set) */
-  var site = NR.site || {};
+  /* Contact links: the page shows labels ("Call Harare", "Email us"), and
+     content.js decides where each one points. Only the link target changes. */
+  var siteInfo = NR.site || {};
   $$('[data-site]').forEach(function (el) {
-    var k = el.getAttribute('data-site'), v = site[k];
+    var k = el.getAttribute('data-site'), v = siteInfo[k];
     if (!v) return;
-    if (k === 'email') el.innerHTML = '<a href="mailto:' + esc(v) + '">' + esc(v) + '</a>';
-    else if (k === 'whatsapp') el.innerHTML = '<a href="https://wa.me/' + esc(v.replace(/\D/g, '')) + '" rel="noopener">' + esc((site.phone || '').replace(/\D/g, '') === v.replace(/\D/g, '') ? site.phone : '+' + v.replace(/\D/g, '')) + '</a>';
-    else if (k.indexOf('phone') === 0) el.innerHTML = '<a href="tel:' + esc(v.replace(/[^\d+]/g, '')) + '">' + esc(v) + '</a>';
-    else el.textContent = v;
+    var a = el.tagName === 'A' ? el : el.querySelector('a');
+    if (!a) return;
+    if (k === 'email') a.href = 'mailto:' + v;
+    else if (k === 'whatsapp') a.href = 'https://wa.me/' + v.replace(/\D/g, '');
+    else if (k.indexOf('phone') === 0) a.href = 'tel:' + v.replace(/[^\d+]/g, '');
   });
-  /* Email rows in the menu and on the contact page become links once an address is set */
-  if (site.email) {
-    $$('[data-site-row="email"]').forEach(function (row) {
-      var value = $('.menu__value, .contact-row__value', row);
-      if (value) value.innerHTML = '<a href="mailto:' + esc(site.email) + '">' + esc(site.email) + '</a>';
-      if (!$('svg', row)) row.insertAdjacentHTML('beforeend', DIAG);
-    });
-  }
 })();

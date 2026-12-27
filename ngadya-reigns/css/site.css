@@ -160,6 +160,28 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .menu__contacts small { display: block; font-size: .75rem; color: var(--fg-60); }
 .menu__contacts svg { width: 12px; height: 12px; margin-top: 4px; flex: none; }
 .menu__contacts a:hover .menu__value { color: var(--fg-60); }
+/* Contact icons */
+.ico { display: inline-flex; flex: none; align-items: center; justify-content: center; color: var(--fg); }
+.ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.menu__contacts > * { justify-content: flex-start; align-items: center; }
+.menu__contacts > * > :last-child:not(.ico):not(span) { margin-left: auto; align-self: flex-start; }
+.menu__contacts .ico { width: 32px; height: 32px; border: 1px solid var(--fg-20); border-radius: 50%; }
+.menu__contacts .ico svg { width: 15px; height: 15px; margin: 0; }
+.contact-row { justify-content: flex-start; gap: var(--s-md); }
+.contact-row > div { flex: 1; min-width: 0; }
+.contact-row__value { overflow-wrap: anywhere; }
+.contact-row .ico { width: 48px; height: 48px; margin-top: 4px; border: 1px solid var(--fg-20); border-radius: 50%; }
+.contact-row .ico svg { width: 20px; height: 20px; margin: 0; }
+.contact-row:hover .ico { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.contact-row .ico { transition: background-color .3s var(--ease-out), color .3s var(--ease-out); }
+.contact-aside dt { display: flex; align-items: center; gap: var(--s-xs); }
+.contact-aside dt .ico { color: var(--fg-60); }
+.contact-aside dt .ico svg { width: 15px; height: 15px; }
+.contact-aside dd { overflow-wrap: anywhere; }
+.footer-secondary li.ci { display: flex; align-items: center; gap: var(--s-xs); }
+.footer-secondary li.ci .ico { color: var(--fg-60); }
+.footer-secondary li.ci .ico svg { width: 14px; height: 14px; }
+
 
 /* 7. Links and buttons ----------------------------------------------------- */
 /* Underlined action: the bar fills upward on hover, and the label inverts */
@@ -413,7 +435,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .contact-aside p { max-width: var(--measure-body); }
 @media (min-width: 1024px) { .contact-aside { position: sticky; top: var(--s-xl); align-self: start; } }
 .contact-aside dl { display: grid; margin-top: var(--s-sm); font-size: .875rem; }
-.contact-aside dl > div { display: grid; grid-template-columns: 7em 1fr; gap: var(--s-sm); padding-block: 10px; border-top: 1px solid var(--fg-20); }
+.contact-aside dl > div { display: grid; grid-template-columns: 10.5em 1fr; gap: var(--s-sm); padding-block: 10px; border-top: 1px solid var(--fg-20); }
 .contact-aside dl > div:last-child { border-bottom: 1px solid var(--fg-20); }
 .contact-aside dt { color: var(--fg-60); }
 

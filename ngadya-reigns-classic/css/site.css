@@ -556,6 +556,16 @@ em, .serif-em { font-family: var(--serif); font-style: italic; font-weight: 500;
 .contact-aside dl div { padding: 16px 0; border-bottom: 1px solid var(--line-light); }
 .contact-aside dt { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--mute-ink); margin-bottom: 4px; }
 .contact-aside dd { font-size: 16px; }
+.ico { display: inline-flex; flex: none; align-items: center; justify-content: center; }
+.ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.contact-aside dt { display: flex; align-items: center; gap: 10px; }
+.contact-aside dt .ico { color: var(--bronze); }
+.contact-aside dd { overflow-wrap: anywhere; }
+.footer-top li.ci { display: flex; align-items: center; gap: 10px; }
+.footer-top li.ci .ico { width: 30px; height: 30px; border: 1px solid rgba(198, 168, 117, .35); border-radius: 50%; color: var(--gold); }
+.footer-top li.ci .ico svg { width: 14px; height: 14px; }
+.footer-top li.ci > span:last-child, .footer-top li.ci > a { min-width: 0; overflow-wrap: anywhere; }
+.footer-top li.ci .muted { display: block; font-size: 12px; letter-spacing: .04em; }
 
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line-light); margin-bottom: 40px; }
 .tab {

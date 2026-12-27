@@ -15,7 +15,7 @@ window.NR = {
     name: 'Ngadya Reigns Investments',
     // PLACEHOLDERS: fill these in before launch. While `email` is empty,
     // the contact forms run in preview mode and send nothing.
-    email: '',
+    email: 'ngadyarinvestments@outlook.com',
     phone: '+263 79 100 1926',          // Harare
     phoneCapeTown: '+27 73 820 4035',
     whatsapp: '263791001926',          // international format without +, e.g. '2637xxxxxxxx'

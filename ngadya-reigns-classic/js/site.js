@@ -605,7 +605,7 @@
       if (to) {
         var subject = 'Website enquiry: ' + R.tab + ' (' + (form.elements.name.value || '').trim() + ')';
         var href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-        status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to ' + esc(to) + '. Your enquiry has not been sent until you press send there.</p><p><a class="link-cta" href="' + href + '">Open it again ' + ARROW + '</a></p><details style="margin-top:16px"><summary class="small">Show enquiry summary</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
+        status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to the Ngadya Reigns team. Your enquiry has not been sent until you press send there.</p><p><a class="link-cta" href="' + href + '">Open it again ' + ARROW + '</a></p><details style="margin-top:16px"><summary class="small">Show enquiry summary</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
         window.location.href = href;
       } else {
         status.innerHTML = '<h3>Preview mode: nothing was sent</h3><p>The form works, but no recipient email address has been set yet. To go live, add one as <code>site.email</code> in <code>js/content.js</code>, or connect a form service.</p><details open style="margin-top:16px"><summary class="small">What would have been sent</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
@@ -617,14 +617,16 @@
   /* Footer year */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* Contact details from content.js (shown as placeholders until set) */
+  /* Contact links: the page shows labels ("Call Harare", "Email us"), and
+     content.js decides where each one points. Only the link target changes. */
+  var siteInfo = NR.site || {};
   $$('[data-site]').forEach(function (el) {
-    var k = el.getAttribute('data-site'), v = NR.site && NR.site[k];
-    if (v) {
-      if (k === 'email') el.innerHTML = '<a href="mailto:' + esc(v) + '">' + esc(v) + '</a>';
-      else if (k === 'whatsapp') el.innerHTML = '<a href="https://wa.me/' + esc(v.replace(/\D/g, '')) + '" rel="noopener">' + esc((NR.site.phone || '').replace(/\D/g, '') === v.replace(/\D/g, '') ? NR.site.phone : '+' + v.replace(/\D/g, '')) + '</a>';
-      else if (k.indexOf('phone') === 0) el.innerHTML = '<a href="tel:' + esc(v.replace(/[^\d+]/g, '')) + '">' + esc(v) + '</a>';
-      else el.textContent = v;
-    }
+    var k = el.getAttribute('data-site'), v = siteInfo[k];
+    if (!v) return;
+    var a = el.tagName === 'A' ? el : el.querySelector('a');
+    if (!a) return;
+    if (k === 'email') a.href = 'mailto:' + v;
+    else if (k === 'whatsapp') a.href = 'https://wa.me/' + v.replace(/\D/g, '');
+    else if (k.indexOf('phone') === 0) a.href = 'tel:' + v.replace(/[^\d+]/g, '');
   });
 })();

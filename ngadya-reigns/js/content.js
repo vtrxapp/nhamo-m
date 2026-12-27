@@ -16,7 +16,7 @@ window.NR = {
     // PLACEHOLDERS: fill these in before launch. While `email` is empty,
     // the contact forms run in preview mode and send nothing.
     email: '',
-    phone: '',
+    phone: '+263 79 100 1926',
     whatsapp: '',          // international format without +, e.g. '2637xxxxxxxx'
     address: 'Harare, Zimbabwe'
   },

@@ -208,7 +208,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .row:hover .more, a.more:hover, .duo__item a.more:hover { color: var(--fg); --arrow: 24px; }
 .text-link { text-decoration: underline; text-underline-position: from-font; }
 
-/* 8. Load settle (no scroll effects) --------------------------------------- */
+/* 8. Load settle --------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   .rv { animation: rv-fade-up .75s var(--ease-emph) both; animation-delay: calc(.15s + var(--i, 0) * .1s); }
   .rv-fade { animation: rv-fade .9s var(--ease-emph) both; animation-delay: calc(.15s + var(--i, 0) * .1s); }
@@ -228,6 +228,74 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   }
 }
 @keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* 8b. Logo build, intro and page curtain ------------------------------------ */
+/* Masked words: each word rises out of its own line */
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .16em; margin-bottom: -.16em; }
+.w > span { display: inline-block; }
+.cr-peaks, .cr-band { transform-box: fill-box; }
+.cr-peaks { transform-origin: 50% 100%; }
+.cr-band { transform-origin: 50% 50%; }
+
+@keyframes cr-band { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cr-rise { from { transform: scaleY(0); opacity: 0; } 30% { opacity: 1; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes w-rise { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes nr-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Intro: first page of a session only (class set in <head>); it lifts by itself, no script needed */
+.nr-cover, .curtain { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.nr-intro .nr-cover {
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+    background: var(--ink); color: var(--white); cursor: pointer;
+    animation: intro-lift .85s var(--ease-in-out) 2.15s forwards;
+  }
+  html.nr-intro-out .nr-cover { animation: intro-lift .55s var(--ease-in-out) 0s forwards; }
+  .nr-cover__mark { display: grid; justify-items: center; gap: var(--s-sm); text-align: center; }
+  .nr-cover__mark svg { height: clamp(48px, 6vw, 72px); width: auto; color: var(--gold); margin-bottom: var(--s-xs); overflow: visible; }
+  .nr-cover__name { font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1; letter-spacing: -.03em; }
+  .nr-cover__tag { font-size: .875rem; color: rgb(255 255 255 / .6); }
+  html.nr-intro .nr-cover .cr-band { animation: cr-band .7s var(--ease-emph) .2s both; }
+  html.nr-intro .nr-cover .cr-peaks { animation: cr-rise .8s var(--ease-emph) .55s both; }
+  html.nr-intro .nr-cover .w > span { animation: w-rise .8s var(--ease-emph) both; animation-delay: .9s; }
+  html.nr-intro .nr-cover .w + .w > span { animation-delay: 1s; }
+  html.nr-intro .nr-cover__tag { animation: nr-fade .8s ease 1.35s both; }
+
+  /* After the intro lifts, the header logo builds the same way */
+  html.nr-intro .brand .cr-band { animation: cr-band .6s var(--ease-emph) 2.55s both; }
+  html.nr-intro .brand .cr-peaks { animation: cr-rise .7s var(--ease-emph) 2.75s both; }
+  html.nr-intro .brand .w > span { animation: w-rise .7s var(--ease-emph) 2.85s both; }
+  html.nr-intro .brand .w + .w > span { animation-delay: 2.95s; }
+  html.nr-intro .rv, html.nr-intro .rv-fade { animation-delay: calc(2.6s + var(--i, 0) * .1s); }
+  html.nr-intro .sheen { animation-delay: 3s; }
+
+  /* Page curtain: rises over the page when leaving, lifts off the next page on arrival */
+  .curtain { position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--ink); color: var(--gold); pointer-events: none; }
+  .curtain svg { height: clamp(40px, 4.5vw, 56px); width: auto; overflow: visible; }
+  html.nr-leave .curtain { display: grid; animation: curtain-in .5s var(--ease-in-out) both; pointer-events: auto; }
+  html.nr-leave .curtain .cr-band { animation: cr-band .45s var(--ease-emph) .2s both; }
+  html.nr-leave .curtain .cr-peaks { animation: cr-rise .5s var(--ease-emph) .35s both; }
+  html.nr-arrive .curtain { display: grid; animation: curtain-out .75s var(--ease-in-out) .12s forwards; }
+  html.nr-arrive .curtain svg { animation: nr-fade .3s ease reverse both; }
+  html.nr-arrive .rv, html.nr-arrive .rv-fade { animation-delay: calc(.5s + var(--i, 0) * .1s); }
+  html.nr-arrive .sheen { animation-delay: .9s; }
+
+  /* Content fades up as it comes into view, once */
+  html.js .sr { opacity: 0; translate: 0 28px; transition: opacity .9s var(--ease-emph), translate .9s var(--ease-emph); transition-delay: calc(var(--i, 0) * 90ms); }
+  html.js .sr.is-in { opacity: 1; translate: 0 0; }
+  /* Footer wordmark: the words rise and the crown builds */
+  html.js .footer-mark.sr { opacity: 1; translate: none; }
+  html.js .footer-mark.sr .w > span { transform: translateY(110%); transition: transform 1s var(--ease-emph); }
+  html.js .footer-mark.sr .w + svg + .w > span { transition-delay: .12s; }
+  html.js .footer-mark.sr .cr-band { transform: scaleX(0); transition: transform .7s var(--ease-emph) .1s; }
+  html.js .footer-mark.sr .cr-peaks { transform: scaleY(0); transition: transform .8s var(--ease-emph) .35s; }
+  html.js .footer-mark.sr.is-in .w > span { transform: translateY(0); }
+  html.js .footer-mark.sr.is-in .cr-band { transform: scaleX(1); }
+  html.js .footer-mark.sr.is-in .cr-peaks { transform: scaleY(1); }
+}
+@keyframes intro-lift { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; } }
+@keyframes curtain-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes curtain-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 
 /* 9. Hero (home) ----------------------------------------------------------- */
 .hero { position: relative; background: var(--white); color: var(--ink); padding-top: calc(var(--header-h) + var(--s-xl)); }
@@ -526,5 +594,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 /* 23. Print ----------------------------------------------------------------------------- */
 @media print {
   .site-header, .menu, .particle-media canvas { display: none !important; }
+  .nr-cover, .curtain { display: none !important; }
+  .sr, .sr .w > span, .sr .cr-band, .sr .cr-peaks { opacity: 1 !important; translate: none !important; transform: none !important; }
   .section, .theme-dark { --bg: #fff; --fg: #000; --fg-rgb: 0 0 0; background: #fff !important; color: #000 !important; }
 }

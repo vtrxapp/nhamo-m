@@ -75,7 +75,85 @@
     $$('.brand').forEach(function (b) { b.classList.remove('is-glinting'); void b.getBoundingClientRect(); b.classList.add('is-glinting'); });
   };
   $$('.brand').forEach(function (b) { b.addEventListener('mouseenter', glint); b.addEventListener('focus', glint); });
-  if (!reduceMotion) setTimeout(glint, 700);
+  var html = doc.documentElement;
+  if (!reduceMotion) setTimeout(glint, html.classList.contains('nr-intro') ? 3500 : html.classList.contains('nr-arrive') ? 1000 : 700);
+
+  /* ------------------------------------------------------------------------
+     Intro (first page of a session): a click or any key lifts it early
+     ------------------------------------------------------------------------ */
+  if (html.classList.contains('nr-intro')) {
+    var skipIntro = function () {
+      html.classList.add('nr-intro-out');
+      doc.removeEventListener('keydown', skipIntro);
+    };
+    var introEl = $('.nr-cover');
+    if (introEl) introEl.addEventListener('click', skipIntro);
+    doc.addEventListener('keydown', skipIntro);
+  }
+
+  /* ------------------------------------------------------------------------
+     Page curtain: links to other pages of the site rise a curtain first;
+     the next page lifts it off (classes set in <head>)
+     ------------------------------------------------------------------------ */
+  if (!reduceMotion) {
+    doc.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var url;
+      try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+      if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return; // a jump within this page
+      e.preventDefault();
+      try { sessionStorage.setItem('nr-nav', '1'); } catch (err) {}
+      html.classList.remove('nr-arrive');
+      html.classList.add('nr-leave');
+      setTimeout(function () { location.href = url.href; }, 480);
+      // If the browser stays on this page (blocked or very slow), give the page back
+      setTimeout(function () { html.classList.remove('nr-leave'); }, 6000);
+    });
+    // Back/forward cache: a restored page must not stay covered
+    window.addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('nr-leave', 'nr-arrive', 'nr-intro'); });
+  }
+
+  /* ------------------------------------------------------------------------
+     Content fades up as it comes into view, once
+     ------------------------------------------------------------------------ */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting || en.boundingClientRect.bottom <= 0) reveal(en.target); });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    var pending = [];
+    var reveal = function (el) {
+      var k = pending.indexOf(el); if (k === -1) return;
+      pending.splice(k, 1); revealIO.unobserve(el);
+      el.classList.add('is-in');
+      // Once in, hand the element back its own transitions (hover states and so on)
+      setTimeout(function () { el.classList.remove('sr', 'is-in'); el.style.removeProperty('--i'); }, 2200);
+    };
+    var mark = function (el, i) { el.classList.add('sr'); el.style.setProperty('--i', i); pending.push(el); revealIO.observe(el); };
+    // A fast jump (End key, a link to #leadership) can pass content without it ever being in view:
+    // show anything that is already above the bottom of the screen
+    var sweepQueued = false;
+    window.addEventListener('scroll', function () {
+      if (sweepQueued || !pending.length) return;
+      sweepQueued = true;
+      requestAnimationFrame(function () {
+        sweepQueued = false;
+        pending.slice().forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) reveal(el); });
+      });
+    }, { passive: true });
+    $$('main > section:not(.hero):not(.page-title) > .container').forEach(function (c) {
+      Array.prototype.forEach.call(c.children, function (el, i) {
+        var d = getComputedStyle(el).display;
+        // Lists of cards or columns reveal one item after another
+        if (el.children.length >= 2 && el.children.length <= 12 && /grid|flex/.test(d) && !el.querySelector('canvas, .particle-media')) {
+          Array.prototype.forEach.call(el.children, function (k, j) { mark(k, Math.min(i + j, 6)); });
+        } else mark(el, Math.min(i, 3));
+      });
+    });
+    $$('.footer-tagline, .footer-mark').forEach(function (el) { mark(el, 0); });
+  }
 
   /* ------------------------------------------------------------------------
      Particle images. Each .particle-media holds plain <img> fallbacks; when

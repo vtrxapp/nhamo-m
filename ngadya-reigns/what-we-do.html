@@ -17,13 +17,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var s=sessionStorage;if(!s.getItem('nr-seen'))d.classList.add('nr-intro');else if(s.getItem('nr-nav'))d.classList.add('nr-arrive');s.removeItem('nr-nav');s.setItem('nr-seen','1')}catch(e){}})(document.documentElement)</script>
 </head>
 <body data-page="what">
+<div class="nr-cover" aria-hidden="true"><div class="nr-cover__mark"><svg viewBox="0 0 182 142" aria-hidden="true" focusable="false"><g fill="currentColor"><path class="cr-peaks" d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect class="cr-band" y="124" width="182" height="18"/></g></svg><span class="nr-cover__name"><span class="w"><span>Ngadya</span></span> <span class="w"><span>Reigns</span></span></span><span class="nr-cover__tag">Invest today, reign tomorrow.</span></div></div>
+<div class="curtain" aria-hidden="true"><svg viewBox="0 0 182 142" aria-hidden="true" focusable="false"><g fill="currentColor"><path class="cr-peaks" d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect class="cr-band" y="124" width="182" height="18"/></g></svg></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html" aria-label="Ngadya Reigns Investments, home"><svg viewBox="0 0 182 142" aria-hidden="true" focusable="false"><defs><clipPath id="nr-crown-clip"><path d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect y="124" width="182" height="18"/></clipPath><linearGradient id="nr-crown-glint" x1="0" x2="1"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6DC" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></linearGradient></defs><g fill="currentColor"><path d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect y="124" width="182" height="18"/></g><g clip-path="url(#nr-crown-clip)"><rect class="glint" x="0" y="-30" width="64" height="200" fill="url(#nr-crown-glint)"/></g></svg><span class="brand__name" aria-hidden="true">Ngadya Reigns</span></a>
+    <a class="brand" href="index.html" aria-label="Ngadya Reigns Investments, home"><svg viewBox="0 0 182 142" aria-hidden="true" focusable="false"><defs><clipPath id="nr-crown-clip"><path d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect y="124" width="182" height="18"/></clipPath><linearGradient id="nr-crown-glint" x1="0" x2="1"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6DC" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></linearGradient></defs><g fill="currentColor"><path class="cr-peaks" d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect class="cr-band" y="124" width="182" height="18"/></g><g clip-path="url(#nr-crown-clip)"><rect class="glint" x="0" y="-30" width="64" height="200" fill="url(#nr-crown-glint)"/></g></svg><span class="brand__name" aria-hidden="true"><span class="w"><span>Ngadya</span></span> <span class="w"><span>Reigns</span></span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
     <a class="header-cta" href="contact.html?route=business">Present an opportunity</a>
   </div>
@@ -177,7 +179,7 @@
       <span>Built by <a href="https://zvikolabz.dev" target="_blank" rel="noopener">zvikolabz.dev</a></span>
     </div>
     <p class="footer-tagline">Invest today, reign tomorrow.</p>
-    <div class="footer-mark" aria-hidden="true"><span>Ngadya</span><svg viewBox="0 0 182 142" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect y="124" width="182" height="18"/></svg><span>Reigns</span></div>
+    <div class="footer-mark" aria-hidden="true"><span class="w"><span>Ngadya</span></span><svg viewBox="0 0 182 142" aria-hidden="true" focusable="false"><g fill="currentColor"><path class="cr-peaks" d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect class="cr-band" y="124" width="182" height="18"/></g></svg><span class="w"><span>Reigns</span></span></div>
   </div>
 </footer>
 <script src="js/content.js"></script>

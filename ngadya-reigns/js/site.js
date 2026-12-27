@@ -73,7 +73,7 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.querySelector('.label').textContent = open ? 'Close' : 'Menu';
       menu.setAttribute('aria-hidden', String(!open));
-      if (main) { if (open) main.setAttribute('inert', ''); else main.removeAttribute('inert'); }
+      [main, $('.site-footer')].forEach(function (el) { if (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } });
       if (open) { header.classList.remove('is-hidden'); var f = menu.querySelector('a'); if (f) setTimeout(function () { f.focus(); }, 300); }
     };
     toggle.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
@@ -191,14 +191,15 @@
         '<p>' + esc(s.summary) + '</p><ul class="tags">' + s.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></li>';
     }).join('');
 
-    var current = -1, swapTimer;
+    var current = -1, shown = -1, swapTimer;
     var activate = function (i, fromClick) {
       var btns = $$('.sector-btn', list);
       if (fromClick && i === current && window.innerWidth <= 980) { btns[i].setAttribute('aria-pressed', 'false'); current = -1; return; }
-      if (i === current) return;
+      if (i === current && shown === i) return;
       current = i;
       btns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
       if (!preview || window.innerWidth <= 980) return;
+      shown = i;
       var s = NR.sectors[i], n = pad2(i + 1);
       pPlate.classList.add('is-swapping'); pBody.classList.add('is-swapping');
       clearTimeout(swapTimer);
@@ -226,7 +227,7 @@
     var n = pad2(sectorIndex(o.sector) + 1);
     var href = 'contact.html?route=investor&ref=' + encodeURIComponent(o.ref);
     return '<li class="card" data-reveal>' +
-      '<div class="plate">' + plateHTML({ seed: o.ref + s.id, image: o.image, numeral: n, caption: o.country }) + '</div>' +
+      '<div class="plate">' + plateHTML({ seed: o.ref + s.id, image: o.image, alt: o.alt, credit: o.credit, numeral: n, caption: o.country }) + '</div>' +
       '<div class="card__body">' +
       '<div class="card__meta"><span>' + esc(s.name) + '</span>' + (o.sample ? '<span class="sample-badge">Sample</span>' : '') + '</div>' +
       '<h3 class="card__title">' + esc(o.name) + '</h3>' +
@@ -273,7 +274,7 @@
      ------------------------------------------------------------------------ */
   function insightCard(a) {
     return '<li class="card" data-reveal>' +
-      '<div class="plate">' + plateHTML({ seed: a.id + a.category, image: a.image }) + '</div>' +
+      '<div class="plate">' + plateHTML({ seed: a.id + a.category, image: a.image, alt: a.alt, credit: a.credit }) + '</div>' +
       '<div class="card__body">' +
       '<div class="card__meta"><span>' + esc(a.category) + '</span>' + (a.sample ? '<span class="sample-badge">Sample</span>' : '') + '</div>' +
       '<h3 class="card__title">' + esc(a.title) + '</h3>' +
@@ -289,7 +290,7 @@
     var activeCat = '';
     var renderIns = function () {
       var items = NR.insights.slice();
-      if (feat) items = items.filter(function (a) { return !a.featured; });
+      if (feat && !activeCat) items = items.filter(function (a) { return !a.featured; });
       if (activeCat) items = items.filter(function (a) { return a.category === activeCat; });
       if (insLimit) items = items.slice(0, insLimit);
       insGrid.innerHTML = items.map(insightCard).join('');
@@ -299,7 +300,7 @@
     if (feat) {
       var f = NR.insights.filter(function (a) { return a.featured; })[0];
       if (f) {
-        feat.innerHTML = '<div class="plate mask" data-reveal>' + '<div style="position:absolute;inset:0">' + plateHTML({ seed: f.id + 'feature', variant: 'converge', image: f.image }) + '</div></div>' +
+        feat.innerHTML = '<div class="plate mask" data-reveal>' + '<div style="position:absolute;inset:0">' + plateHTML({ seed: f.id + 'feature', variant: 'converge', image: f.image, alt: f.alt, credit: f.credit }) + '</div></div>' +
           '<div><div class="card__meta" style="justify-content:flex-start;gap:16px"><span>' + esc(f.category) + '</span>' + (f.sample ? '<span class="sample-badge">Sample</span>' : '') + '</div>' +
           '<h2 class="display-3">' + esc(f.title) + '</h2><p class="lead muted">' + esc(f.excerpt) + '</p>' +
           '<p class="small muted" style="margin-top:20px">' + esc(f.date) + ' · ' + esc(f.read) + '</p></div>';
@@ -428,8 +429,8 @@
         fields: COMMON_A.concat([
           { n: 'organisation', l: 'Organisation', t: 'text', opt: true, ac: 'organization' },
           { n: 'investorType', l: 'Investor type', t: 'select', req: true, o: ['Private investor', 'High-net-worth individual', 'Family office', 'Institutional investor', 'Diaspora investor', 'International investment partner', 'Other'] },
-          { n: 'sectors', l: 'Sectors of interest', t: 'chips', o: sectorOptions, full: true },
-          { n: 'geography', l: 'Geographic focus', t: 'select', o: ['Zimbabwe', 'Southern Africa (SADC)', 'Pan-African', 'Open to all'] },
+          { n: 'sectors', l: 'Sectors of interest', t: 'chips', o: sectorOptions, opt: true, full: true },
+          { n: 'geography', l: 'Geographic focus', t: 'select', opt: true, o: ['Zimbabwe', 'Southern Africa (SADC)', 'Pan-African', 'Open to all'] },
           { n: 'ticket', l: 'Indicative ticket size (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 50,000', '50,000 to 250,000', '250,000 to 1 million', '1 million to 5 million', 'Over 5 million'] },
           { n: 'horizon', l: 'Investment horizon', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 2 years', '2 to 5 years', 'Over 5 years'] },
           { n: 'ref', l: 'Opportunity reference', t: 'text', opt: true, hint: 'If you are enquiring about a specific listing.' },
@@ -445,7 +446,7 @@
           { n: 'role', l: 'Your role', t: 'text', opt: true, ac: 'organization-title' },
           { n: 'sector', l: 'Sector', t: 'select', req: true, o: sectorOptions.map(function (s) { return s.l; }).concat(['Other']) },
           { n: 'stage', l: 'Business stage', t: 'select', req: true, o: ['Start-up', 'Early revenue', 'Established', 'Expansion', 'Mature'] },
-          { n: 'seeking', l: 'What are you seeking?', t: 'chips', o: ['Equity partner', 'Debt or finance introduction', 'Strategic partner', 'Joint venture', 'Buyer or exit', 'Advisers'].map(function (x) { return { v: x, l: x }; }), full: true },
+          { n: 'seeking', l: 'What are you seeking?', t: 'chips', o: ['Equity partner', 'Debt or finance introduction', 'Strategic partner', 'Joint venture', 'Buyer or exit', 'Advisers'].map(function (x) { return { v: x, l: x }; }), opt: true, full: true },
           { n: 'amount', l: 'Capital sought (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 50,000', '50,000 to 250,000', '250,000 to 1 million', '1 million to 5 million', 'Over 5 million'] },
           { n: 'website', l: 'Website', t: 'url', opt: true, ac: 'url' },
           { n: 'message', l: 'Describe the business and the opportunity', t: 'textarea', req: true, full: true }
@@ -471,7 +472,7 @@
         fields: COMMON_A.concat([
           { n: 'organisation', l: 'Organisation', t: 'text', req: true, ac: 'organization' },
           { n: 'partnerType', l: 'Partner type', t: 'select', req: true, o: ['Co-investor', 'Financial institution', 'Professional adviser', 'Industry specialist', 'Business development partner', 'Other'] },
-          { n: 'area', l: 'Area of collaboration', t: 'chips', o: sectorOptions, full: true },
+          { n: 'area', l: 'Area of collaboration', t: 'chips', o: sectorOptions, opt: true, full: true },
           { n: 'message', l: 'How would you like to work together?', t: 'textarea', req: true, full: true }
         ])
       }
@@ -545,7 +546,7 @@
     $$('[data-route-link]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var k = a.getAttribute('data-route-link');
-        if (ROUTES[k]) { e.preventDefault(); selectTab(k); $('#enquiry').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+        if (ROUTES[k]) { e.preventDefault(); selectTab(k, true); $('#enquiry').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
       });
     });
 

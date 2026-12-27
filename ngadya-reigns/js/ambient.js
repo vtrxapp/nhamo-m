@@ -171,6 +171,8 @@
   }
 
   /* ------------------------------------------------------- scene switching */
+  var FADE = 1400;
+  function blend(now) { var k = Math.min(1, Math.max(0, (now - cur.start) / FADE)); return k * k * (3 - 2 * k); }
   var cur = null, prev = null, gA = 1, mx = 0, my = 0, tmx = 0, tmy = 0, progress = 0, t0 = performance.now();
   function activeSection() {
     var mid = H * 0.5;
@@ -186,7 +188,17 @@
       progress = a.p;
       if (!cur || cur.el !== a.el) {
         var name = a.el.getAttribute('data-scene');
-        if (!cur || name !== cur.name || a.el._tone !== cur.tone) { prev = cur; cur = { el: a.el, name: name, tone: a.el._tone, start: now }; }
+        if (!cur || name !== cur.name || a.el._tone !== cur.tone) {
+          var next = { el: a.el, name: name, tone: a.el._tone, start: now };
+          var kk = cur ? blend(now) : 1;
+          if (prev && kk < 1) {
+            // Mid-fade: continue from what is on screen instead of jumping.
+            // smoothstep is symmetric, so reversing at raw time r resumes at 1 - r
+            if (prev.name === name && prev.tone === next.tone) { var r = Math.min(1, (now - cur.start) / FADE); next.start = now - (1 - r) * FADE; prev = cur; }
+            else { prev = kk >= 0.5 ? cur : prev; }
+          } else prev = cur;
+          cur = next;
+        }
         else cur.el = a.el;
         body.style.backgroundColor = a.el._bg;
       }
@@ -202,7 +214,7 @@
     var t = (now - t0) / 1000, y = window.scrollY;
     ctx.clearRect(0, 0, W, H);
     if (!cur) return;
-    var k = Math.min(1, (now - cur.start) / 1400); k = k * k * (3 - 2 * k);
+    var k = blend(now);
     if (prev && k < 1) { gA = 1 - k; ctx.globalAlpha = gA; (SCENES[prev.name] || SCENES.none)(t, progress, y, prev.tone); }
     else prev = null;
     gA = k; ctx.globalAlpha = gA; (SCENES[cur.name] || SCENES.none)(t, progress, y, cur.tone);
@@ -211,9 +223,14 @@
 
   build();
   window.addEventListener('resize', build);
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  var stop = function () {
+    running = false; cv.remove(); root.classList.remove('ambient'); body.style.backgroundColor = '';
+  };
+  if (rm) { if (rm.addEventListener) rm.addEventListener('change', function (e) { if (e.matches) stop(); }); else if (rm.addListener) rm.addListener(function (e) { if (e.matches) stop(); }); }
   window.addEventListener('pointermove', function (e) { tmx = e.clientX / W - 0.5; tmy = e.clientY / H - 0.5; }, { passive: true });
   // Wait for the opening logo animation, if it is playing, before drawing.
-  function start() { update(performance.now()); if (cur) cur.start -= 1400; requestAnimationFrame(frame); }
+  function start() { update(performance.now()); if (cur) cur.start -= FADE; requestAnimationFrame(frame); }
   if (root.classList.contains('intro')) doc.addEventListener('nr:intro-done', start, { once: true });
   else start();
 })();

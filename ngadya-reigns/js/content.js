@@ -17,7 +17,7 @@ window.NR = {
     // the contact forms run in preview mode and send nothing.
     email: '',
     phone: '+263 79 100 1926',
-    whatsapp: '',          // international format without +, e.g. '2637xxxxxxxx'
+    whatsapp: '263791001926',          // international format without +, e.g. '2637xxxxxxxx'
     address: 'Harare, Zimbabwe'
   },
 

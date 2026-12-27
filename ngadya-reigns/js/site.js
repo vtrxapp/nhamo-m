@@ -629,7 +629,7 @@
       if (to) {
         var subject = 'Website enquiry: ' + R.tab + ' (' + (form.elements.name.value || '').trim() + ')';
         var href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-        status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to the Ngadya Reigns team. Your enquiry has not been sent until you press send there.</p><p><a class="more" href="' + href + '">Open it again ' + ARROW + '</a></p><details><summary>Show enquiry summary</summary><pre>' + esc(text) + '</pre></details>';
+        status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to the Ngadya Reigns Investments team. Your enquiry has not been sent until you press send there.</p><p><a class="more" href="' + href + '">Open it again ' + ARROW + '</a></p><details><summary>Show enquiry summary</summary><pre>' + esc(text) + '</pre></details>';
         window.location.href = href;
       } else {
         status.innerHTML = '<h3>Preview mode: nothing was sent</h3><p>The form works, but no recipient email address has been set yet. To go live, add one as <code>site.email</code> in <code>js/content.js</code>, or connect a form service.</p><details open><summary>What would have been sent</summary><pre>' + esc(text) + '</pre></details>';

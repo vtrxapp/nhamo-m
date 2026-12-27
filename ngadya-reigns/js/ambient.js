@@ -170,10 +170,15 @@
     return [a * a * a * p0[0] + 3 * a * a * v * p1[0] + 3 * a * v * v * p2[0] + v * v * v * p3[0], a * a * a * p0[1] + 3 * a * a * v * p1[1] + 3 * a * v * v * p2[1] + v * v * v * p3[1]];
   }
 
-  /* ------------------------------------------------------- scene switching */
+  /* ------------------------------------------------------- scene switching
+     Every scene on screen is a layer with its own weight. Each frame, the
+     active scene's weight rises toward 1 and every other weight falls toward
+     0 at the same rate, so a change of direction or a jump to a third scene
+     continues smoothly from whatever blend is showing. */
   var FADE = 1400;
-  function blend(now) { var k = Math.min(1, Math.max(0, (now - cur.start) / FADE)); return k * k * (3 - 2 * k); }
-  var cur = null, prev = null, gA = 1, mx = 0, my = 0, tmx = 0, tmy = 0, progress = 0, t0 = performance.now();
+  var layers = [], curKey = null, curEl = null, last = 0;
+  var gA = 1, mx = 0, my = 0, tmx = 0, tmy = 0, progress = 0, t0 = performance.now();
+  function ease(w) { return w * w * (3 - 2 * w); }
   function activeSection() {
     var mid = H * 0.5;
     for (var i = 0; i < sections.length; i++) {
@@ -182,42 +187,38 @@
     }
     return null;
   }
-  function update(now) {
+  function update(instant) {
     var a = activeSection();
-    if (a) {
-      progress = a.p;
-      if (!cur || cur.el !== a.el) {
-        var name = a.el.getAttribute('data-scene');
-        if (!cur || name !== cur.name || a.el._tone !== cur.tone) {
-          var next = { el: a.el, name: name, tone: a.el._tone, start: now };
-          var kk = cur ? blend(now) : 1;
-          if (prev && kk < 1) {
-            // Mid-fade: continue from what is on screen instead of jumping.
-            // smoothstep is symmetric, so reversing at raw time r resumes at 1 - r
-            if (prev.name === name && prev.tone === next.tone) { var r = Math.min(1, (now - cur.start) / FADE); next.start = now - (1 - r) * FADE; prev = cur; }
-            else { prev = kk >= 0.5 ? cur : prev; }
-          } else prev = cur;
-          cur = next;
-        }
-        else cur.el = a.el;
-        body.style.backgroundColor = a.el._bg;
-      }
-    }
+    if (!a) return;
+    progress = a.p;
+    if (a.el === curEl) return;
+    curEl = a.el;
+    body.style.backgroundColor = a.el._bg;
+    var name = a.el.getAttribute('data-scene'), key = name + '|' + a.el._tone;
+    curKey = key;
+    var found = layers.some(function (l) { return l.key === key; });
+    if (!found) layers.push({ key: key, name: name, tone: a.el._tone, w: 0 });
+    if (instant) layers.forEach(function (l) { l.w = l.key === key ? 1 : 0; });
   }
 
   var running = true;
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!running || doc.hidden) return;
-    update(now);
+    if (!running || doc.hidden) { last = now; return; }
+    var step = last ? Math.min(1, (now - last) / FADE) : 0; last = now;
+    update(false);
     mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
     var t = (now - t0) / 1000, y = window.scrollY;
     ctx.clearRect(0, 0, W, H);
-    if (!cur) return;
-    var k = blend(now);
-    if (prev && k < 1) { gA = 1 - k; ctx.globalAlpha = gA; (SCENES[prev.name] || SCENES.none)(t, progress, y, prev.tone); }
-    else prev = null;
-    gA = k; ctx.globalAlpha = gA; (SCENES[cur.name] || SCENES.none)(t, progress, y, cur.tone);
+    layers = layers.filter(function (l) {
+      l.w = l.key === curKey ? Math.min(1, l.w + step) : Math.max(0, l.w - step);
+      return l.w > 0 || l.key === curKey;
+    });
+    layers.forEach(function (l) {
+      if (!l.w) return;
+      gA = ease(l.w); ctx.globalAlpha = gA;
+      (SCENES[l.name] || SCENES.none)(t, progress, y, l.tone);
+    });
     ctx.globalAlpha = 1;
   }
 
@@ -230,7 +231,7 @@
   if (rm) { if (rm.addEventListener) rm.addEventListener('change', function (e) { if (e.matches) stop(); }); else if (rm.addListener) rm.addListener(function (e) { if (e.matches) stop(); }); }
   window.addEventListener('pointermove', function (e) { tmx = e.clientX / W - 0.5; tmy = e.clientY / H - 0.5; }, { passive: true });
   // Wait for the opening logo animation, if it is playing, before drawing.
-  function start() { update(performance.now()); if (cur) cur.start -= FADE; requestAnimationFrame(frame); }
+  function start() { update(true); requestAnimationFrame(frame); }
   if (root.classList.contains('intro')) doc.addEventListener('nr:intro-done', start, { once: true });
   else start();
 })();

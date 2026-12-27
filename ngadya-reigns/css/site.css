@@ -716,12 +716,16 @@ fieldset { border: 0; min-width: 0; }
 /* ==========================================================================
    14. Ambient scroll background (js/ambient.js)
    ========================================================================== */
-.ambient-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.ambient-canvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 html.ambient body { transition: background-color 1.2s var(--ease); }
-/* Sections keep their own solid colour. The canvas paints above those colours
-   and below the content, so text contrast never depends on the animation. */
-html.ambient [data-scene] > :not(.hero__vignette):not(.coursing):not(.page-hero__art) { position: relative; z-index: 1; }
-html.ambient .site-footer, html.ambient .audience { position: relative; z-index: 1; }
+/* Layering: section colours (auto) < ambient canvas (1) < content (2).
+   Sections keep their own solid colour, the canvas draws over that colour,
+   and all text and imagery sits above the canvas, so contrast never depends
+   on the animation. The audience band keeps its own artwork and covers it. */
+html.ambient [data-scene] > :not(.hero__vignette):not(.coursing):not(.page-hero__art) { position: relative; z-index: 2; }
+html.ambient .site-footer { position: relative; }
+html.ambient .site-footer > * { position: relative; z-index: 2; }
+html.ambient .audience { position: relative; z-index: 2; }
 html.ambient .page-hero__art, html.ambient .hero__threads { display: none; }
 html.ambient .statement .coursing { opacity: .45; }
 
@@ -792,3 +796,4 @@ html.intro-out .intro-inner { opacity: 0; transform: translateY(-24px); transiti
   .js .crown-draw path, .js .crown-draw rect { fill: currentColor; stroke-dashoffset: 0; }
   .brand .glint { display: none; }
 }
+html.ambient .hero__vignette { z-index: 0; }

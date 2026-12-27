@@ -44,8 +44,9 @@
   var menu = $('#site-menu');
   if (toggle && menu) {
     var outside = [$('main'), $('.site-footer'), $('.site-header')];
-    var lastFocus = null;
+    var lastFocus = null, focusTimer = 0;
     var setMenu = function (open) {
+      clearTimeout(focusTimer);
       menu.classList.toggle('is-open', open);
       menu.setAttribute('aria-hidden', String(!open));
       toggle.setAttribute('aria-expanded', String(open));
@@ -53,7 +54,7 @@
       if (open) {
         lastFocus = doc.activeElement;
         var first = $('.menu__close', menu);
-        setTimeout(function () { if (first) first.focus(); }, 50);
+        focusTimer = setTimeout(function () { if (first) first.focus(); }, 50);
       } else if (lastFocus && lastFocus.focus) {
         lastFocus.focus();
       }
@@ -97,9 +98,10 @@
     var canvas = doc.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     media.appendChild(canvas);
-    var api = NRParticles.create(canvas, { sources: sources, active: active });
+    var fallBack = function () { if (api) api.destroy(); api = null; canvas.remove(); media.classList.remove('is-live'); };
+    var api = NRParticles.create(canvas, { sources: sources, active: active, onLost: function () { fallBack(); } });
     if (!api) { canvas.remove(); return ctl; }
-    api.ready.then(function () { media.classList.add('is-live'); }, function () { api.destroy(); canvas.remove(); media.classList.remove('is-live'); api = null; });
+    api.ready.then(function () { if (api) media.classList.add('is-live'); }, fallBack);
     ctl.setActive = function (i) { show(i); if (api) api.setActive(i); };
     return ctl;
   }
@@ -488,13 +490,13 @@
     // Prefill from URL, e.g. contact.html?route=investor&ref=SAMPLE-001
     var params = new URLSearchParams(location.search);
     var routeParam = params.get('route');
-    if (routeParam && ROUTES[routeParam]) selectTab(routeParam);
+    if (routeParam && keys.indexOf(routeParam) !== -1) selectTab(routeParam);
     var refParam = params.get('ref');
     if (refParam) { var refInput = $('#investor-ref'); if (refInput) refInput.value = refParam.slice(0, 40); }
     $$('[data-route-link]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var k = a.getAttribute('data-route-link');
-        if (ROUTES[k]) { e.preventDefault(); selectTab(k, true); $('#enquiry').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+        if (keys.indexOf(k) !== -1) { e.preventDefault(); selectTab(k, true); $('#enquiry').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
       });
     });
 

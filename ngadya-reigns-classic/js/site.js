@@ -67,14 +67,15 @@
   var toggle = $('.menu-toggle');
   var menu = $('#mobile-menu');
   if (toggle && menu) {
-    var main = $('main');
+    var main = $('main'), focusTimer = 0;
     var setMenu = function (open) {
+      clearTimeout(focusTimer);
       body.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.querySelector('.label').textContent = open ? 'Close' : 'Menu';
       menu.setAttribute('aria-hidden', String(!open));
       [main, $('.site-footer')].forEach(function (el) { if (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } });
-      if (open) { header.classList.remove('is-hidden'); var f = menu.querySelector('a'); if (f) setTimeout(function () { f.focus(); }, 300); }
+      if (open) { header.classList.remove('is-hidden'); var f = menu.querySelector('a'); if (f) focusTimer = setTimeout(function () { f.focus(); }, 300); }
     };
     toggle.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
@@ -544,13 +545,13 @@
     // Prefill from URL, e.g. contact.html?route=investor&ref=SAMPLE-001
     var params = new URLSearchParams(location.search);
     var routeParam = params.get('route');
-    if (routeParam && ROUTES[routeParam]) selectTab(routeParam);
+    if (routeParam && keys.indexOf(routeParam) !== -1) selectTab(routeParam);
     var refParam = params.get('ref');
     if (refParam) { var refInput = $('#investor-ref'); if (refInput) refInput.value = refParam.slice(0, 40); }
     $$('[data-route-link]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var k = a.getAttribute('data-route-link');
-        if (ROUTES[k]) { e.preventDefault(); selectTab(k, true); $('#enquiry').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+        if (keys.indexOf(k) !== -1) { e.preventDefault(); selectTab(k, true); $('#enquiry').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
       });
     });
 

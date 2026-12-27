@@ -35,7 +35,7 @@ window.NR = {
     },
     {
       id: 'cape-town', name: 'Cape Town, South Africa',
-      text: 'Our South African base, close to the region\u2019s deepest capital market and to businesses and investors across Southern Africa.',
+      text: 'Our South African area of operation, close to the region\u2019s deepest capital market and to businesses and investors across Southern Africa.',
       image: 'assets/img/particles/cape-town.png', alt: 'Map of South Africa with Cape Town marked'
     },
     {

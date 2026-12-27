@@ -358,6 +358,14 @@
     var ro = 'ResizeObserver' in window ? new ResizeObserver(function () { if (ready) resize(); }) : null;
     if (ro) ro.observe(canvas);
 
+    /* If the browser takes the GPU context away, stop and let the page show its still image. */
+    function onLost(e) {
+      if (destroyed) return;
+      e.preventDefault(); pause(); ready = false;
+      if (typeof options.onLost === 'function') options.onLost();
+    }
+    canvas.addEventListener('webglcontextlost', onLost);
+
     var api = {
       ready: Promise.all(o.sources.map(loadImage)).then(function (ims) {
         if (destroyed) return;
@@ -368,7 +376,8 @@
         return api;
       }),
       setActive: function (i) {
-        if (i === to || !textures.length) return;
+        if (!textures.length) { from = to = i; return; }  // still loading: start on the chosen image
+        if (i === to) return;
         if (mix < 1) from = to;          // finish the running change at once
         to = i; mix = 0; mixStart = performance.now();
         scatter(o.kickStrength);
@@ -382,6 +391,7 @@
         canvas.removeEventListener('pointermove', onMove);
         canvas.removeEventListener('pointerleave', onLeave);
         canvas.removeEventListener('click', onClick);
+        canvas.removeEventListener('webglcontextlost', onLost);
         var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
       }
     };

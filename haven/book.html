@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-ZW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your stay · The Haven</title>
+<meta name="claude:search" content="Booking enquiry page for The Haven, a concept boutique guest house website for Zimbabwe. Guests choose dates, guests and a room, add their details, and get a ready-to-send WhatsApp or email enquiry with a reference code, never a fake confirmation. A four-step form with a live summary panel.">
+<meta name="description" content="Send a booking enquiry to The Haven, a boutique guest house in Zimbabwe. Choose your dates, guests and room, and we will confirm availability and the rate.">
+<meta name="theme-color" content="#30291F">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/haven.css">
+</head>
+<body data-page="book" data-head="solid">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head solid">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="The Haven, home"><b data-brand>The Haven</b><small data-place>Zimbabwe</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#stay" data-roll>Stay</a>
+      <a href="index.html#story" data-roll>Our story</a>
+      <a href="index.html#experiences" data-roll>Experiences</a>
+      <a href="index.html#gallery" data-roll>Gallery</a>
+      <a href="#contact" data-roll>Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
+  <div class="top"><span class="brand"><b data-brand>The Haven</b></span><button class="menu-btn close" type="button" style="display:inline-flex">Close</button></div>
+  <nav aria-label="Mobile">
+    <a href="index.html#stay">Stay</a><a href="index.html#story">Our story</a><a href="index.html#experiences">Experiences</a><a href="index.html#gallery">Gallery</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="foot"><span data-contact="whatsapp"></span><span data-contact="email"></span></div>
+</div>
+
+<main id="main" class="bk">
+  <div class="wrap">
+    <span class="eyebrow">Book your stay</span>
+    <h1>Tell us about your stay</h1>
+    <p class="lead muted">Four short steps. We reply to confirm availability and the rate. Nothing is booked until we both agree.</p>
+
+    <div class="bk-grid">
+      <form id="bk-form" novalidate>
+        <ol class="progress" aria-label="Steps">
+          <li>Dates</li><li>Guests</li><li>Stay</li><li>Details</li>
+        </ol>
+
+        <fieldset class="step" data-step="1">
+          <legend>When are you coming?</legend>
+          <p class="hint">Choose your check-in and checkout dates.</p>
+          <div class="pair">
+            <label class="field"><span>Check-in</span><input type="date" id="checkin" required></label>
+            <label class="field"><span>Checkout</span><input type="date" id="checkout" required></label>
+          </div>
+          <p class="muted" id="nights" aria-live="polite"></p>
+          <p class="err" id="err1" role="alert"></p>
+          <div class="nav-steps"><span></span><button type="button" class="btn solid" data-next>Continue</button></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2" hidden>
+          <legend>Who is travelling?</legend>
+          <p class="hint">Include everyone, so we can suggest the right room.</p>
+          <div class="stepper"><span class="lbl"><b>Adults</b><small>Ages 13 and over</small></span><span class="ctl"><button type="button" data-dec="adults" aria-label="Fewer adults">−</button><output id="adults" aria-live="polite">2</output><button type="button" data-inc="adults" aria-label="More adults">+</button></span></div>
+          <div class="stepper"><span class="lbl"><b>Children</b><small>Ages 0 to 12. Add their ages in your requests.</small></span><span class="ctl"><button type="button" data-dec="children" aria-label="Fewer children">−</button><output id="children" aria-live="polite">0</output><button type="button" data-inc="children" aria-label="More children">+</button></span></div>
+          <div class="stepper"><span class="lbl"><b>Rooms</b><small>How many rooms you need</small></span><span class="ctl"><button type="button" data-dec="rooms" aria-label="Fewer rooms">−</button><output id="rooms" aria-live="polite">1</output><button type="button" data-inc="rooms" aria-label="More rooms">+</button></span></div>
+          <p class="err" id="err2" role="alert"></p>
+          <div class="nav-steps"><button type="button" class="btn" data-back>Back</button><button type="button" class="btn solid" data-next>Continue</button></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="3" hidden>
+          <legend>Where would you like to stay?</legend>
+          <p class="hint">Rates are confirmed with you when we reply.</p>
+          <div class="opts" id="opts"></div>
+          <p class="err" id="err3" role="alert"></p>
+          <div class="nav-steps"><button type="button" class="btn" data-back>Back</button><button type="button" class="btn solid" data-next>Continue</button></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="4" hidden>
+          <legend>Your details</legend>
+          <p class="hint">So we can reply. We only use these to answer your enquiry.</p>
+          <label class="field"><span>Full name</span><input type="text" id="name" autocomplete="name" required></label>
+          <label class="field"><span>Email</span><input type="email" id="email" autocomplete="email" required></label>
+          <label class="field"><span>WhatsApp or phone, with country code (optional)</span><input type="tel" id="phone" autocomplete="tel" placeholder="+263 …" inputmode="tel"></label>
+          <label class="field"><span>Special requests (optional)</span><textarea id="requests" placeholder="Arrival time, children’s ages, dietary needs, an airport pickup you’d like us to look into…"></textarea></label>
+          <p class="err" id="err4" role="alert"></p>
+          <div class="nav-steps"><button type="button" class="btn" data-back>Back</button><button type="submit" class="btn solid">Review enquiry</button></div>
+        </fieldset>
+
+        <section class="step" data-step="5" hidden aria-labelledby="send-title">
+          <h2 id="send-title" style="font-size:clamp(32px,3.6vw,48px);margin-bottom:18px">Your enquiry is ready to send</h2>
+          <div class="done-box">
+            <p style="margin:0 0 6px">Reference</p>
+            <p class="ref" id="ref"></p>
+            <p style="margin:14px 0 0">This is not yet a confirmed booking. Send it to us and we’ll reply to confirm availability and the rate. <span id="reply"></span></p>
+          </div>
+          <pre class="msg-preview" id="msg" tabindex="0" aria-label="Your enquiry message"></pre>
+          <div class="btns">
+            <a class="btn solid" id="send-wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn" id="send-mail">Send by email</a>
+            <button type="button" class="btn" id="copy">Copy message</button>
+          </div>
+          <p class="small muted" id="send-note" style="margin-top:14px"></p>
+          <div id="after" hidden class="done-box" style="margin-top:28px"><p style="margin:0">Thank you. Once your message reaches us, we’ll reply with availability and the rate for your dates. Your stay is confirmed only when we’ve both agreed.</p></div>
+          <div class="nav-steps"><button type="button" class="btn" data-back>Change details</button><button type="button" class="btn" id="restart">Start a new enquiry</button></div>
+        </section>
+      </form>
+
+      <aside class="summary" aria-labelledby="sum-title">
+        <div id="sum-fig" class="fig"></div>
+        <h2 id="sum-title">Your stay</h2>
+        <dl id="sum"></dl>
+        <p class="note">An enquiry, not a reservation. Rates are quoted in USD unless we agree otherwise.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot" id="contact" style="margin-top:clamp(64px,9vw,120px)">
+  <div class="wrap">
+    <p class="big" data-brand>The Haven</p>
+    <div class="coursing" aria-hidden="true"></div>
+    <div class="cols">
+      <div><h4>Visit</h4><ul><li data-contact="address"></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li data-contact="whatsapp"></li><li data-contact="phone"></li><li data-contact="email"></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="index.html#stay">Stay</a></li><li><a href="index.html#story">Our story</a></li><li><a href="index.html#gallery">Gallery</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li data-contact="instagram"></li><li data-contact="facebook"></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span data-year>2026</span> <span data-brand>The Haven</span> · <span data-place>Zimbabwe</span></span><span data-credits></span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/haven.js"></script>
+</body>
+</html>

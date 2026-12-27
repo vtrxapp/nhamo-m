@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ngadya Reigns: compare designs</title>
+<style>
+  :root { --ink: #1B222B; --line: rgba(27,34,43,.15); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 500 14px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -.01em; color: var(--ink); background: #EEEDE9; }
+  body { display: flex; flex-direction: column; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 14px; margin: 0; font-weight: 600; }
+  .bar nav, .bar .view { display: flex; flex-wrap: wrap; gap: 4px; }
+  .bar button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .bar .view { margin-left: auto; }
+  .panes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; min-height: 0; }
+  .pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .pane header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 2px 8px; }
+  .pane header strong { font-weight: 600; }
+  .pane header a { color: inherit; font-size: 12px; }
+  .frame { position: relative; flex: 1; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+  @media (max-width: 760px) { .panes { grid-template-columns: 1fr; grid-auto-rows: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Ngadya Reigns: design comparison</h1>
+  <nav aria-label="Page">
+    <button type="button" data-page="index.html" aria-pressed="true">Home</button>
+    <button type="button" data-page="about.html" aria-pressed="false">About</button>
+    <button type="button" data-page="what-we-do.html" aria-pressed="false">What we do</button>
+    <button type="button" data-page="opportunities.html" aria-pressed="false">Opportunities</button>
+    <button type="button" data-page="insights.html" aria-pressed="false">Insights</button>
+    <button type="button" data-page="contact.html" aria-pressed="false">Contact</button>
+  </nav>
+  <div class="view" aria-label="Width shown">
+    <button type="button" data-w="1440" aria-pressed="true">Desktop</button>
+    <button type="button" data-w="390" aria-pressed="false">Phone</button>
+  </div>
+</div>
+<div class="panes">
+  <section class="pane">
+    <header><strong>A · Previous design</strong><a data-open="../ngadya-reigns-classic/" href="../ngadya-reigns-classic/index.html" target="_blank" rel="noopener">Open full size ↗</a></header>
+    <div class="frame"><iframe title="Previous design" data-base="../ngadya-reigns-classic/" src="../ngadya-reigns-classic/index.html"></iframe></div>
+  </section>
+  <section class="pane">
+    <header><strong>B · New design</strong><a data-open="../ngadya-reigns/" href="../ngadya-reigns/index.html" target="_blank" rel="noopener">Open full size ↗</a></header>
+    <div class="frame"><iframe title="New design" data-base="../ngadya-reigns/" src="../ngadya-reigns/index.html"></iframe></div>
+  </section>
+</div>
+<script>
+(function () {
+  var width = 1440, page = 'index.html';
+  var frames = [].slice.call(document.querySelectorAll('.frame'));
+  function fit() {
+    frames.forEach(function (f) {
+      var ifr = f.querySelector('iframe');
+      var s = Math.min(1, f.clientWidth / width);
+      ifr.style.width = width + 'px';
+      ifr.style.height = (f.clientHeight / s) + 'px';
+      ifr.style.transform = 'scale(' + s + ')';
+      ifr.style.left = Math.max(0, (f.clientWidth - width * s) / 2) + 'px';
+    });
+  }
+  function press(group, btn) { [].forEach.call(document.querySelectorAll(group + ' button'), function (b) { b.setAttribute('aria-pressed', String(b === btn)); }); }
+  document.querySelector('.bar nav').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    page = b.getAttribute('data-page'); press('.bar nav', b);
+    [].forEach.call(document.querySelectorAll('iframe'), function (i) { i.src = i.getAttribute('data-base') + page; });
+    [].forEach.call(document.querySelectorAll('[data-open]'), function (a) { a.href = a.getAttribute('data-open') + page; });
+  });
+  document.querySelector('.bar .view').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    width = +b.getAttribute('data-w'); press('.bar .view', b); fit();
+  });
+  addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>

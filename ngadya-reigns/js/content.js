@@ -5,7 +5,7 @@
    details. No build step: save and refresh.
 
    Images: every sector, opportunity and insight has an `image` field.
-   Leave it empty ('') to show the generated chevron artwork, or set it to a
+   Leave it empty ('') to show the generated line artwork, or set it to a
    path such as 'assets/img/agriculture.webp' (with `alt` and `credit`) to
    show a photo. Use photos you own or have a licence for.
    ========================================================================== */
@@ -20,6 +20,30 @@ window.NR = {
     whatsapp: '263791001926',          // international format without +, e.g. '2637xxxxxxxx'
     address: 'Harare, Zimbabwe'
   },
+
+  /* "Where we work": the list beside the particle image (home, About and
+     Contact). Clicking a place re-forms the image. `image` is the picture
+     the particles are drawn from: these are monochrome maps drawn from
+     Natural Earth data (public domain). A photo can replace any of them;
+     high-contrast black and white pictures work best. These are areas we
+     work across, not offices: the only office is in Harare. */
+  places: [
+    {
+      id: 'harare', name: 'Harare, Zimbabwe',
+      text: 'Our base and home market. Where we meet business owners, visit projects and build the relationships every introduction depends on.',
+      image: 'assets/img/particles/harare.png', alt: 'Map of Zimbabwe with Harare marked'
+    },
+    {
+      id: 'southern-africa', name: 'Southern Africa',
+      text: 'Opportunities and partners across the SADC region and the trade corridors that connect it.',
+      image: 'assets/img/particles/southern-africa.png', alt: 'Map of Southern Africa with Zimbabwe highlighted'
+    },
+    {
+      id: 'africa', name: 'Across Africa',
+      text: 'Selected opportunities beyond the region, and international and diaspora investors looking for a trusted link to the continent.',
+      image: 'assets/img/particles/africa.png', alt: 'Map of Africa with Zimbabwe highlighted'
+    }
+  ],
 
   /* Sectors of focus. The order here is the order on the site. */
   sectors: [

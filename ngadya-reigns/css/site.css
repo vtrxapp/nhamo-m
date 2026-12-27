@@ -213,6 +213,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .hero__text { display: flex; flex-direction: column; gap: var(--s-xl); }
 .hero__title { max-width: 11em; }
 .hero__media { aspect-ratio: 6 / 5; width: 100%; }
+.hero__tagline { font-size: .875rem; color: var(--fg-60); }
+.hero__tagline::before { content: ""; display: inline-block; width: 24px; height: 1px; background: var(--gold); vertical-align: middle; margin-right: var(--s-sm); }
 .hero__hint { font-size: .75rem; color: var(--fg-40); padding-block: var(--s-sm) var(--s-xl); }
 @media (min-width: 1024px) {
   .hero { min-height: 100svh; display: flex; flex-direction: column; }
@@ -249,6 +251,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .centered { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-xl); padding-block: var(--s-xl6); }
 .centered h2 { max-width: 15em; }
 .centered p { max-width: var(--measure-body); }
+.centered .statement__tagline { font-size: .875rem; color: var(--gold); letter-spacing: .02em; }
 .centered .actions { justify-content: center; }
 
 /* 13. Rows (capabilities, services) ----------------------------------------- */
@@ -396,8 +399,12 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .person__photo img { width: 100%; height: 100%; object-fit: cover; }
 .person__name { font-size: clamp(1.5rem, 2.22vw, 2rem); line-height: 1.1; letter-spacing: -.03em; margin-top: var(--s-sm); }
 .person__role { font-size: .75rem; margin-top: var(--s-md); }
+.people--two { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .people--two { grid-template-columns: repeat(2, minmax(0, 22rem)); gap: var(--s-xl2) var(--s-xl3); } }
+.people--two .person-bio { margin-top: var(--s-md); }
+.person__photo--empty { display: grid; place-items: center; }
 .person-bio { display: flex; flex-direction: column; gap: var(--s-sm); color: var(--fg-60); max-width: var(--measure-body); }
-@media (min-width: 768px) { .person-bio { grid-column: 2 / span 2; } }
+@media (min-width: 768px) { .people:not(.people--two) .person-bio { grid-column: 2 / span 2; } }
 
 /* 20. Contact ------------------------------------------------------------------- */
 .contact-layout { display: grid; gap: var(--s-xl3); margin-top: var(--s-xl3); }
@@ -482,6 +489,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .footer-legal .ph { font-size: 1em; }
 .footer-bar { display: flex; flex-wrap: wrap; gap: var(--s-xs2) var(--s-md); margin-top: var(--s-md); font-size: .6875rem; color: var(--fg-40); }
 .footer-bar a:hover { color: var(--fg); }
+.footer-city { color: var(--fg-40); }
+.footer-tagline { margin-top: var(--s-xl4); font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing: -.03em; }
 .footer-mark { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-sm); padding-block: var(--s-xl5) var(--s-xl); font-size: clamp(2.5rem, 5.56vw, 5rem); line-height: 1; letter-spacing: -.03em; }
 .footer-mark svg { height: .8em; width: auto; color: var(--ink); margin-bottom: .1em; }
 

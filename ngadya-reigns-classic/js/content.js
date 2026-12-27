@@ -16,7 +16,8 @@ window.NR = {
     // PLACEHOLDERS: fill these in before launch. While `email` is empty,
     // the contact forms run in preview mode and send nothing.
     email: '',
-    phone: '+263 79 100 1926',
+    phone: '+263 79 100 1926',          // Harare
+    phoneCapeTown: '+27 73 820 4035',
     whatsapp: '263791001926',          // international format without +, e.g. '2637xxxxxxxx'
     address: 'Harare, Zimbabwe'
   },
@@ -25,7 +26,7 @@ window.NR = {
   sectors: [
     {
       id: 'trading', name: 'General Trading & Wholesale',
-      summary: 'Distribution, supply and wholesale businesses that move goods to market across Zimbabwe and the region.',
+      summary: 'Distribution, supply and wholesale businesses that move goods to market across Zimbabwe, South Africa and the region.',
       tags: ['Distribution', 'Supply contracts', 'Wholesale networks'],
       image: '', alt: '', credit: ''
     },
@@ -43,7 +44,7 @@ window.NR = {
     },
     {
       id: 'import-export', name: 'Import & Export',
-      summary: 'Businesses trading goods in and out of Zimbabwe, and the trade finance and partnerships behind them.',
+      summary: 'Businesses trading goods between Zimbabwe, South Africa, the UK and wider markets, and the trade finance and partnerships behind them.',
       tags: ['Trade partnerships', 'Sourcing', 'Market access'],
       image: '', alt: '', credit: ''
     },
@@ -85,7 +86,7 @@ window.NR = {
     },
     {
       id: 'mining', name: 'Civil Maintenance & Mining',
-      summary: 'Mining operations, mining services and civil maintenance contractors supporting Zimbabwe\'s resource sector.',
+      summary: 'Mining operations, mining services and civil maintenance contractors supporting the resource sectors of Zimbabwe and South Africa.',
       tags: ['Mining services', 'Civil works', 'Plant & equipment'],
       image: '', alt: '', credit: ''
     }

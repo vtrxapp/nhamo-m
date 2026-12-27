@@ -16,32 +16,32 @@ window.NR = {
     // PLACEHOLDERS: fill these in before launch. While `email` is empty,
     // the contact forms run in preview mode and send nothing.
     email: '',
-    phone: '+263 79 100 1926',
+    phone: '+263 79 100 1926',          // Harare
+    phoneCapeTown: '+27 73 820 4035',
     whatsapp: '263791001926',          // international format without +, e.g. '2637xxxxxxxx'
     address: 'Harare, Zimbabwe'
   },
 
-  /* "Where we work": the list beside the particle image (home, About and
-     Contact). Clicking a place re-forms the image. `image` is the picture
-     the particles are drawn from: these are monochrome maps drawn from
-     Natural Earth data (public domain). A photo can replace any of them;
-     high-contrast black and white pictures work best. These are areas we
-     work across, not offices: the only office is in Harare. */
+  /* "Where we work": the three cities, listed beside the particle image
+     (home, About and Contact). Choosing a city re-forms the image. `image`
+     is the picture the particles are drawn from: monochrome maps drawn from
+     Natural Earth data (public domain). A photo of each city can replace
+     them; high-contrast black and white pictures work best. */
   places: [
     {
       id: 'harare', name: 'Harare, Zimbabwe',
-      text: 'Our base and home market. Where we meet business owners, visit projects and build the relationships every introduction depends on.',
+      text: 'Where the firm was founded, and our home market. Where we meet business owners, visit projects and build the relationships every introduction depends on.',
       image: 'assets/img/particles/harare.png', alt: 'Map of Zimbabwe with Harare marked'
     },
     {
-      id: 'southern-africa', name: 'Southern Africa',
-      text: 'Opportunities and partners across the SADC region and the trade corridors that connect it.',
-      image: 'assets/img/particles/southern-africa.png', alt: 'Map of Southern Africa with Zimbabwe highlighted'
+      id: 'cape-town', name: 'Cape Town, South Africa',
+      text: 'Our South African base, close to the region\u2019s deepest capital market and to businesses and investors across Southern Africa.',
+      image: 'assets/img/particles/cape-town.png', alt: 'Map of South Africa with Cape Town marked'
     },
     {
-      id: 'africa', name: 'Across Africa',
-      text: 'Selected opportunities beyond the region, and international and diaspora investors looking for a trusted link to the continent.',
-      image: 'assets/img/particles/africa.png', alt: 'Map of Africa with Zimbabwe highlighted'
+      id: 'london', name: 'London, United Kingdom',
+      text: 'Our link to UK, European and diaspora investors looking for a trusted way into African opportunity.',
+      image: 'assets/img/particles/london.png', alt: 'Map of the United Kingdom with London marked'
     }
   ],
 
@@ -49,7 +49,7 @@ window.NR = {
   sectors: [
     {
       id: 'trading', name: 'General Trading & Wholesale',
-      summary: 'Distribution, supply and wholesale businesses that move goods to market across Zimbabwe and the region.',
+      summary: 'Distribution, supply and wholesale businesses that move goods to market across Zimbabwe, South Africa and the region.',
       tags: ['Distribution', 'Supply contracts', 'Wholesale networks'],
       image: '', alt: '', credit: ''
     },
@@ -67,7 +67,7 @@ window.NR = {
     },
     {
       id: 'import-export', name: 'Import & Export',
-      summary: 'Businesses trading goods in and out of Zimbabwe, and the trade finance and partnerships behind them.',
+      summary: 'Businesses trading goods between Zimbabwe, South Africa, the UK and wider markets, and the trade finance and partnerships behind them.',
       tags: ['Trade partnerships', 'Sourcing', 'Market access'],
       image: '', alt: '', credit: ''
     },
@@ -109,7 +109,7 @@ window.NR = {
     },
     {
       id: 'mining', name: 'Civil Maintenance & Mining',
-      summary: 'Mining operations, mining services and civil maintenance contractors supporting Zimbabwe\'s resource sector.',
+      summary: 'Mining operations, mining services and civil maintenance contractors supporting the resource sectors of Zimbabwe and South Africa.',
       tags: ['Mining services', 'Civil works', 'Plant & equipment'],
       image: '', alt: '', credit: ''
     }

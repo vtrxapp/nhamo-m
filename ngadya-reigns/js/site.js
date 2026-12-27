@@ -568,7 +568,7 @@
     if (!v) return;
     if (k === 'email') el.innerHTML = '<a href="mailto:' + esc(v) + '">' + esc(v) + '</a>';
     else if (k === 'whatsapp') el.innerHTML = '<a href="https://wa.me/' + esc(v.replace(/\D/g, '')) + '" rel="noopener">' + esc((site.phone || '').replace(/\D/g, '') === v.replace(/\D/g, '') ? site.phone : '+' + v.replace(/\D/g, '')) + '</a>';
-    else if (k === 'phone') el.innerHTML = '<a href="tel:' + esc(v.replace(/[^\d+]/g, '')) + '">' + esc(v) + '</a>';
+    else if (k.indexOf('phone') === 0) el.innerHTML = '<a href="tel:' + esc(v.replace(/[^\d+]/g, '')) + '">' + esc(v) + '</a>';
     else el.textContent = v;
   });
   /* Email rows in the menu and on the contact page become links once an address is set */

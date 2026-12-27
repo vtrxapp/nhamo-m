@@ -217,6 +217,10 @@
     list.addEventListener('focusin', function (e) { var b = e.target.closest('.sector-btn'); if (b && window.innerWidth > 980) activate(+b.dataset.i); });
     list.addEventListener('click', function (e) { var b = e.target.closest('.sector-btn'); if (b) activate(+b.dataset.i, true); });
     if (window.innerWidth > 980) activate(0);
+    // Crossing into the desktop layout: show the selected sector (or the first) without waiting for a hover.
+    var wide = window.matchMedia && matchMedia('(min-width: 981px)');
+    var onWide = function (e) { if (e.matches) activate(current >= 0 ? current : 0); };
+    if (wide) { if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide); }
   }
 
   /* ------------------------------------------------------------------------

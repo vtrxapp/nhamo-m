@@ -177,37 +177,37 @@ window.NR = {
       category: 'Market perspectives',
       title: 'Why patient capital matters in African markets',
       excerpt: 'A perspective on long-term partnership, local knowledge and building relationships before transactions.',
-      date: 'Coming soon', read: '6 min read', image: 'assets/img/sectors/consultancy.jpg', alt: 'Team planning with notes on a wall'
+      date: '12 January 2027 (sample)', read: '6 min read', image: 'assets/img/sectors/consultancy.jpg', alt: 'Team planning with notes on a wall'
     },
     {
       id: 'i2', sample: true, category: 'Zimbabwean business',
       title: 'Notes on Zimbabwe\'s business landscape',
       excerpt: 'Observations on the sectors, regions and business owners we meet across the country.',
-      date: 'Coming soon', read: '5 min read', image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street'
+      date: '26 January 2027 (sample)', read: '5 min read', image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street'
     },
     {
       id: 'i3', sample: true, category: 'Agriculture',
       title: 'From field to market: the agribusiness value chain',
       excerpt: 'Where the gaps in the agricultural value chain sit, and what kind of partners can help close them.',
-      date: 'Coming soon', read: '7 min read', image: 'assets/img/sectors/agriculture.jpg', alt: 'Young maize plants in a field'
+      date: '9 February 2027 (sample)', read: '7 min read', image: 'assets/img/sectors/agriculture.jpg', alt: 'Young maize plants in a field'
     },
     {
       id: 'i4', sample: true, category: 'Infrastructure',
       title: 'Corridors, not just roads: logistics across SADC',
       excerpt: 'How regional trade corridors shape opportunity for transport, warehousing and cross-border trade.',
-      date: 'Coming soon', read: '6 min read', image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
+      date: '23 February 2027 (sample)', read: '6 min read', image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
     },
     {
       id: 'i5', sample: true, category: 'Investment research',
       title: 'What investors ask first about an African opportunity',
       excerpt: 'The questions that come up before any serious conversation, and how business owners can prepare.',
-      date: 'Coming soon', read: '4 min read', image: 'assets/img/sectors/import-export.jpg', alt: 'Container ship being loaded under port cranes'
+      date: '9 March 2027 (sample)', read: '4 min read', image: 'assets/img/sectors/import-export.jpg', alt: 'Container ship being loaded under port cranes'
     },
     {
       id: 'i6', sample: true, category: 'Emerging industries',
       title: 'The quiet rise of African technology services',
       excerpt: 'A look at the IT and digital-services businesses growing alongside traditional industries.',
-      date: 'Coming soon', read: '5 min read', image: 'assets/img/sectors/it.jpg', alt: 'Cabling in server racks'
+      date: '23 March 2027 (sample)', read: '5 min read', image: 'assets/img/sectors/it.jpg', alt: 'Cabling in server racks'
     }
   ]
 };

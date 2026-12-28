@@ -121,7 +121,6 @@ em, .serif-em { font-family: var(--serif); font-style: italic; font-weight: 500;
   border: 1px dashed currentColor; border-radius: 3px; padding: 0 .4em;
   font-style: normal; opacity: .9; overflow-wrap: anywhere;
 }
-.ph::before {
   content: "Placeholder"; margin-right: 6px; vertical-align: .12em;
   font-family: var(--sans); font-size: 10px; font-weight: 700;
   letter-spacing: .14em; text-transform: uppercase; color: var(--gold);
@@ -630,6 +629,10 @@ fieldset { border: 0; min-width: 0; }
 .footer-bar ul { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; }
 .footer-bar a:hover { color: var(--white); }
 .story-quote { padding-left: 20px; border-left: 1px solid var(--bronze); font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.35; }
+.monogram { display: grid; justify-items: center; align-content: center; gap: 16px; width: 100%; height: 100%; background: #1B222B; color: #fff; }
+.monogram svg { width: 64px; height: auto; color: var(--gold); }
+.monogram span { font-family: var(--serif); font-size: 56px; }
+.footer-proto { margin-top: 16px; font-size: 12px; opacity: .7; }
 .footer-tagline { margin-top: clamp(48px, 6vw, 80px); font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 40px); color: var(--gold); }
 .footer-mark {
   display: flex; justify-content: space-between; align-items: center; gap: clamp(12px, 3vw, 48px);

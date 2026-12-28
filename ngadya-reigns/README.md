@@ -26,6 +26,15 @@ or serve the folder with any static host.
   still has to be supplied, such as the founders' biographies, Xola Dube's photo or the
   regulatory status.
 
+## Prototype content
+
+This build is a prototype. Founder biographies, the response time and the privacy page are
+sample text, tagged `class="ph"`; opportunities and insights are samples. The pages carry
+`noindex`: remove it (in the page head) when real content replaces the samples.
+
+Sector photos in `assets/img/sectors/` come from Unsplash (Unsplash License), converted to
+black and white. They are illustrative and do not show the firm, its people or its deals.
+
 ## Design and motion
 
 - One typeface (Instrument Sans, medium weight), ink on white with charcoal sections,

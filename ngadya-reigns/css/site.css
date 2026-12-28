@@ -495,7 +495,12 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .people--two { grid-template-columns: 1fr; }
 @media (min-width: 768px) { .people--two { grid-template-columns: repeat(2, minmax(0, 22rem)); gap: var(--s-xl2) var(--s-xl3); } }
 .people--two .person-bio { margin-top: var(--s-md); }
-.person__photo--empty { display: grid; place-items: center; }
+.person__photo--empty { display: grid; place-items: center; background: var(--ink); }
+.monogram { display: grid; justify-items: center; gap: var(--s-sm); color: var(--white); }
+.monogram svg { width: 56px; height: auto; color: var(--gold); }
+.monogram span { font-size: 3rem; letter-spacing: -.03em; line-height: 1; }
+.monogram small { font-size: .75rem; color: rgb(255 255 255 / .6); }
+.footer-proto { margin-top: var(--s-sm); font-size: .75rem; color: var(--fg-60); }
 .person-bio { display: flex; flex-direction: column; gap: var(--s-sm); color: var(--fg-60); max-width: var(--measure-body); }
 @media (min-width: 768px) { .people:not(.people--two) .person-bio { grid-column: 2 / span 2; } }
 

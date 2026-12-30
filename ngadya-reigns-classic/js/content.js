@@ -64,13 +64,13 @@ window.NR = {
       id: 'agriculture', name: 'Agriculture & Farming',
       summary: 'Farms, agro-processors and agribusinesses across the value chain, from field to packhouse to market.',
       tags: ['Primary production', 'Agro-processing', 'Value chains'],
-      image: 'assets/img/sectors/agriculture.jpg', alt: 'Young maize plants in a field', alt: '', credit: ''
+      image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field', alt: '', credit: ''
     },
     {
       id: 'cleaning', name: 'Cleaning & Maintenance Services',
       summary: 'Facilities, cleaning and maintenance companies with contracted, recurring service revenue.',
       tags: ['Facilities', 'Contract services', 'Maintenance'],
-      image: 'assets/img/sectors/cleaning.jpg', alt: 'Person in protective gear cleaning a window', alt: '', credit: ''
+      image: 'assets/img/sectors/cleaning.jpg', alt: 'Cleaning team at work in an office', alt: '', credit: ''
     },
     {
       id: 'consultancy', name: 'Marketing & Business Consultancy',
@@ -103,7 +103,7 @@ window.NR = {
       country: 'Zimbabwe', region: 'Mashonaland East',
       sector: 'agriculture', type: 'Expansion capital',
       summary: 'An established grower seeking a capital partner to expand cold-chain and packing capacity for export markets.',
-      capital: 'Disclosed on enquiry', image: 'assets/img/sectors/agriculture.jpg', alt: 'Young maize plants in a field'
+      capital: 'Disclosed on enquiry', image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field'
     },
     {
       ref: 'SAMPLE-002', sample: true,
@@ -166,7 +166,7 @@ window.NR = {
       id: 'i3', sample: true, category: 'Agriculture',
       title: 'From field to market: the agribusiness value chain',
       excerpt: 'Where the gaps in the agricultural value chain sit, and what kind of partners can help close them.',
-      date: '9 February 2027 (sample)', read: '7 min read', image: 'assets/img/sectors/agriculture.jpg', alt: 'Young maize plants in a field'
+      date: '9 February 2027 (sample)', read: '7 min read', image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field'
     },
     {
       id: 'i4', sample: true, category: 'Infrastructure',

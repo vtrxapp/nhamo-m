@@ -21,3 +21,7 @@ or serve the folder with any static host.
   its artwork with `data-scene` (`threads`, `coursing`, `rings`, `aurora`, `peaks`, `none`).
 - The crown intro plays once per browser session.
 - Everything is static for visitors who ask their system for reduced motion.
+
+## Photos
+
+`assets/img/sectors/` is in colour. `agriculture.jpg` and `cleaning.jpg` were supplied by the client side: confirm permission to publish them before launch. The rest are Unsplash (Unsplash License) illustrations.

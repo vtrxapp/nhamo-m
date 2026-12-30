@@ -70,7 +70,7 @@ window.NR = {
       id: 'cleaning', name: 'Cleaning & Maintenance Services',
       summary: 'Facilities, cleaning and maintenance companies with contracted, recurring service revenue.',
       tags: ['Facilities', 'Contract services', 'Maintenance'],
-      image: 'assets/img/sectors/cleaning.jpg', alt: 'Cleaning team at work in an office', alt: '', credit: ''
+      image: 'assets/img/sectors/cleaning.jpg', alt: 'Cleaners vacuuming and wiping down a kitchen', alt: '', credit: ''
     },
     {
       id: 'consultancy', name: 'Marketing & Business Consultancy',

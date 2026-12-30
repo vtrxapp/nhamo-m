@@ -5,15 +5,14 @@ or serve the folder with any static host.
 
 ## Editing content
 
-- **Sectors, opportunities and insights:** `js/content.js`. Every listing is marked
-  `sample: true` until it is replaced with a real, approved one.
+- **Sectors, opportunities and insights:** `js/content.js`. The cards describe
+  types of opportunity and topics. Add `ref`, `country` and so on only for a real, authorised listing.
 - **Photos:** give any sector, opportunity or insight an `image` path (plus `alt`
   and `credit`) in `js/content.js`. Without one, a generated gold-on-navy plate is shown.
 - **Contact details:** fill `site.email`, `phone`, `whatsapp` and `address` in
   `js/content.js`. Once `email` is set, the enquiry forms open a pre-filled email to that address.
   Until then they run in preview mode and send nothing.
-- **Placeholders:** search the HTML for `class="ph"`. Each one marks a fact that
-  still has to be supplied, such as the founding year, the founder's biography or the regulatory status.
+- **Legal text:** the footer disclaimer and `privacy.html` still need a legal review.
 
 ## Motion
 

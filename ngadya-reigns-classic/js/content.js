@@ -13,8 +13,7 @@ window.NR = {
 
   site: {
     name: 'Ngadya Reigns Group',
-    // PLACEHOLDERS: fill these in before launch. While `email` is empty,
-    // the contact forms run in preview mode and send nothing.
+    // Enquiry forms open an email to this address.
     email: 'ngadyargroup@outlook.com',
     phone: '+263 79 100 1926',          // Harare
     phoneCapeTown: '+27 73 820 4035',
@@ -92,99 +91,86 @@ window.NR = {
     }
   ],
 
-  /* SAMPLE opportunities. These are illustrative placeholders, not real
-     businesses or live deals. Replace them only with opportunities the owner
-     has authorised you to publish. Leave `capital` as 'Disclosed on enquiry'
-     unless a figure is authorised. */
+  /* Types of opportunity the group looks for. These are general, not listings.
+     To publish a real, authorised listing, add an entry that also has `ref`,
+     `country`, `region` and `capital`: the card then shows those details and
+     the country filter appears. */
   opportunities: [
     {
-      ref: 'SAMPLE-001', sample: true,
-      name: 'Horticulture packhouse expansion',
-      country: 'Zimbabwe', region: 'Mashonaland East',
+      name: 'Expanding farms and agribusiness',
       sector: 'agriculture', type: 'Expansion capital',
-      summary: 'An established grower seeking a capital partner to expand cold-chain and packing capacity for export markets.',
-      capital: 'Disclosed on enquiry', image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field'
+      summary: 'Growers and producers looking for a partner to add packing, cold storage or processing capacity.',
+      image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field'
     },
     {
-      ref: 'SAMPLE-002', sample: true,
-      name: 'Regional cross-border haulage fleet',
-      country: 'Zimbabwe', region: 'Harare',
+      name: 'Regional haulage and logistics',
       sector: 'logistics', type: 'Strategic partnership',
-      summary: 'A haulage operator looking for a strategic partner to add capacity on regional trade corridors.',
-      capital: 'Disclosed on enquiry', image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
+      summary: 'Transport operators looking for a partner to add capacity on regional trade routes.',
+      image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
     },
     {
-      ref: 'SAMPLE-003', sample: true,
-      name: 'Mixed-use commercial development',
-      country: 'Zimbabwe', region: 'Bulawayo',
+      name: 'Commercial and mixed-use property',
       sector: 'property', type: 'Project co-investment',
-      summary: 'A developer with an identified site seeking co-investors for a retail and office development.',
-      capital: 'Disclosed on enquiry', image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street'
+      summary: 'Developers with a suitable site looking for co-investors in retail, office or residential projects.',
+      image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street'
     },
     {
-      ref: 'SAMPLE-004', sample: true,
-      name: 'Mining services equipment partner',
-      country: 'Zambia', region: 'Copperbelt',
+      name: 'Mining services and equipment',
       sector: 'mining', type: 'Joint venture',
-      summary: 'A mining-services contractor seeking a joint-venture partner for plant and equipment.',
-      capital: 'Disclosed on enquiry', image: 'assets/img/sectors/mining.jpg', alt: 'Excavators and trucks in an open-cast mine'
+      summary: 'Mining-services contractors looking for a joint-venture partner for plant and equipment.',
+      image: 'assets/img/sectors/mining.jpg', alt: 'Excavators and trucks in an open-cast mine'
     },
     {
-      ref: 'SAMPLE-005', sample: true,
-      name: 'Managed IT services platform',
-      country: 'Botswana', region: 'Gaborone',
+      name: 'IT and digital services',
       sector: 'it', type: 'Growth capital',
-      summary: 'A managed-services provider with recurring contracts seeking growth capital to enter new markets.',
-      capital: 'Disclosed on enquiry', image: 'assets/img/sectors/it.jpg', alt: 'Cabling in server racks'
+      summary: 'Technology service providers looking for capital to grow or to enter new markets.',
+      image: 'assets/img/sectors/it.jpg', alt: 'Cabling in server racks'
     },
     {
-      ref: 'SAMPLE-006', sample: true,
-      name: 'Wholesale distribution network',
-      country: 'Mozambique', region: 'Beira',
-      sector: 'trading', type: 'Acquisition opportunity',
-      summary: 'Owners of a wholesale distribution business open to a partial sale to a strategic buyer.',
-      capital: 'Disclosed on enquiry', image: 'assets/img/sectors/trading.jpg', alt: 'Aisle of stacked pallets in a warehouse'
+      name: 'Wholesale and distribution',
+      sector: 'trading', type: 'Acquisition',
+      summary: 'Owners of trading or distribution businesses who are open to a full or partial sale.',
+      image: 'assets/img/sectors/trading.jpg', alt: 'Aisle of stacked pallets in a warehouse'
     }
   ],
 
-  /* SAMPLE insights. Placeholder articles to show the layout. */
+  /* Topics the group follows. For a published article, add `date` and `read`. */
   insights: [
     {
-      id: 'i1', sample: true, featured: true,
-      category: 'Market perspectives',
-      title: 'Why patient capital matters in African markets',
-      excerpt: 'A perspective on long-term partnership, local knowledge and building relationships before transactions.',
-      date: '12 January 2027 (sample)', read: '6 min read', image: 'assets/img/sectors/consultancy.jpg', alt: 'Team planning with notes on a wall'
+      id: 'i1', featured: true, category: 'Market perspectives',
+      title: 'Patient capital in African markets',
+      excerpt: 'Long-term partnership, local knowledge and building relationships before transactions.',
+      image: 'assets/img/sectors/consultancy.jpg', alt: 'Team planning with notes on a wall'
     },
     {
-      id: 'i2', sample: true, category: 'Zimbabwean business',
-      title: 'Notes on Zimbabwe\'s business landscape',
-      excerpt: 'Observations on the sectors, regions and business owners we meet across the country.',
-      date: '26 January 2027 (sample)', read: '5 min read', image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street'
+      id: 'i2', category: 'Zimbabwean business',
+      title: 'Zimbabwe\'s business landscape',
+      excerpt: 'The sectors, regions and business owners shaping trade across the country.',
+      image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street'
     },
     {
-      id: 'i3', sample: true, category: 'Agriculture',
-      title: 'From field to market: the agribusiness value chain',
-      excerpt: 'Where the gaps in the agricultural value chain sit, and what kind of partners can help close them.',
-      date: '9 February 2027 (sample)', read: '7 min read', image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field'
+      id: 'i3', category: 'Agriculture',
+      title: 'From field to market',
+      excerpt: 'The gaps in the agricultural value chain, and the kind of partners who can help close them.',
+      image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field'
     },
     {
-      id: 'i4', sample: true, category: 'Infrastructure',
-      title: 'Corridors, not just roads: logistics across SADC',
-      excerpt: 'How regional trade corridors shape opportunity for transport, warehousing and cross-border trade.',
-      date: '23 February 2027 (sample)', read: '6 min read', image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
+      id: 'i4', category: 'Infrastructure',
+      title: 'Trade corridors across SADC',
+      excerpt: 'How regional corridors shape transport, warehousing and cross-border trade.',
+      image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
     },
     {
-      id: 'i5', sample: true, category: 'Investment research',
-      title: 'What investors ask first about an African opportunity',
+      id: 'i5', category: 'Investment',
+      title: 'What investors ask first',
       excerpt: 'The questions that come up before any serious conversation, and how business owners can prepare.',
-      date: '9 March 2027 (sample)', read: '4 min read', image: 'assets/img/sectors/import-export.jpg', alt: 'Container ship being loaded under port cranes'
+      image: 'assets/img/sectors/import-export.jpg', alt: 'Container ship being loaded under port cranes'
     },
     {
-      id: 'i6', sample: true, category: 'Emerging industries',
-      title: 'The quiet rise of African technology services',
-      excerpt: 'A look at the IT and digital-services businesses growing alongside traditional industries.',
-      date: '23 March 2027 (sample)', read: '5 min read', image: 'assets/img/sectors/it.jpg', alt: 'Cabling in server racks'
+      id: 'i6', category: 'Emerging industries',
+      title: 'African technology services',
+      excerpt: 'The IT and digital businesses growing alongside traditional industries.',
+      image: 'assets/img/sectors/it.jpg', alt: 'Cabling in server racks'
     }
   ]
 };

@@ -230,20 +230,20 @@
   function oppCard(o) {
     var s = sectorById(o.sector) || { name: o.sector, id: o.sector };
     var n = pad2(sectorIndex(o.sector) + 1);
-    var href = 'contact.html?route=investor&ref=' + encodeURIComponent(o.ref);
+    var href = 'contact.html?route=investor' + (o.ref ? '&ref=' + encodeURIComponent(o.ref) : '');
     return '<li class="card" data-reveal>' +
-      '<div class="plate">' + plateHTML({ seed: o.ref + s.id, image: o.image, alt: o.alt, credit: o.credit, numeral: n, caption: o.country }) + '</div>' +
+      '<div class="plate">' + plateHTML({ seed: (o.ref || o.name) + s.id, image: o.image, alt: o.alt, credit: o.credit, numeral: n, caption: o.country || '' }) + '</div>' +
       '<div class="card__body">' +
-      '<div class="card__meta"><span>' + esc(s.name) + '</span>' + (o.sample ? '<span class="sample-badge">Sample</span>' : '') + '</div>' +
+      '<div class="card__meta"><span>' + esc(s.name) + '</span>' + '</div>' +
       '<h3 class="card__title">' + esc(o.name) + '</h3>' +
       '<p class="card__text">' + esc(o.summary) + '</p>' +
       '<dl class="card__facts">' +
-      '<div><dt>Location</dt><dd>' + esc(o.region ? o.region + ', ' + o.country : o.country) + '</dd></div>' +
+      (o.country ? '<div><dt>Location</dt><dd>' + esc(o.region ? o.region + ', ' + o.country : o.country) + '</dd></div>' : '') +
       '<div><dt>Type</dt><dd>' + esc(o.type) + '</dd></div>' +
-      '<div><dt>Indicative capital</dt><dd>' + esc(o.capital || 'Disclosed on enquiry') + '</dd></div>' +
-      '<div><dt>Reference</dt><dd>' + esc(o.ref) + '</dd></div>' +
+      (o.ref ? '<div><dt>Indicative capital</dt><dd>' + esc(o.capital || 'Disclosed on enquiry') + '</dd></div>' +
+        '<div><dt>Reference</dt><dd>' + esc(o.ref) + '</dd></div>' : '') +
       '</dl>' +
-      '<div class="card__foot"><a class="link-cta card__link" href="' + href + '">Enquire about this opportunity ' + ARROW + '</a></div>' +
+      '<div class="card__foot"><a class="link-cta card__link" href="' + href + '">' + (o.ref ? 'Enquire about this opportunity ' : 'Talk to us about this ') + ARROW + '</a></div>' +
       '</div></li>';
   }
   var oppGrid = $('#opp-grid');
@@ -255,7 +255,7 @@
       if (oppFilters) {
         var fs = $('#f-sector').value, fc = $('#f-country').value, ft = $('#f-type').value;
         items = items.filter(function (o) { return (!fs || o.sector === fs) && (!fc || o.country === fc) && (!ft || o.type === ft); });
-        $('#opp-count').textContent = items.length + (items.length === 1 ? ' opportunity' : ' opportunities');
+        $('#opp-count').textContent = items.length + (items.length === 1 ? ' result' : ' results');
       }
       if (limit) items = items.slice(0, limit);
       oppGrid.innerHTML = items.length ? items.map(oppCard).join('') : '';
@@ -263,9 +263,10 @@
       observeReveals(oppGrid);
     };
     if (oppFilters) {
-      var uniq = function (k) { var seen = {}; return NR.opportunities.map(function (o) { return o[k]; }).filter(function (v) { if (seen[v]) return false; seen[v] = 1; return true; }).sort(); };
+      var uniq = function (k) { var seen = {}; return NR.opportunities.map(function (o) { return o[k]; }).filter(function (v) { if (!v || seen[v]) return false; seen[v] = 1; return true; }).sort(); };
       $('#f-sector').innerHTML = '<option value="">All sectors</option>' + NR.sectors.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('');
       $('#f-country').innerHTML = '<option value="">All countries</option>' + uniq('country').map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+      $('#f-country').parentNode.hidden = !uniq('country').length;
       $('#f-type').innerHTML = '<option value="">All types</option>' + uniq('type').map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
       oppFilters.addEventListener('change', renderOpps);
       var reset = $('#opp-reset');
@@ -281,10 +282,10 @@
     return '<li class="card" data-reveal>' +
       '<div class="plate">' + plateHTML({ seed: a.id + a.category, image: a.image, alt: a.alt, credit: a.credit }) + '</div>' +
       '<div class="card__body">' +
-      '<div class="card__meta"><span>' + esc(a.category) + '</span>' + (a.sample ? '<span class="sample-badge">Sample</span>' : '') + '</div>' +
+      '<div class="card__meta"><span>' + esc(a.category) + '</span>' + '</div>' +
       '<h3 class="card__title">' + esc(a.title) + '</h3>' +
       '<p class="card__text">' + esc(a.excerpt) + '</p>' +
-      '<div class="card__foot" style="margin-top:24px"><span class="small muted">' + esc(a.date) + ' · ' + esc(a.read) + '</span></div>' +
+      (a.date ? '<div class="card__foot" style="margin-top:24px"><span class="small muted">' + esc(a.date) + (a.read ? ' · ' + esc(a.read) : '') + '</span></div>' : '') +
       '</div></li>';
   }
   var insGrid = $('#insight-grid');
@@ -306,9 +307,9 @@
       var f = NR.insights.filter(function (a) { return a.featured; })[0];
       if (f) {
         feat.innerHTML = '<div class="plate mask" data-reveal>' + '<div style="position:absolute;inset:0">' + plateHTML({ seed: f.id + 'feature', variant: 'converge', image: f.image, alt: f.alt, credit: f.credit }) + '</div></div>' +
-          '<div><div class="card__meta" style="justify-content:flex-start;gap:16px"><span>' + esc(f.category) + '</span>' + (f.sample ? '<span class="sample-badge">Sample</span>' : '') + '</div>' +
+          '<div><div class="card__meta" style="justify-content:flex-start;gap:16px"><span>' + esc(f.category) + '</span>' + '</div>' +
           '<h2 class="display-3">' + esc(f.title) + '</h2><p class="lead muted">' + esc(f.excerpt) + '</p>' +
-          '<p class="small muted" style="margin-top:20px">' + esc(f.date) + ' · ' + esc(f.read) + '</p></div>';
+          (f.date ? '<p class="small muted" style="margin-top:20px">' + esc(f.date) + (f.read ? ' · ' + esc(f.read) : '') + '</p>' : '') + '</div>';
       }
     }
     if (chipsEl) {
@@ -577,7 +578,7 @@
       e.preventDefault(); selectTab(tabs[(n + tabs.length) % tabs.length].getAttribute('data-route'), true);
     });
 
-    // Prefill from URL, e.g. contact.html?route=investor&ref=SAMPLE-001
+    // Prefill from URL, e.g. contact.html?route=investor&ref=NR-001
     var params = new URLSearchParams(location.search);
     var routeParam = params.get('route');
     if (routeParam && keys.indexOf(routeParam) !== -1) selectTab(routeParam);
@@ -644,7 +645,7 @@
         status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to the Ngadya Reigns Group team. Your enquiry has not been sent until you press send there.</p><p><a class="link-cta" href="' + href + '">Open it again ' + ARROW + '</a></p><details style="margin-top:16px"><summary class="small">Show enquiry summary</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
         window.location.href = href;
       } else {
-        status.innerHTML = '<h3>Preview mode: nothing was sent</h3><p>The form works, but no recipient email address has been set yet. To go live, add one as <code>site.email</code> in <code>js/content.js</code>, or connect a form service.</p><details open style="margin-top:16px"><summary class="small">What would have been sent</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
+        status.innerHTML = '<h3>Your enquiry was not sent</h3><p>The form works, but no recipient email address has been set yet. To go live, add one as <code>site.email</code> in <code>js/content.js</code>, or connect a form service.</p><details open style="margin-top:16px"><summary class="small">What would have been sent</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
       }
       status.hidden = false; status.focus();
     });

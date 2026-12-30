@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/new", "destination": "/ngadya-reigns/", "permanent": false },
+    { "source": "/old", "destination": "/ngadya-reigns-classic/", "permanent": false }
+  ]
+}

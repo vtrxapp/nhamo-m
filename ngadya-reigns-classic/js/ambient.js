@@ -48,13 +48,15 @@
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var r = rng(91), n = small ? 30 : 54;
+    var r = rng(91), n = small ? 22 : 40;
     threads = [];
     for (var i = 0; i < n; i++) {
-      threads.push({ sy: -H * 0.25 + (i / (n - 1)) * H * 1.5, ey: H * 0.05 + r() * H * 0.95, off: r() - 0.5, a: 0.06 + Math.pow(r(), 2) * 0.42, w: 0.5 + r() * 0.9, ph: r() * 6.283, sp: 0.15 + r() * 0.35 });
+      // `off` is the line's fixed place across the ribbon, so lines stay in order
+      var off = i / (n - 1) - 0.5 + (r() - 0.5) * 0.5 / n;
+      threads.push({ off: off, a: (i % 6 === 2 ? 0.5 : 0.07 + r() * 0.17) * (small ? 0.62 : 1), w: i % 6 === 2 ? 1.1 : 0.6 + r() * 0.4, d: r() * 0.7 });
     }
     sparks = [];
-    for (var k = 0; k < (small ? 6 : 12); k++) sparks.push({ th: Math.floor(r() * n), t: r(), v: 0.0006 + r() * 0.0011 });
+    for (var k = 0; k < (small ? 4 : 7); k++) sparks.push({ th: (2 + k * 6) % n, t: r(), v: 0.05 + r() * 0.05 });
     // Gradients that fade artwork out on the left, where the text sits
     ['dark', 'light'].forEach(function (tone) {
       var g = ctx.createLinearGradient(0, 0, W, 0);
@@ -73,28 +75,48 @@
   /* ---------------------------------------------------------------- scenes
      Each scene draws at the current globalAlpha.
      t: seconds, p: progress through the active section (0 to 1), y: scrollY */
-  function focal(p) { return small ? { x: W * 0.74, y: H * 0.24 } : { x: W * 0.7 + mx * 16, y: H * (0.4 - p * 0.12) + my * 12 }; }
+  /* The ribbon: a wide band of lines that flows from the lower left to the
+     upper right. It narrows a little in the middle but never gathers to a
+     point, and neighbouring lines share almost the same wave, so they drift
+     together like silk. u runs from 0 (left edge) to 1 (right edge). */
+  function ribbonY(off, u, p) {
+    var rise = u * u * (3 - 2 * u), edge = 2 * u - 1;
+    var centre = small ? 0.92 - rise * 0.62 : 0.80 - rise * 0.42;
+    var band = (small ? 0.40 : 0.46) + 0.26 * edge * edge + p * 0.14;
+    var wave = Math.sin(u * 4.2 + flow * 0.32 + off * 1.9) * 0.050 + Math.sin(u * 7.4 - flow * 0.21 + off * 3.1) * 0.018;
+    var twist = 1 + Math.sin(u * 3.4 + flow * 0.17) * 0.22;
+    return H * (centre - p * 0.10 + off * band * twist + wave * (1 + push * 0.9)) + my * 14 * u;
+  }
   var SCENES = {
     threads: function (t, p, y, tone) {
-      var F = focal(p), spread = 0.035 + p * 0.22;
-      ctx.lineCap = 'round';
-      for (var i = 0; i < threads.length; i++) {
-        var th = threads[i], wob = Math.sin(t * th.sp + th.ph) * H * 0.018, fy = F.y + th.off * H * spread;
+      var steps = small ? 26 : 44, X0 = -20, span = W + 40, i, j, u;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (i = 0; i < threads.length; i++) {
+        var th = threads[i];
+        // Each line draws itself in from the left when the page opens
+        var k = Math.min(1, Math.max(0, (t - th.d) / 2.6)), upto = 1 - Math.pow(1 - k, 3);
+        if (upto <= 0) continue;
         ctx.strokeStyle = th[tone]; ctx.lineWidth = th.w;
-        ctx.beginPath(); ctx.moveTo(-40, th.sy + wob);
-        ctx.bezierCurveTo(F.x * 0.42, th.sy + wob * 0.5, F.x * 0.72, fy + th.off * H * 0.09, F.x, fy);
-        ctx.bezierCurveTo(F.x + (W - F.x) * 0.28, fy - th.off * H * 0.09, F.x + (W - F.x) * 0.62, th.ey - wob, W + 40, th.ey - wob);
+        ctx.beginPath();
+        for (j = 0; j <= steps; j++) { u = upto * j / steps; if (j) ctx.lineTo(X0 + span * u, ribbonY(th.off, u, p)); else ctx.moveTo(X0, ribbonY(th.off, 0, p)); }
         ctx.stroke();
       }
-      var R = Math.max(W, H) * 0.17, rg = ctx.createRadialGradient(F.x, F.y, 0, F.x, F.y, R);
-      rg.addColorStop(0, col(tone, tone === 'dark' ? 0.2 : 0.1, true)); rg.addColorStop(1, col(tone, 0, true));
-      ctx.fillStyle = rg; ctx.fillRect(F.x - R, F.y - R, R * 2, R * 2);
-      for (var k = 0; k < sparks.length; k++) {
-        var s = sparks[k]; s.t += s.v; if (s.t > 1) { s.t = 0; s.th = (s.th + 7) % threads.length; }
-        var q = threadPoint(threads[s.th], s.t, t, F, spread), al = Math.sin(s.t * Math.PI);
-        ctx.fillStyle = col(tone, 0.85 * al, true); ctx.beginPath(); ctx.arc(q[0], q[1], 1.5, 0, 6.283); ctx.fill();
-        ctx.fillStyle = col(tone, 0.1 * al, true); ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, 6.283); ctx.fill();
+      // Points of light that travel the brighter lines, each with a fading tail
+      var a0 = ctx.globalAlpha, show = Math.min(1, Math.max(0, (t - 2.2) / 1.5));
+      if (!show) return;
+      for (i = 0; i < sparks.length; i++) {
+        var s = sparks[i]; s.t += s.v * dt * (1 + push); if (s.t > 1.15) { s.t = 0; s.th = (s.th + 6) % threads.length; }
+        var line = threads[s.th], glow = show * Math.sin(Math.min(1, s.t) * Math.PI), px = 0, py = 0;
+        for (j = 0; j <= 12; j++) {
+          u = s.t - 0.13 * (1 - j / 12); if (u < 0) continue;
+          var x = X0 + span * u, yy = ribbonY(line.off, u, p);
+          if (px || py) { ctx.strokeStyle = col(tone, 0.8 * glow * j / 12, true); ctx.lineWidth = 0.6 + j / 12; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, yy); ctx.stroke(); }
+          px = x; py = yy;
+        }
+        ctx.fillStyle = col(tone, 0.95 * glow, true); ctx.beginPath(); ctx.arc(px, py, 1.7, 0, 6.283); ctx.fill();
+        ctx.fillStyle = col(tone, 0.12 * glow, true); ctx.beginPath(); ctx.arc(px, py, 8, 0, 6.283); ctx.fill();
       }
+      ctx.globalAlpha = a0;
     },
     coursing: function (t, p, y, tone) {
       // Chevron courses after the dry-stone walls of Great Zimbabwe
@@ -162,13 +184,6 @@
     },
     none: function () {}
   };
-  function threadPoint(th, u, t, F, spread) {
-    var wob = Math.sin(t * th.sp + th.ph) * H * 0.018, fy = F.y + th.off * H * spread, p0, p1, p2, p3, v;
-    if (u < 0.6) { v = u / 0.6; p0 = [-40, th.sy + wob]; p1 = [F.x * 0.42, th.sy + wob * 0.5]; p2 = [F.x * 0.72, fy + th.off * H * 0.09]; p3 = [F.x, fy]; }
-    else { v = (u - 0.6) / 0.4; p0 = [F.x, fy]; p1 = [F.x + (W - F.x) * 0.28, fy - th.off * H * 0.09]; p2 = [F.x + (W - F.x) * 0.62, th.ey - wob]; p3 = [W + 40, th.ey - wob]; }
-    var a = 1 - v;
-    return [a * a * a * p0[0] + 3 * a * a * v * p1[0] + 3 * a * v * v * p2[0] + v * v * v * p3[0], a * a * a * p0[1] + 3 * a * a * v * p1[1] + 3 * a * v * v * p2[1] + v * v * v * p3[1]];
-  }
 
   /* ------------------------------------------------------- scene switching
      Every scene on screen is a layer with its own weight. Each frame, the
@@ -177,7 +192,9 @@
      continues smoothly from whatever blend is showing. */
   var FADE = 1400;
   var layers = [], curKey = null, curEl = null, last = 0;
-  var gA = 1, mx = 0, my = 0, tmx = 0, tmy = 0, progress = 0, t0 = performance.now();
+  var gA = 1, mx = 0, my = 0, tmx = 0, tmy = 0, progress = 0, t0 = 0;
+  // flow: the ribbon's own clock. push: 0 to 1, rises while the visitor scrolls
+  var flow = 0, push = 0, dt = 0, lastScroll = window.scrollY;
   function ease(w) { return w * w * (3 - 2 * w); }
   function activeSection() {
     var mid = H * 0.5;
@@ -205,10 +222,14 @@
   function frame(now) {
     requestAnimationFrame(frame);
     if (!running || doc.hidden) { last = now; return; }
+    if (!t0) t0 = now;
+    dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     var step = last ? Math.min(1, (now - last) / FADE) : 0; last = now;
     update(false);
     mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
     var t = (now - t0) / 1000, y = window.scrollY;
+    push += (Math.min(1, Math.abs(y - lastScroll) / 60) - push) * 0.05; lastScroll = y;
+    flow += dt * (1 + push * 2.5);
     ctx.clearRect(0, 0, W, H);
     layers = layers.filter(function (l) {
       l.w = l.key === curKey ? Math.min(1, l.w + step) : Math.max(0, l.w - step);

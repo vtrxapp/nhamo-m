@@ -19,6 +19,7 @@ or serve the folder with any static host.
 - `js/ambient.js` draws the background that changes as you scroll. Each section picks
   its artwork with `data-scene` (`threads`, `coursing`, `rings`, `aurora`, `peaks`, `none`).
 - The crown intro plays once per browser session.
+- `js/crown.js` draws the gold particle crown on the home page. It shows on wide screens only.
 - Everything is static for visitors who ask their system for reduced motion.
 
 ## Photos

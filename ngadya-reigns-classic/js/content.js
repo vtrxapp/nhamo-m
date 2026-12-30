@@ -91,46 +91,47 @@ window.NR = {
     }
   ],
 
-  /* Types of opportunity the group looks for. These are general, not listings.
-     To publish a real, authorised listing, add an entry that also has `ref`,
-     `country`, `region` and `capital`: the card then shows those details and
-     the country filter appears. */
+  /* Ways to buy from, supply or work with the group. These are general, not
+     listings. `route` picks the enquiry form each card opens (business,
+     supplier, project or partner). To publish a real, authorised listing, add
+     an entry that also has `ref`, `country` and `region`: the card then shows
+     those details and the country filter appears. */
   opportunities: [
     {
-      name: 'Expanding farms and agribusiness',
-      sector: 'agriculture', type: 'Expansion capital',
-      summary: 'Growers and producers looking for a partner to add packing, cold storage or processing capacity.',
+      name: 'Wholesale and general goods',
+      sector: 'trading', type: 'Goods', route: 'business',
+      summary: 'Businesses, organisations and institutions looking for one reliable source of goods and supplies.',
+      image: 'assets/img/sectors/trading.jpg', alt: 'Aisle of stacked pallets in a warehouse'
+    },
+    {
+      name: 'Farm produce and agribusiness',
+      sector: 'agriculture', type: 'Supply', route: 'supplier',
+      summary: 'Growers and producers looking for buyers and new markets for what they produce.',
       image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field'
     },
     {
       name: 'Regional haulage and logistics',
-      sector: 'logistics', type: 'Strategic partnership',
-      summary: 'Transport operators looking for a partner to add capacity on regional trade routes.',
+      sector: 'logistics', type: 'Partnership', route: 'partner',
+      summary: 'Transport operators who want to work with us on regional trade routes.',
       image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
     },
     {
-      name: 'Commercial and mixed-use property',
-      sector: 'property', type: 'Project co-investment',
-      summary: 'Developers with a suitable site looking for co-investors in retail, office or residential projects.',
+      name: 'Property management',
+      sector: 'property', type: 'Services', route: 'business',
+      summary: 'Property owners who need residential or commercial property managed and maintained.',
       image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street'
     },
     {
-      name: 'Mining services and equipment',
-      sector: 'mining', type: 'Joint venture',
-      summary: 'Mining-services contractors looking for a joint-venture partner for plant and equipment.',
-      image: 'assets/img/sectors/mining.jpg', alt: 'Excavators and trucks in an open-cast mine'
-    },
-    {
-      name: 'IT and digital services',
-      sector: 'it', type: 'Growth capital',
-      summary: 'Technology service providers looking for capital to grow or to enter new markets.',
+      name: 'IT equipment and support',
+      sector: 'it', type: 'Services', route: 'business',
+      summary: 'Businesses and institutions that need computers, equipment and day-to-day IT support.',
       image: 'assets/img/sectors/it.jpg', alt: 'Cabling in server racks'
     },
     {
-      name: 'Wholesale and distribution',
-      sector: 'trading', type: 'Acquisition',
-      summary: 'Owners of trading or distribution businesses who are open to a full or partial sale.',
-      image: 'assets/img/sectors/trading.jpg', alt: 'Aisle of stacked pallets in a warehouse'
+      name: 'Mining services and equipment',
+      sector: 'mining', type: 'Supply', route: 'supplier',
+      summary: 'Contractors and suppliers of plant, equipment and services for mining and civil works.',
+      image: 'assets/img/sectors/mining.jpg', alt: 'Excavators and trucks in an open-cast mine'
     }
   ],
 
@@ -138,7 +139,7 @@ window.NR = {
   insights: [
     {
       id: 'i1', featured: true, category: 'Market perspectives',
-      title: 'Patient capital in African markets',
+      title: 'Trading across African markets',
       excerpt: 'Long-term partnership, local knowledge and building relationships before transactions.',
       image: 'assets/img/sectors/consultancy.jpg', alt: 'Team planning with notes on a wall'
     },
@@ -161,9 +162,9 @@ window.NR = {
       image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
     },
     {
-      id: 'i5', category: 'Investment',
-      title: 'What investors ask first',
-      excerpt: 'The questions that come up before any serious conversation, and how business owners can prepare.',
+      id: 'i5', category: 'Trade and supply',
+      title: 'Choosing the right supplier',
+      excerpt: 'The questions worth asking before placing an order, from quality and price to delivery.',
       image: 'assets/img/sectors/import-export.jpg', alt: 'Container ship being loaded under port cranes'
     },
     {

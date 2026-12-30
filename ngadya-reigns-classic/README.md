@@ -6,7 +6,8 @@ or serve the folder with any static host.
 ## Editing content
 
 - **Sectors, opportunities and insights:** `js/content.js`. The cards describe
-  types of opportunity and topics. Add `ref`, `country` and so on only for a real, authorised listing.
+  types of opportunity and topics. Add `ref` and `country` only for a real, authorised listing.
+  The group trades and supplies goods and services: do not add investment or capital content.
 - **Photos:** give any sector, opportunity or insight an `image` path (plus `alt`
   and `credit`) in `js/content.js`. Without one, a generated gold-on-navy plate is shown.
 - **Contact details:** fill `site.email`, `phone`, `whatsapp` and `address` in

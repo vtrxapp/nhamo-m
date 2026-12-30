@@ -406,7 +406,7 @@ em, .serif-em { font-family: var(--serif); font-style: italic; font-weight: 500;
   position: relative; overflow: hidden; color: var(--white);
   padding: clamp(64px, 9vw, 140px) var(--pad); min-height: 680px; display: flex; flex-direction: column;
 }
-.audience__panel--investors { background: var(--deep); }
+.audience__panel--suppliers { background: var(--deep); }
 .audience__panel--business { background: var(--graphite); }
 .audience__panel .display-3 { max-width: 16em; margin: 24px 0 24px; }
 .audience__panel p { color: rgba(255, 255, 255, .74); max-width: 30em; }

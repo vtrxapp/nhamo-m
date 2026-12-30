@@ -230,7 +230,7 @@
   function oppCard(o) {
     var s = sectorById(o.sector) || { name: o.sector, id: o.sector };
     var n = pad2(sectorIndex(o.sector) + 1);
-    var href = 'contact.html?route=investor' + (o.ref ? '&ref=' + encodeURIComponent(o.ref) : '');
+    var href = 'contact.html?route=' + (o.route || 'business') + (o.ref ? '&ref=' + encodeURIComponent(o.ref) : '');
     return '<li class="card" data-reveal>' +
       '<div class="plate">' + plateHTML({ seed: (o.ref || o.name) + s.id, image: o.image, alt: o.alt, credit: o.credit, numeral: n, caption: o.country || '' }) + '</div>' +
       '<div class="card__body">' +
@@ -240,8 +240,7 @@
       '<dl class="card__facts">' +
       (o.country ? '<div><dt>Location</dt><dd>' + esc(o.region ? o.region + ', ' + o.country : o.country) + '</dd></div>' : '') +
       '<div><dt>Type</dt><dd>' + esc(o.type) + '</dd></div>' +
-      (o.ref ? '<div><dt>Indicative capital</dt><dd>' + esc(o.capital || 'Disclosed on enquiry') + '</dd></div>' +
-        '<div><dt>Reference</dt><dd>' + esc(o.ref) + '</dd></div>' : '') +
+      (o.ref ? '<div><dt>Reference</dt><dd>' + esc(o.ref) + '</dd></div>' : '') +
       '</dl>' +
       '<div class="card__foot"><a class="link-cta card__link" href="' + href + '">' + (o.ref ? 'Enquire about this opportunity ' : 'Talk to us about this ') + ARROW + '</a></div>' +
       '</div></li>';
@@ -463,25 +462,9 @@
       { n: 'phone', l: 'Phone or WhatsApp', t: 'tel', ac: 'tel', opt: true },
       { n: 'country', l: 'Country of residence', t: 'text', req: true, ac: 'country-name' }
     ];
-    var MESSAGE = { n: 'message', l: 'Anything else we should know', t: 'textarea', opt: true, full: true };
     var ROUTES = {
-      investor: {
-        tab: 'Investors', no: '01',
-        title: 'Register investor interest',
-        intro: 'Tell us what you look for. We use this only to judge whether an opportunity may be relevant to you, and we will contact you before sharing anything.',
-        fields: COMMON_A.concat([
-          { n: 'organisation', l: 'Organisation', t: 'text', opt: true, ac: 'organization' },
-          { n: 'investorType', l: 'Investor type', t: 'select', req: true, o: ['Private investor', 'High-net-worth individual', 'Family office', 'Institutional investor', 'Diaspora investor', 'International investment partner', 'Other'] },
-          { n: 'sectors', l: 'Sectors of interest', t: 'chips', o: sectorOptions, opt: true, full: true },
-          { n: 'geography', l: 'Geographic focus', t: 'select', opt: true, o: ['Zimbabwe', 'Southern Africa (SADC)', 'Pan-African', 'Open to all'] },
-          { n: 'ticket', l: 'Indicative ticket size (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 50,000', '50,000 to 250,000', '250,000 to 1 million', '1 million to 5 million', 'Over 5 million'] },
-          { n: 'horizon', l: 'Investment horizon', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 2 years', '2 to 5 years', 'Over 5 years'] },
-          { n: 'ref', l: 'Opportunity reference', t: 'text', opt: true, hint: 'If you are enquiring about a specific listing.' },
-          MESSAGE
-        ])
-      },
       business: {
-        tab: 'Goods & services', no: '02',
+        tab: 'Goods & services', no: '01',
         title: 'Request goods or services',
         intro: 'For individuals, businesses, organisations and institutions. Tell us what you need and we will reply with how we can help.',
         fields: COMMON_A.concat([
@@ -492,27 +475,40 @@
           { n: 'message', l: 'What do you need?', t: 'textarea', req: true, full: true }
         ])
       },
+      supplier: {
+        tab: 'Suppliers', no: '02',
+        title: 'Become a supplier',
+        intro: 'For manufacturers, wholesalers, producers, contractors and service providers. Tell us what you supply and we will contact you when it fits what our customers need.',
+        fields: COMMON_A.concat([
+          { n: 'company', l: 'Company or organisation', t: 'text', req: true, ac: 'organization' },
+          { n: 'supplierType', l: 'Supplier type', t: 'select', req: true, o: ['Manufacturer', 'Wholesaler or distributor', 'Importer or exporter', 'Farmer or producer', 'Contractor', 'Service provider', 'Other'] },
+          { n: 'sectors', l: 'Industries you supply', t: 'chips', o: sectorOptions, opt: true, full: true },
+          { n: 'area', l: 'Where can you deliver?', t: 'select', opt: true, o: ['Zimbabwe', 'South Africa', 'United Kingdom', 'Southern Africa (SADC)', 'Several regions'] },
+          { n: 'website', l: 'Website', t: 'url', opt: true, ac: 'url' },
+          { n: 'message', l: 'What do you supply?', t: 'textarea', req: true, full: true }
+        ])
+      },
       project: {
         tab: 'Businesses & projects', no: '03',
         title: 'Introduce a business or project',
-        intro: 'For owners looking for partners or investment. Submitting does not guarantee funding or any outcome. We will review it and reply either way.',
+        intro: 'For owners looking for suppliers, buyers, services or partners. Submitting does not guarantee any outcome. We will review it and reply either way.',
         fields: COMMON_A.concat([
           { n: 'project', l: 'Business or project name', t: 'text', req: true },
           { n: 'sector', l: 'Sector', t: 'select', req: true, o: sectorOptions.map(function (s) { return s.l; }).concat(['Other']) },
           { n: 'location', l: 'Location', t: 'text', req: true, hint: 'Town or region and country.' },
           { n: 'stage', l: 'Stage', t: 'select', req: true, o: ['Concept', 'Start-up', 'Established business', 'Expansion', 'Feasibility', 'Permitting and approvals', 'Ready to build', 'Under construction', 'Operating'] },
-          { n: 'size', l: 'Estimated size or capital sought (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 250,000', '250,000 to 1 million', '1 million to 10 million', 'Over 10 million'] },
-          { n: 'seeking', l: 'What are you seeking?', t: 'chips', o: ['Equity partner', 'Debt or finance introduction', 'Strategic partner', 'Joint venture', 'Buyer or exit', 'Advisers'].map(function (x) { return { v: x, l: x }; }), opt: true, full: true },
+          { n: 'size', l: 'Estimated project value (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 250,000', '250,000 to 1 million', '1 million to 10 million', 'Over 10 million'] },
+          { n: 'seeking', l: 'What are you seeking?', t: 'chips', o: ['Goods or materials', 'Services or contractors', 'Buyers or customers', 'Suppliers', 'Strategic partner', 'Business advice'].map(function (x) { return { v: x, l: x }; }), opt: true, full: true },
           { n: 'message', l: 'Summary', t: 'textarea', req: true, full: true }
         ])
       },
       partner: {
         tab: 'Strategic partners', no: '04',
         title: 'Partner with us',
-        intro: 'For co-investors, financial institutions, professional advisers, industry specialists and business development partners.',
+        intro: 'For distributors, logistics partners, professional advisers, industry specialists and business development partners.',
         fields: COMMON_A.concat([
           { n: 'organisation', l: 'Organisation', t: 'text', req: true, ac: 'organization' },
-          { n: 'partnerType', l: 'Partner type', t: 'select', req: true, o: ['Co-investor', 'Financial institution', 'Professional adviser', 'Industry specialist', 'Business development partner', 'Other'] },
+          { n: 'partnerType', l: 'Partner type', t: 'select', req: true, o: ['Distributor or reseller', 'Logistics partner', 'Professional adviser', 'Industry specialist', 'Business development partner', 'Other'] },
           { n: 'area', l: 'Area of collaboration', t: 'chips', o: sectorOptions, opt: true, full: true },
           { n: 'message', l: 'How would you like to work together?', t: 'textarea', req: true, full: true }
         ])
@@ -553,7 +549,7 @@
         '<div class="tabpanel__intro"><h2>' + esc(R.title) + '</h2><p class="muted">' + esc(R.intro) + '</p></div>' +
         '<form class="enquiry-form form-grid" data-route="' + k + '" novalidate>' +
         R.fields.map(function (f) { return fieldHTML(k, f); }).join('') +
-        '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that an enquiry is not a contract, and that Ngadya Reigns Group does not provide investment advice or guarantee funding or returns. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
+        '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that an enquiry is not a contract and does not guarantee supply or any particular outcome. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
         '<div class="form-foot full"><p class="small muted">Fields without “optional” are required.</p><button class="btn btn--solid" type="submit">Send enquiry ' + ARROW + '</button></div>' +
         '</form>' +
         '<div class="form-status" role="status" tabindex="-1" hidden></div>' +
@@ -578,12 +574,12 @@
       e.preventDefault(); selectTab(tabs[(n + tabs.length) % tabs.length].getAttribute('data-route'), true);
     });
 
-    // Prefill from URL, e.g. contact.html?route=investor&ref=NR-001
+    // Prefill from URL, e.g. contact.html?route=business&ref=NR-001
     var params = new URLSearchParams(location.search);
     var routeParam = params.get('route');
     if (routeParam && keys.indexOf(routeParam) !== -1) selectTab(routeParam);
     var refParam = params.get('ref');
-    if (refParam) { var refInput = $('#investor-ref'); if (refInput) refInput.value = refParam.slice(0, 40); }
+    if (refParam) { var refInput = $('.tabpanel:not([hidden]) textarea[name="message"]', contactRoot); if (refInput) refInput.value = 'Reference: ' + refParam.slice(0, 40) + '\n'; }
     $$('[data-route-link]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var k = a.getAttribute('data-route-link');

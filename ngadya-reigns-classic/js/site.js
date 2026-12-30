@@ -15,7 +15,7 @@
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
 
-  var ARROW = '<svg class="arrow" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+  var ARROW = '<span class="arrow" aria-hidden="true">&gt;</span>';
   var CROWN = '<svg viewBox="0 0 182 142" aria-hidden="true" fill="currentColor"><path d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect y="124" width="182" height="18"/></svg>';
 
   function esc(s) {

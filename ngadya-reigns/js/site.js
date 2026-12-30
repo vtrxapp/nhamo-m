@@ -303,7 +303,7 @@
       return '<li class="sector-item">' +
         '<button class="sector-btn" type="button" aria-pressed="false" aria-controls="sd-' + s.id + '" data-i="' + i + '">' +
         '<span class="n">' + pad2(i + 1) + '</span><span class="t">' + esc(s.name) + '</span><span class="plus" aria-hidden="true"></span></button>' +
-        '<div class="sector-detail" id="sd-' + s.id + '"><p>' + esc(s.summary) + '</p>' + tagsHTML(s) + '</div></li>';
+        '<div class="sector-detail" id="sd-' + s.id + '">' + (s.image ? '<div class="tile">' + tileHTML({ image: s.image, alt: s.alt, credit: s.credit }) + '</div>' : '') + '<p>' + esc(s.summary) + '</p>' + tagsHTML(s) + '</div></li>';
     }).join('');
 
     var current = -1, shown = -1, swapTimer;

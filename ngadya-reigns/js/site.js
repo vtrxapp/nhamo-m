@@ -466,31 +466,29 @@
         ])
       },
       business: {
-        tab: 'Businesses', no: '02',
-        title: 'Submit your opportunity',
-        intro: 'Introduce your business and what you are looking for. Submitting does not guarantee an introduction or funding. We will review it and reply either way.',
+        tab: 'Goods & services', no: '02',
+        title: 'Request goods or services',
+        intro: 'For individuals, businesses, organisations and institutions. Tell us what you need and we will reply with how we can help.',
         fields: COMMON_A.concat([
-          { n: 'company', l: 'Company name', t: 'text', req: true, ac: 'organization' },
-          { n: 'role', l: 'Your role', t: 'text', opt: true, ac: 'organization-title' },
-          { n: 'sector', l: 'Sector', t: 'select', req: true, o: sectorOptions.map(function (s) { return s.l; }).concat(['Other']) },
-          { n: 'stage', l: 'Business stage', t: 'select', req: true, o: ['Start-up', 'Early revenue', 'Established', 'Expansion', 'Mature'] },
-          { n: 'seeking', l: 'What are you seeking?', t: 'chips', o: ['Equity partner', 'Debt or finance introduction', 'Strategic partner', 'Joint venture', 'Buyer or exit', 'Advisers'].map(function (x) { return { v: x, l: x }; }), opt: true, full: true },
-          { n: 'amount', l: 'Capital sought (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 50,000', '50,000 to 250,000', '250,000 to 1 million', '1 million to 5 million', 'Over 5 million'] },
+          { n: 'company', l: 'Company or organisation', t: 'text', opt: true, ac: 'organization' },
+          { n: 'clientType', l: 'I am enquiring as', t: 'select', req: true, o: ['Individual', 'Business', 'Organisation', 'Institution'] },
+          { n: 'sector', l: 'Service needed', t: 'select', req: true, o: sectorOptions.map(function (s) { return s.l; }).concat(['Other']) },
           { n: 'website', l: 'Website', t: 'url', opt: true, ac: 'url' },
-          { n: 'message', l: 'Describe the business and the opportunity', t: 'textarea', req: true, full: true }
+          { n: 'message', l: 'What do you need?', t: 'textarea', req: true, full: true }
         ])
       },
       project: {
-        tab: 'Project owners', no: '03',
-        title: 'Introduce a project',
-        intro: 'For developers and owners of projects such as construction, property, mining, agriculture and logistics. Tell us where the project stands today.',
+        tab: 'Businesses & projects', no: '03',
+        title: 'Introduce a business or project',
+        intro: 'For owners looking for partners or investment. Submitting does not guarantee funding or any outcome. We will review it and reply either way.',
         fields: COMMON_A.concat([
-          { n: 'project', l: 'Project name', t: 'text', req: true },
-          { n: 'sector', l: 'Project sector', t: 'select', req: true, o: sectorOptions.map(function (s) { return s.l; }).concat(['Other']) },
-          { n: 'location', l: 'Project location', t: 'text', req: true, hint: 'Town or region and country.' },
-          { n: 'stage', l: 'Project stage', t: 'select', req: true, o: ['Concept', 'Feasibility', 'Permitting and approvals', 'Ready to build', 'Under construction', 'Operating'] },
-          { n: 'size', l: 'Estimated project size (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 250,000', '250,000 to 1 million', '1 million to 10 million', 'Over 10 million'] },
-          { n: 'message', l: 'Project summary', t: 'textarea', req: true, full: true }
+          { n: 'project', l: 'Business or project name', t: 'text', req: true },
+          { n: 'sector', l: 'Sector', t: 'select', req: true, o: sectorOptions.map(function (s) { return s.l; }).concat(['Other']) },
+          { n: 'location', l: 'Location', t: 'text', req: true, hint: 'Town or region and country.' },
+          { n: 'stage', l: 'Stage', t: 'select', req: true, o: ['Concept', 'Start-up', 'Established business', 'Expansion', 'Feasibility', 'Permitting and approvals', 'Ready to build', 'Under construction', 'Operating'] },
+          { n: 'size', l: 'Estimated size or capital sought (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 250,000', '250,000 to 1 million', '1 million to 10 million', 'Over 10 million'] },
+          { n: 'seeking', l: 'What are you seeking?', t: 'chips', o: ['Equity partner', 'Debt or finance introduction', 'Strategic partner', 'Joint venture', 'Buyer or exit', 'Advisers'].map(function (x) { return { v: x, l: x }; }), opt: true, full: true },
+          { n: 'message', l: 'Summary', t: 'textarea', req: true, full: true }
         ])
       },
       partner: {
@@ -540,7 +538,7 @@
         '<div class="tabpanel__intro"><h2>' + esc(R.title) + '</h2><p class="muted">' + esc(R.intro) + '</p></div>' +
         '<form class="enquiry-form form-grid" data-route="' + k + '" novalidate>' +
         R.fields.map(function (f) { return fieldHTML(k, f); }).join('') +
-        '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that Ngadya Reigns Group facilitates introductions and does not provide investment advice or guarantee funding, returns or any outcome. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
+        '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that an enquiry is not a contract, and that Ngadya Reigns Group does not provide investment advice or guarantee funding or returns. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
         '<div class="form-foot full"><p>Fields without “optional” are required.</p><button class="wipe-btn" type="submit"><span>Send enquiry</span></button></div>' +
         '</form>' +
         '<div class="form-status" role="status" tabindex="-1" hidden></div>' +

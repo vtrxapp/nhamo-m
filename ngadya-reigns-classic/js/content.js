@@ -26,68 +26,68 @@ window.NR = {
   sectors: [
     {
       id: 'trading', name: 'General Trading & Wholesale',
-      summary: 'Distribution, supply and wholesale businesses that move goods to market across Zimbabwe, South Africa and the region.',
-      tags: ['Distribution', 'Supply contracts', 'Wholesale networks'],
+      summary: 'General trading, wholesale and supply of goods to individuals, businesses, organisations and institutions.',
+      tags: ['Wholesale', 'Supply', 'Distribution'],
       image: 'assets/img/sectors/trading.jpg', alt: 'Aisle of stacked pallets in a warehouse', alt: '', credit: ''
     },
     {
       id: 'construction', name: 'Construction & Building Services',
-      summary: 'Contractors, building-services firms and developments that need capital, partners or project introductions.',
-      tags: ['Contractors', 'Building services', 'Developments'],
+      summary: 'Construction and building services, from repairs and renovations to larger building work.',
+      tags: ['Building', 'Renovations', 'Projects'],
       image: 'assets/img/sectors/construction.jpg', alt: 'Site team on a large concrete slab', alt: '', credit: ''
     },
     {
       id: 'logistics', name: 'Transport & Logistics',
-      summary: 'Haulage, freight, warehousing and last-mile operators connecting producers, borders and buyers.',
+      summary: 'Transport and logistics that move goods locally and across borders.',
       tags: ['Haulage', 'Warehousing', 'Cross-border freight'],
       image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road', alt: '', credit: ''
     },
     {
       id: 'import-export', name: 'Import & Export',
-      summary: 'Businesses trading goods between Zimbabwe, South Africa, the UK and wider markets, and the trade finance and partnerships behind them.',
-      tags: ['Trade partnerships', 'Sourcing', 'Market access'],
+      summary: 'Importing and exporting goods between local, regional and international markets.',
+      tags: ['Sourcing', 'Trade partnerships', 'Market access'],
       image: 'assets/img/sectors/import-export.jpg', alt: 'Container ship being loaded under port cranes', alt: '', credit: ''
     },
     {
       id: 'it', name: 'IT & Computer Services',
-      summary: 'Technology services, software and digital businesses building Africa\'s next layer of infrastructure.',
-      tags: ['Software', 'Managed IT', 'Digital services'],
+      summary: 'IT and computer services, equipment and support.',
+      tags: ['IT support', 'Computers', 'Digital services'],
       image: 'assets/img/sectors/it.jpg', alt: 'Cabling in server racks', alt: '', credit: ''
     },
     {
       id: 'property', name: 'Property Management & Real Estate',
-      summary: 'Residential, commercial and mixed-use property, and the managers who keep it performing.',
-      tags: ['Commercial', 'Residential', 'Property management'],
+      summary: 'Property management and real estate services for residential and commercial property.',
+      tags: ['Property management', 'Residential', 'Commercial'],
       image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street', alt: '', credit: ''
     },
     {
       id: 'agriculture', name: 'Agriculture & Farming',
-      summary: 'Farms, agro-processors and agribusinesses across the value chain, from field to packhouse to market.',
-      tags: ['Primary production', 'Agro-processing', 'Value chains'],
+      summary: 'Agriculture and farming, and the supply of produce and farm needs.',
+      tags: ['Farming', 'Produce', 'Value chain'],
       image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field', alt: '', credit: ''
     },
     {
       id: 'cleaning', name: 'Cleaning & Maintenance Services',
-      summary: 'Facilities, cleaning and maintenance companies with contracted, recurring service revenue.',
-      tags: ['Facilities', 'Contract services', 'Maintenance'],
+      summary: 'Cleaning and maintenance for homes, offices, facilities and institutions.',
+      tags: ['Cleaning', 'Facilities', 'Maintenance'],
       image: 'assets/img/sectors/cleaning.jpg', alt: 'Cleaners vacuuming and wiping down a kitchen', alt: '', credit: ''
     },
     {
       id: 'consultancy', name: 'Marketing & Business Consultancy',
-      summary: 'Advisory, marketing and business-services firms that help companies grow, and partners who scale with them.',
-      tags: ['Advisory', 'Marketing', 'Business services'],
+      summary: 'Marketing and business consultancy that helps organisations plan, promote and grow.',
+      tags: ['Marketing', 'Advisory', 'Business services'],
       image: 'assets/img/sectors/consultancy.jpg', alt: 'Team planning with notes on a wall', alt: '', credit: ''
     },
     {
-      id: 'vehicles', name: 'Car Sales & Vehicle Trading',
-      summary: 'Dealerships, vehicle importers and fleet traders, and the stock finance and partners they rely on.',
-      tags: ['Dealerships', 'Vehicle imports', 'Fleet'],
+      id: 'vehicles', name: 'Motor Vehicle Sales & Trading',
+      summary: 'Motor vehicle sales and trading, including sourcing vehicles to order.',
+      tags: ['Vehicle sales', 'Vehicle imports', 'Fleet'],
       image: 'assets/img/sectors/vehicles.jpg', alt: 'Saloon car on a highway', alt: '', credit: ''
     },
     {
       id: 'mining', name: 'Civil Maintenance & Mining',
-      summary: 'Mining operations, mining services and civil maintenance contractors supporting the resource sectors of Zimbabwe and South Africa.',
-      tags: ['Mining services', 'Civil works', 'Plant & equipment'],
+      summary: 'Civil maintenance and mining, with the services, plant and supplies that support them.',
+      tags: ['Civil works', 'Mining services', 'Plant & equipment'],
       image: 'assets/img/sectors/mining.jpg', alt: 'Excavators and trucks in an open-cast mine', alt: '', credit: ''
     }
   ],

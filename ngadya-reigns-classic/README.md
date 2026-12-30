@@ -19,6 +19,7 @@ or serve the folder with any static host.
 - `js/ambient.js` draws the background that changes as you scroll. Each section picks
   its artwork with `data-scene` (`threads`, `coursing`, `rings`, `aurora`, `peaks`, `none`).
 - The crown intro plays once per browser session.
+- The "We connect suppliers with businesses" sentence on the home page changes by itself. Its words are in `index.html` (`data-connect`).
 - The city slideshow on the home page is in `index.html` (`data-slides`), with photos in `assets/img/cities/`.
 - `js/crown.js` draws the gold particle crown on the home page. It shows on wide screens only.
 - Everything is static for visitors who ask their system for reduced motion.

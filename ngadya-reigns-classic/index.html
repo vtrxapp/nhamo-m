@@ -96,20 +96,15 @@
 </section>
 
 <section class="section section--deep on-dark" data-scene="none" aria-labelledby="connect-title">
-  <div class="container">
+  <div class="container" data-connect>
     <div class="split-head">
       <h2 class="display-2" id="connect-title" data-split><span class="line"><span>Many industries.</span></span><span class="line"><span>One <em>crown.</em></span></span></h2>
       <p class="muted-dark connect__lead" data-reveal>We bring industries, suppliers, markets and service providers together, so our customers can reach many solutions through one trusted partner.</p>
     </div>
-    <div class="connect" data-connect>
-      <svg class="connect__lines" aria-hidden="true" focusable="false"></svg>
-      <ul class="connect__side" role="list" aria-label="What we bring together">
-        <li>Industries</li><li>Suppliers</li><li>Markets</li><li>Service providers</li>
-      </ul>
-      <div class="connect__crown"><svg class="crown-draw" viewBox="-2 -2 186 146" aria-hidden="true"><path pathLength="1" d="M0 105V31l54 40L91 0l37 71 54-40v74z"/><rect pathLength="1" y="124" width="182" height="18"/></svg></div>
-      <ul class="connect__side connect__side--out" role="list" aria-label="Who we serve">
-        <li>Individuals</li><li>Businesses</li><li>Organisations</li><li>Institutions</li>
-      </ul>
+    <p class="connect__say" aria-hidden="true" data-reveal><span>We connect</span><span class="connect__slot"><em class="on">industries</em><em>suppliers</em><em>markets</em><em>service providers</em></span><span>with</span><span class="connect__slot"><em class="on">individuals</em><em>businesses</em><em>organisations</em><em>institutions</em></span></p>
+    <div class="connect__pick" data-reveal>
+      <div role="group" aria-label="What we bring together"><button type="button" aria-pressed="true">Industries</button><button type="button" aria-pressed="false">Suppliers</button><button type="button" aria-pressed="false">Markets</button><button type="button" aria-pressed="false">Service providers</button></div>
+      <div role="group" aria-label="Who we serve"><button type="button" aria-pressed="true">Individuals</button><button type="button" aria-pressed="false">Businesses</button><button type="button" aria-pressed="false">Organisations</button><button type="button" aria-pressed="false">Institutions</button></div>
     </div>
   </div>
 </section>

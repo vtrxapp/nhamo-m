@@ -411,40 +411,34 @@
   }
 
   /* ------------------------------------------------------------------------
-     Motion graphic: lines run from each supplier-side label into the crown,
-     and out to each customer label. Points of light travel them while the
-     graphic is on screen. The labels are real text; only the lines are drawn.
+     "We connect suppliers with businesses": the two gold words take turns to
+     change while the sentence is on screen. Choosing a word below sets it and
+     stops the changing. Nothing moves by itself with reduced motion.
      ------------------------------------------------------------------------ */
   $$('[data-connect]').forEach(function (el) {
-    var svg = $('.connect__lines', el), crown = $('.connect__crown', el), sides = $$('.connect__side', el);
-    var draw = function () {
-      var b = el.getBoundingClientRect(), c = crown.getBoundingClientRect(), html = '', cy = c.top + c.height / 2 - b.top;
-      if (!b.width) return;
-      svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
-      sides.forEach(function (side, out) {
-        $$('li', side).forEach(function (li, i, all) {
-          // offset sizes ignore the labels' slide-in, so the lines meet their resting place
-          var left = li.offsetLeft, y = li.offsetTop + li.offsetHeight / 2, gap = Math.min(16, c.width * 0.16);
-          var end = cy + (i - (all.length - 1) / 2) * c.height * 0.16;
-          var x0 = out ? c.right - b.left + gap : left + li.offsetWidth + gap, x1 = out ? left - gap : c.left - b.left - gap;
-          var y0 = out ? end : y, y1 = out ? y : end, m = (x1 - x0) * 0.5;
-          var d = 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'C' + (x0 + m).toFixed(1) + ' ' + y0.toFixed(1) + ' ' + (x1 - m).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
-          html += '<path class="connect__line" pathLength="1" style="--i:' + i + ';--o:' + out + '" d="' + d + '"/><path class="connect__pulse" pathLength="1" style="--i:' + i + ';--o:' + out + '" d="' + d + '"/>';
-        });
+    var slots = $$('.connect__slot', el).map(function (s) { return $$('em', s); });
+    var picks = $$('.connect__pick > div', el).map(function (g) { return $$('button', g); });
+    var now = [0, 0], turn = 0, timer = 0, chosen = false;
+    function set(g, i) {
+      if (i === now[g]) return;
+      slots[g].forEach(function (w, k) { w.className = k === i ? 'on' : k === now[g] ? 'off' : ''; });
+      picks[g].forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      now[g] = i;
+    }
+    function stop() { clearInterval(timer); timer = 0; }
+    function play() {
+      if (chosen || timer || reduceMotion) return;
+      timer = setInterval(function () { set(turn, (now[turn] + 1) % slots[turn].length); turn = 1 - turn; }, 2400);
+    }
+    picks.forEach(function (group, g) {
+      group.forEach(function (b, i) {
+        b.addEventListener('click', function () { chosen = true; stop(); set(g, i); });
       });
-      svg.innerHTML = html;
-    };
-    draw();
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(draw);
-    var width = window.innerWidth;
-    window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; draw(); } });
-    if (!canObserve) { el.classList.add('is-in'); return; }
+    });
+    if (!canObserve) { play(); return; }
     new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.intersectionRatio > 0.3) el.classList.add('is-in');
-        el.classList.toggle('is-live', e.isIntersecting);
-      });
-    }, { threshold: [0, 0.35] }).observe(el);
+      if (entries[entries.length - 1].isIntersecting) play(); else stop();
+    }, { threshold: 0.2 }).observe($('.connect__say', el));
   });
 
   /* ------------------------------------------------------------------------

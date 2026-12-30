@@ -1,3 +1,2 @@
 User-agent: *
 Allow: /
-# Add a Sitemap: line here once the live domain is known.

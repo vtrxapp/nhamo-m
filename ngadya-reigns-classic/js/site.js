@@ -86,7 +86,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Plates: generated chevron artwork (Great Zimbabwe coursing motif),
+     Plates: chevron artwork (Great Zimbabwe coursing motif),
      or a photo when one is configured
      ------------------------------------------------------------------------ */
   var plateCount = 0;
@@ -284,7 +284,7 @@
       '<div class="card__meta"><span>' + esc(a.category) + '</span>' + '</div>' +
       '<h3 class="card__title">' + esc(a.title) + '</h3>' +
       '<p class="card__text">' + esc(a.excerpt) + '</p>' +
-      (a.date ? '<div class="card__foot" style="margin-top:24px"><span class="small muted">' + esc(a.date) + (a.read ? ' · ' + esc(a.read) : '') + '</span></div>' : '') +
+      (a.date ? '<div class="card__foot" style="margin-top:24px"><span class="small muted">' + esc(a.date) + (a.read ? ', ' + esc(a.read) : '') + '</span></div>' : '') +
       '</div></li>';
   }
   var insGrid = $('#insight-grid');
@@ -308,7 +308,7 @@
         feat.innerHTML = '<div class="plate mask" data-reveal>' + '<div style="position:absolute;inset:0">' + plateHTML({ seed: f.id + 'feature', variant: 'converge', image: f.image, alt: f.alt, credit: f.credit }) + '</div></div>' +
           '<div><div class="card__meta" style="justify-content:flex-start;gap:16px"><span>' + esc(f.category) + '</span>' + '</div>' +
           '<h2 class="display-3">' + esc(f.title) + '</h2><p class="lead muted">' + esc(f.excerpt) + '</p>' +
-          (f.date ? '<p class="small muted" style="margin-top:20px">' + esc(f.date) + (f.read ? ' · ' + esc(f.read) : '') + '</p>' : '') + '</div>';
+          (f.date ? '<p class="small muted" style="margin-top:20px">' + esc(f.date) + (f.read ? ', ' + esc(f.read) : '') + '</p>' : '') + '</div>';
       }
     }
     if (chipsEl) {
@@ -451,7 +451,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Contact: four enquiry routes, generated from one schema
+     Contact: four enquiry forms, built from one list of fields
      ------------------------------------------------------------------------ */
   var contactRoot = $('#enquiry');
   if (contactRoot) {
@@ -491,14 +491,14 @@
       project: {
         tab: 'Businesses & projects', no: '03',
         title: 'Introduce a business or project',
-        intro: 'For owners looking for suppliers, buyers, services or partners. Submitting does not guarantee any outcome. We will review it and reply either way.',
+        intro: 'For owners looking for suppliers, buyers, services or partners. We will review your details and reply either way. Submitting this form does not guarantee any outcome.',
         fields: COMMON_A.concat([
           { n: 'project', l: 'Business or project name', t: 'text', req: true },
           { n: 'sector', l: 'Sector', t: 'select', req: true, o: sectorOptions.map(function (s) { return s.l; }).concat(['Other']) },
-          { n: 'location', l: 'Location', t: 'text', req: true, hint: 'Town or region and country.' },
+          { n: 'location', l: 'Location', t: 'text', req: true, hint: 'Town or region, and country.' },
           { n: 'stage', l: 'Stage', t: 'select', req: true, o: ['Concept', 'Start-up', 'Established business', 'Expansion', 'Feasibility', 'Permitting and approvals', 'Ready to build', 'Under construction', 'Operating'] },
           { n: 'size', l: 'Estimated project value (USD)', t: 'select', opt: true, o: ['Prefer to discuss', 'Under 250,000', '250,000 to 1 million', '1 million to 10 million', 'Over 10 million'] },
-          { n: 'seeking', l: 'What are you seeking?', t: 'chips', o: ['Goods or materials', 'Services or contractors', 'Buyers or customers', 'Suppliers', 'Strategic partner', 'Business advice'].map(function (x) { return { v: x, l: x }; }), opt: true, full: true },
+          { n: 'seeking', l: 'What are you looking for?', t: 'chips', o: ['Goods or materials', 'Services or contractors', 'Buyers or customers', 'Suppliers', 'Strategic partner', 'Business advice'].map(function (x) { return { v: x, l: x }; }), opt: true, full: true },
           { n: 'message', l: 'Summary', t: 'textarea', req: true, full: true }
         ])
       },
@@ -550,7 +550,7 @@
         '<form class="enquiry-form form-grid" data-route="' + k + '" novalidate>' +
         R.fields.map(function (f) { return fieldHTML(k, f); }).join('') +
         '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that an enquiry is not a contract and does not guarantee supply or any particular outcome. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
-        '<div class="form-foot full"><p class="small muted">Fields without “optional” are required.</p><button class="btn btn--solid" type="submit">Send enquiry ' + ARROW + '</button></div>' +
+        '<div class="form-foot full"><p class="small muted">All fields are required unless marked optional.</p><button class="btn btn--solid" type="submit">Send enquiry ' + ARROW + '</button></div>' +
         '</form>' +
         '<div class="form-status" role="status" tabindex="-1" hidden></div>' +
         '</section>';
@@ -641,7 +641,7 @@
         status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to the Ngadya Reigns Group team. Your enquiry has not been sent until you press send there.</p><p><a class="link-cta" href="' + href + '">Open it again ' + ARROW + '</a></p><details style="margin-top:16px"><summary class="small">Show enquiry summary</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
         window.location.href = href;
       } else {
-        status.innerHTML = '<h3>Your enquiry was not sent</h3><p>The form works, but no recipient email address has been set yet. To go live, add one as <code>site.email</code> in <code>js/content.js</code>, or connect a form service.</p><details open style="margin-top:16px"><summary class="small">What would have been sent</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
+        status.innerHTML = '<h3>Your enquiry was not sent</h3><p>Please call or WhatsApp us instead.</p><details open style="margin-top:16px"><summary class="small">Show enquiry summary</summary><pre style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin-top:12px">' + esc(text) + '</pre></details>';
       }
       status.hidden = false; status.focus();
     });

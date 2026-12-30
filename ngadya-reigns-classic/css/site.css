@@ -373,7 +373,7 @@ em, .serif-em { font-family: var(--serif); font-style: italic; font-weight: 500;
 .swap { transition: opacity .35s var(--ease), transform .5s var(--ease-out); }
 .swap.is-swapping { opacity: 0; transform: translateY(8px); }
 
-/* Plates: generated artwork or a photo, with a gradient frame */
+/* Plates: artwork or a photo, with a gradient frame */
 .plate {
   position: relative; overflow: hidden; background: linear-gradient(150deg, var(--deep) 0%, var(--midnight) 70%);
   isolation: isolate;

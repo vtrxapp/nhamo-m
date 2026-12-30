@@ -9,10 +9,9 @@ or serve the folder with any static host.
   types of opportunity and topics. Add `ref` and `country` only for a real, authorised listing.
   The group trades and supplies goods and services: do not add investment or capital content.
 - **Photos:** give any sector, opportunity or insight an `image` path (plus `alt`
-  and `credit`) in `js/content.js`. Without one, a generated gold-on-navy plate is shown.
+  and `credit`) in `js/content.js`. Without one, a gold-on-navy pattern is shown.
 - **Contact details:** fill `site.email`, `phone`, `whatsapp` and `address` in
   `js/content.js`. Once `email` is set, the enquiry forms open a pre-filled email to that address.
-  Until then they run in preview mode and send nothing.
 - **Legal text:** the footer disclaimer and `privacy.html` still need a legal review.
 
 ## Motion

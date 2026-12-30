@@ -5,7 +5,7 @@
    details. No build step: save and refresh.
 
    Images: every sector, opportunity and insight has an `image` field.
-   Leave it empty ('') to show the generated chevron artwork, or set it to a
+   Leave it empty ('') to show the chevron artwork, or set it to a
    path such as 'assets/img/agriculture.webp' (with `alt` and `credit`) to
    show a photo. Use photos you own or have a licence for.
    ========================================================================== */
@@ -61,8 +61,8 @@ window.NR = {
     },
     {
       id: 'agriculture', name: 'Agriculture & Farming',
-      summary: 'Agriculture and farming, and the supply of produce and farm needs.',
-      tags: ['Farming', 'Produce', 'Value chain'],
+      summary: 'Agriculture and farming, including fresh produce and farm supplies.',
+      tags: ['Farming', 'Produce', 'Farm supplies'],
       image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field', alt: '', credit: ''
     },
     {
@@ -140,25 +140,25 @@ window.NR = {
     {
       id: 'i1', featured: true, category: 'Market perspectives',
       title: 'Trading across African markets',
-      excerpt: 'Long-term partnership, local knowledge and building relationships before transactions.',
+      excerpt: 'Why local knowledge and long-term relationships matter in trade.',
       image: 'assets/img/sectors/consultancy.jpg', alt: 'Team planning with notes on a wall'
     },
     {
       id: 'i2', category: 'Zimbabwean business',
-      title: 'Zimbabwe\'s business landscape',
-      excerpt: 'The sectors, regions and business owners shaping trade across the country.',
+      title: 'Doing business in Zimbabwe',
+      excerpt: 'The sectors, regions and business owners behind trade in the country.',
       image: 'assets/img/sectors/property.jpg', alt: 'Office towers seen from the street'
     },
     {
       id: 'i3', category: 'Agriculture',
       title: 'From field to market',
-      excerpt: 'The gaps in the agricultural value chain, and the kind of partners who can help close them.',
+      excerpt: 'What it takes to get farm produce to buyers, and who can help along the way.',
       image: 'assets/img/sectors/agriculture.jpg', alt: 'Farmers gathering the harvest in a field'
     },
     {
       id: 'i4', category: 'Infrastructure',
       title: 'Trade corridors across SADC',
-      excerpt: 'How regional corridors shape transport, warehousing and cross-border trade.',
+      excerpt: 'How the main regional routes affect transport, warehousing and cross-border trade.',
       image: 'assets/img/sectors/logistics.jpg', alt: 'Truck on a mountain road'
     },
     {

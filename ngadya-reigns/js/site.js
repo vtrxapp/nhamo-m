@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ngadya Reigns Investments: site behaviour
+   Ngadya Reigns Group: site behaviour
    Plain JavaScript, no dependencies. Every feature checks that its elements
    exist, so one file serves every page. There are no scroll effects.
    ========================================================================== */
@@ -540,7 +540,7 @@
         '<div class="tabpanel__intro"><h2>' + esc(R.title) + '</h2><p class="muted">' + esc(R.intro) + '</p></div>' +
         '<form class="enquiry-form form-grid" data-route="' + k + '" novalidate>' +
         R.fields.map(function (f) { return fieldHTML(k, f); }).join('') +
-        '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that Ngadya Reigns Investments facilitates introductions and does not provide investment advice or guarantee funding, returns or any outcome. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
+        '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that Ngadya Reigns Group facilitates introductions and does not provide investment advice or guarantee funding, returns or any outcome. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
         '<div class="form-foot full"><p>Fields without “optional” are required.</p><button class="wipe-btn" type="submit"><span>Send enquiry</span></button></div>' +
         '</form>' +
         '<div class="form-status" role="status" tabindex="-1" hidden></div>' +
@@ -629,7 +629,7 @@
       if (to) {
         var subject = 'Website enquiry: ' + R.tab + ' (' + (form.elements.name.value || '').trim() + ')';
         var href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-        status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to the Ngadya Reigns Investments team. Your enquiry has not been sent until you press send there.</p><p><a class="more" href="' + href + '">Open it again ' + ARROW + '</a></p><details><summary>Show enquiry summary</summary><pre>' + esc(text) + '</pre></details>';
+        status.innerHTML = '<h3>Thank you' + (who ? ', ' + esc(who) : '') + '.</h3><p>Your email app should now open with this enquiry ready to send to the Ngadya Reigns Group team. Your enquiry has not been sent until you press send there.</p><p><a class="more" href="' + href + '">Open it again ' + ARROW + '</a></p><details><summary>Show enquiry summary</summary><pre>' + esc(text) + '</pre></details>';
         window.location.href = href;
       } else {
         status.innerHTML = '<h3>Preview mode: nothing was sent</h3><p>The form works, but no recipient email address has been set yet. To go live, add one as <code>site.email</code> in <code>js/content.js</code>, or connect a form service.</p><details open><summary>What would have been sent</summary><pre>' + esc(text) + '</pre></details>';

@@ -1,4 +1,4 @@
-# Ngadya Reigns Investments: website
+# Ngadya Reigns Group: website
 
 Static site: plain HTML, CSS and JavaScript, no build step. Open `index.html`,
 or serve the folder with any static host.

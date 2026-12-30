@@ -1,4 +1,4 @@
-# Ngadya Reigns Investments: website
+# Ngadya Reigns Group: website
 
 This is the chosen design for the site. The earlier navy-and-gold design is kept in
 `../ngadya-reigns-classic/` for reference.

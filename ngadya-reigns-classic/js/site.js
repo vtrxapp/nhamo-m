@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ngadya Reigns Investments: site behaviour
+   Ngadya Reigns Group: site behaviour
    Plain JavaScript, no dependencies. Every feature checks that its elements
    exist, so one file serves every page.
    ========================================================================== */
@@ -517,7 +517,7 @@
         '<div class="tabpanel__intro"><h2>' + esc(R.title) + '</h2><p class="muted">' + esc(R.intro) + '</p></div>' +
         '<form class="enquiry-form form-grid" data-route="' + k + '" novalidate>' +
         R.fields.map(function (f) { return fieldHTML(k, f); }).join('') +
-        '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that Ngadya Reigns Investments facilitates introductions and does not provide investment advice or guarantee funding, returns or any outcome. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
+        '<div class="field full"><label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="' + k + '-consent-err"><span>I understand that Ngadya Reigns Group facilitates introductions and does not provide investment advice or guarantee funding, returns or any outcome. I agree to be contacted about this enquiry.</span></label><p class="err" id="' + k + '-consent-err" aria-live="polite"></p></div>' +
         '<div class="form-foot full"><p class="small muted">Fields without “optional” are required.</p><button class="btn btn--solid" type="submit">Send enquiry ' + ARROW + '</button></div>' +
         '</form>' +
         '<div class="form-status" role="status" tabindex="-1" hidden></div>' +

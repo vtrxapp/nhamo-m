@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ngadya Reigns Investments: particle image
+   Ngadya Reigns Group: particle image
    --------------------------------------------------------------------------
    Draws a monochrome image as a field of short-lived particles (WebGL2,
    transform feedback, no dependencies). Each particle is born at a random

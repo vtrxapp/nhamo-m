@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ngadya Reigns Investments: ambient scroll background
+   Ngadya Reigns Group: ambient scroll background
    --------------------------------------------------------------------------
    One fixed canvas sits behind the page. Each section names a scene with
    data-scene="threads|coursing|rings|peaks|aurora". As a section reaches

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ngadya Reigns Investments: editable site content
+   Ngadya Reigns Group: editable site content
    --------------------------------------------------------------------------
    Edit this file to change sectors, opportunities, insights and contact
    details. No build step: save and refresh.
@@ -12,10 +12,10 @@
 window.NR = {
 
   site: {
-    name: 'Ngadya Reigns Investments',
+    name: 'Ngadya Reigns Group',
     // PLACEHOLDERS: fill these in before launch. While `email` is empty,
     // the contact forms run in preview mode and send nothing.
-    email: 'ngadyarinvestments@outlook.com',
+    email: 'ngadyargroup@outlook.com',
     phone: '+263 79 100 1926',          // Harare
     phoneCapeTown: '+27 73 820 4035',
     whatsapp: '263791001926',          // international format without +, e.g. '2637xxxxxxxx'

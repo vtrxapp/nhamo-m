@@ -89,7 +89,7 @@
   }
   var SCENES = {
     threads: function (t, p, y, tone) {
-      var steps = small ? 26 : 44, X0 = -20, span = W + 40, i, j, u;
+      var steps = small ? 52 : 64, X0 = -20, span = W + 40, i, j, u;
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       for (i = 0; i < threads.length; i++) {
         var th = threads[i];

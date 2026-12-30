@@ -19,9 +19,12 @@ or serve the folder with any static host.
 - `js/ambient.js` draws the background that changes as you scroll. Each section picks
   its artwork with `data-scene` (`threads`, `coursing`, `rings`, `aurora`, `peaks`, `none`).
 - The crown intro plays once per browser session.
+- The city slideshow on the home page is in `index.html` (`data-slides`), with photos in `assets/img/cities/`.
 - `js/crown.js` draws the gold particle crown on the home page. It shows on wide screens only.
 - Everything is static for visitors who ask their system for reduced motion.
 
 ## Photos
 
 `assets/img/sectors/` is in colour. `agriculture.jpg` and `cleaning.jpg` were supplied by the client side: confirm permission to publish them before launch. The rest are Unsplash (Unsplash License) illustrations.
+
+`assets/img/cities/` holds the slideshow photos, all from Unsplash (Unsplash License): Harare by Tatenda Mapigoti, Cape Town by Jamar Cromwell, London by David Monaghan.

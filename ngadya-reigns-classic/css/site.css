@@ -395,6 +395,21 @@ em, .serif-em { font-family: var(--serif); font-style: italic; font-weight: 500;
 .plate__caption { position: absolute; left: 20px; bottom: 16px; z-index: 2; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255, 255, 255, .65); }
 .plate__credit { position: absolute; right: 12px; bottom: 10px; z-index: 3; font-size: 10px; color: rgba(255, 255, 255, .7); }
 
+/* City slideshow on the home page */
+.slides { position: absolute; inset: 0; }
+.slides::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8, 22, 36, 0) 55%, rgba(8, 22, 36, .82)); }
+.slides img { opacity: 0; transform: scale(1.06); transition: opacity 1.4s var(--ease-out), transform 7s linear; }
+.slides img.is-active { opacity: 1; transform: none; }
+.slides__bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); padding: 0 clamp(16px, 2vw, 26px) 10px; }
+.slides__bar button { min-height: 44px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .78); font: inherit; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: color .3s; }
+.slides__bar button:hover, .slides__bar button.is-active { color: #fff; }
+.slides__bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.slides__city span { display: block; padding-block: 5px; background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
+.slides__city.is-active span { background-size: 100% 1px; }
+.slides__bar .slides__pause { margin-left: auto; width: 44px; margin-right: -12px; display: grid; place-items: center; }
+.slides__pause i { display: block; width: 10px; height: 12px; border: solid currentColor; border-width: 0 3px; }
+.slides__pause.is-paused i { width: 0; height: 0; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+
 /* Mask reveal for plates and images */
 .mask { clip-path: inset(0 0 0 0); }
 .js .mask[data-reveal] { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--ease-out); }

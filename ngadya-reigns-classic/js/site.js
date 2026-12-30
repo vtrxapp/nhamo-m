@@ -171,6 +171,37 @@
   }
   $$('[data-plate]').forEach(fillPlate);
 
+  /* City slideshow: changes every five seconds while it is on screen.
+     Choosing a city, or the pause button, stops it. With reduced motion it
+     never moves by itself. */
+  $$('[data-slides]').forEach(function (root) {
+    var imgs = $$('img', root), now = 0, timer = 0, seen = false, held = false, playing = !reduceMotion;
+    if (imgs.length < 2) return;
+    root.insertAdjacentHTML('beforeend', '<div class="slides__bar">' + imgs.map(function (im) {
+      return '<button class="slides__city" type="button"><span>' + esc(im.getAttribute('data-city')) + '</span></button>';
+    }).join('') + '<button class="slides__pause" type="button"><i aria-hidden="true"></i></button></div>');
+    var tabs = $$('.slides__city', root), pause = $('.slides__pause', root);
+    function show(i) {
+      now = i;
+      imgs.forEach(function (im, k) { im.classList.toggle('is-active', k === i); im.setAttribute('aria-hidden', String(k !== i)); });
+      tabs.forEach(function (b, k) { b.classList.toggle('is-active', k === i); b.setAttribute('aria-pressed', String(k === i)); });
+    }
+    function run() {
+      clearInterval(timer); timer = 0;
+      if (playing && seen && !held && !document.hidden) timer = setInterval(function () { show((now + 1) % imgs.length); }, 5000);
+      pause.classList.toggle('is-paused', !playing);
+      pause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    }
+    tabs.forEach(function (b, k) { b.addEventListener('click', function () { playing = false; show(k); run(); }); });
+    pause.addEventListener('click', function () { playing = !playing; run(); });
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { held = true; run(); } });
+    root.addEventListener('pointerleave', function () { held = false; run(); });
+    document.addEventListener('visibilitychange', run);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }, { threshold: .3 }).observe(root);
+    else seen = true;
+    show(0); run();
+  });
+
   /* Page-hero artwork */
   $$('[data-hero-art]').forEach(function (el) { el.innerHTML = plateSVG(el.getAttribute('data-hero-art'), el.getAttribute('data-variant') || 'converge'); });
 

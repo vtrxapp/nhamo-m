@@ -840,7 +840,7 @@ html.ambient .hero__vignette { z-index: 0; }
 /* Many industries, one crown */
 .connect__lead { max-width: 30em; color: rgba(255, 255, 255, .74); }
 .connect__say { max-width: none; margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(45px, 8.6vw, 124px); line-height: 1.06; letter-spacing: -.02em; }
-.connect__say > span { display: block; }
+.connect__line, .connect__line > span { display: block; }
 .connect__slot { position: relative; height: 1.2em; overflow: hidden; }
 .connect__slot em {
   position: absolute; left: 0; top: 0; padding-right: .1em; color: var(--gold); white-space: nowrap;
@@ -858,10 +858,12 @@ html.ambient .hero__vignette { z-index: 0; }
 .connect__pick button[aria-pressed="true"] { padding-left: 12px; color: var(--gold); box-shadow: inset 2px 0 var(--gold); }
 @media (hover: hover) { .connect__pick button:not([aria-pressed="true"]):hover { color: #fff; } }
 @media (min-width: 900px) {
-  .connect__say { display: grid; grid-template-columns: max-content 1fr; column-gap: .24em; font-size: clamp(74px, 8.4vw, 122px); }
+  .connect__say { font-size: clamp(74px, 8.4vw, 122px); }
+  .connect__line { display: flex; gap: .24em; }
+  .connect__line > .connect__slot { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .connect__slot em { transition: none; }
+  .connect__slot em, .connect__slot em.off { transform: none; transition: opacity .5s; }
   .js .section-label[data-reveal]::after { transform: none; }
 }
 /* Very small phones */

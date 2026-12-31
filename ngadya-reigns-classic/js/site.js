@@ -412,33 +412,38 @@
 
   /* ------------------------------------------------------------------------
      "We connect suppliers with businesses": the two gold words take turns to
-     change while the sentence is on screen. Choosing a word below sets it and
-     stops the changing. Nothing moves by itself with reduced motion.
+     change for as long as the section is on screen. Choosing a word below shows
+     it for a little longer, then the changing carries on. With reduced motion
+     the words fade instead of sliding.
      ------------------------------------------------------------------------ */
   $$('[data-connect]').forEach(function (el) {
     var slots = $$('.connect__slot', el).map(function (s) { return $$('em', s); });
     var picks = $$('.connect__pick > div', el).map(function (g) { return $$('button', g); });
-    var now = [0, 0], turn = 0, timer = 0, chosen = false;
+    var now = [0, 0], turn = 0, timer = 0, onScreen = false;
     function set(g, i) {
       if (i === now[g]) return;
       slots[g].forEach(function (w, k) { w.className = k === i ? 'on' : k === now[g] ? 'off' : ''; });
       picks[g].forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
       now[g] = i;
     }
-    function stop() { clearInterval(timer); timer = 0; }
-    function play() {
-      if (chosen || timer || reduceMotion) return;
-      timer = setInterval(function () { set(turn, (now[turn] + 1) % slots[turn].length); turn = 1 - turn; }, 2400);
+    function next(wait) {
+      clearTimeout(timer);
+      timer = onScreen ? setTimeout(function () {
+        set(turn, (now[turn] + 1) % slots[turn].length);
+        turn = 1 - turn;
+        next(2400);
+      }, wait) : 0;
     }
     picks.forEach(function (group, g) {
       group.forEach(function (b, i) {
-        b.addEventListener('click', function () { chosen = true; stop(); set(g, i); });
+        b.addEventListener('click', function () { set(g, i); turn = 1 - g; next(4000); });
       });
     });
-    if (!canObserve) { play(); return; }
+    if (!('IntersectionObserver' in window)) { onScreen = true; next(2400); return; }
     new IntersectionObserver(function (entries) {
-      if (entries[entries.length - 1].isIntersecting) play(); else stop();
-    }, { threshold: 0.2 }).observe($('.connect__say', el));
+      onScreen = entries[entries.length - 1].isIntersecting;
+      next(1400);
+    }).observe(el);
   });
 
   /* ------------------------------------------------------------------------

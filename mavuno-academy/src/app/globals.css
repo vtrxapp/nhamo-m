@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-green: #123b32;
+  --color-green-deep: #0b2821;
+  --color-ivory: #f5f3ec;
+  --color-sage: #dde5dc;
+  --color-gold: #c4a46b;
+  /* Gold darkened until it passes AA as text on ivory and sage. */
+  --color-bronze: #735825;
+  --color-charcoal: #202522;
+  --color-stone: #555d57;
+  --color-alert: #9b2c1c;
+
+  --font-display: var(--font-gloock), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+
+  --spacing-gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --spacing-section: clamp(5.5rem, 11vw, 11rem);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-wipe: cubic-bezier(0.7, 0, 0.18, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-green-deep);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+@utility display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 7.1vw, 8.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.1vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+@utility display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+  line-height: 1.15;
+}
+@utility lede {
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  line-height: 1.55;
+}
+@utility small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* The chevron frieze: a nod to the band on the Great Enclosure at Great
+   Zimbabwe. Drawn as a mask so it takes the current text colour. */
+@utility frieze {
+  height: 18px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M-1 1 12 9 25 1M-1 9l13 8 13-8'/%3E%3C/svg%3E")
+    repeat-x left center / 24px 18px;
+}
+
+/* The signature image entrance: a wipe with a chevron leading edge. */
+@keyframes wipe {
+  from {
+    clip-path: polygon(0 -14%, 100% -14%, 100% -14%, 50% 0%, 0 -14%);
+  }
+  to {
+    clip-path: polygon(0 -14%, 100% -14%, 100% 100%, 50% 114%, 0 100%);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes drip {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@layer components {
+  .stage-layer {
+    position: absolute;
+    inset: 0;
+  }
+  .stage-layer[data-state="active"] {
+    z-index: 2;
+  }
+  .stage-layer[data-state="active"][data-animate="true"] {
+    animation: wipe 1.15s var(--ease-wipe) both;
+  }
+  .stage-layer[data-state="active"] img {
+    animation: settle 8s var(--ease-out-soft) both;
+  }
+  .stage-layer[data-state="previous"] {
+    z-index: 1;
+  }
+
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    /* Room for descenders inside the mask. */
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .hero-line > span {
+    display: block;
+    animation: rise 1.1s var(--ease-out-soft) both;
+  }
+  .hero-appear {
+    animation: appear 0.9s var(--ease-out-soft) both;
+  }
+
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px
+      no-repeat;
+    padding-bottom: 3px;
+    transition: background-size 0.45s var(--ease-out-soft);
+  }
+  a:hover .link-line,
+  a.link-line:hover,
+  button:hover .link-line {
+    background-size: 0 1px;
+    background-position: right bottom;
+  }
+
+  .zoom img {
+    transition: transform 1.1s var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .zoom:hover img,
+    .group:hover .zoom img,
+    .group:focus-visible .zoom img {
+      transform: scale(1.045);
+    }
+  }
+
+  .field {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 55%, transparent);
+    background: transparent;
+    padding: 0.55rem 0;
+    /* 16px or more stops iOS zooming the page on focus. */
+    font-size: 1.0625rem;
+    color: var(--color-charcoal);
+    border-radius: 0;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-green);
+    box-shadow: 0 2px 0 0 var(--color-green);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-alert);
+    box-shadow: 0 1px 0 0 var(--color-alert);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 1.75rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23123b32' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 0.2rem center;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu {
+    opacity: 0;
+    clip-path: polygon(0 -14%, 100% -14%, 100% -14%, 50% 0%, 0 -14%);
+    transition:
+      clip-path 0.6s var(--ease-wipe),
+      opacity 0.3s,
+      display 0.6s allow-discrete,
+      overlay 0.6s allow-discrete;
+  }
+  .menu[open] {
+    opacity: 1;
+    clip-path: polygon(0 -14%, 100% -14%, 100% 100%, 50% 114%, 0 100%);
+  }
+  @starting-style {
+    .menu[open] {
+      opacity: 0;
+      clip-path: polygon(0 -14%, 100% -14%, 100% -14%, 50% 0%, 0 -14%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .wipe-in {
+    clip-path: none !important;
+  }
+  .parallax {
+    transform: none !important;
+  }
+}

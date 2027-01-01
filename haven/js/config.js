@@ -195,7 +195,8 @@ window.HAVEN = {
     { quote: '...', name: 'First name', from: 'Country', platform: 'Booking.com', url: '...', rating: 10, scale: 10 }
   */
   reviews: [
-    // Public Google reviews of PK Villa Lodge, quoted as written.
+    // Public guest reviews of PK Villa Lodge (Airbnb and Google), quoted as written.
+    { quote: 'Great place, great environment, tranquil and upmarket.', name: 'Pardon', from: 'Johannesburg, South Africa', rating: 4, platform: 'Airbnb', url: 'https://www.airbnb.com/rooms/1574371561524554661' },
     { quote: 'Good accommodation and hospitable. Quite affordable.', name: 'Tavonga M.', rating: 4, platform: 'Google', url: 'https://www.google.com/maps/search/?api=1&query=PK+Villa+Lodge+Masvingo' },
     { quote: 'Wonderful resting', name: 'Tatenda D.', rating: 5, platform: 'Google', url: 'https://www.google.com/maps/search/?api=1&query=PK+Villa+Lodge+Masvingo' },
     { quote: 'Clean place', name: 'Jethro M.', rating: 4, platform: 'Google', url: 'https://www.google.com/maps/search/?api=1&query=PK+Villa+Lodge+Masvingo' }

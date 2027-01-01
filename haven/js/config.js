@@ -48,7 +48,7 @@ window.HAVEN = {
   contact: {
     whatsapp: '', // international format, digits only, e.g. '2637XXXXXXXX'
     phone: '+263 77 869 2700',    // as it should be displayed, e.g. '+263 7X XXX XXXX'
-    email: '',
+    email: 'pkvilla@gmail.com',
     address: '1997 Clipsham Views, Clipsham, Masvingo',  // street, suburb, city
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=PK+Villa+Lodge+Clipsham+Masvingo',   // a Google Maps or OpenStreetMap link to the property
     instagram: '',

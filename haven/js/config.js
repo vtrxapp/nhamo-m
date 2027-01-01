@@ -24,7 +24,7 @@
 function ph(file, label, alt, credit, ref) {
   return {
     src: 'img/' + file + '-1600.webp',
-    srcset: 'img/' + file + '-800.webp 800w, img/' + file + '-1600.webp 1600w',
+    srcset: 'img/' + file + '-800.webp 800w, img/' + file + '-1600.webp 1600w, img/' + file + '-2400.webp 2400w',
     label: label, alt: alt, credit: credit || 'Unsplash', concept: ref !== false
   };
 }
@@ -93,7 +93,7 @@ window.HAVEN = {
     Object.assign(own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'), { cat: 'Bedrooms' }),
     Object.assign(own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'), { cat: 'Details' }),
     Object.assign(own('pk-room-window', 'By the window', 'Green and white curtains, a wall TV, a mini fridge and a trailing plant beside the bed'), { cat: 'Bedrooms' }),
-    Object.assign(ph('hills-dusk', 'Hills at dusk', 'Green hills and pale boulders under an amber evening sky', 'Scott Osborn / Unsplash'), { cat: 'Surroundings' })
+    Object.assign(ph('savanna-hills', 'Savanna and hills', 'A green mountain rising over dry golden savanna under a blue sky', 'Avel Chuklanov / Unsplash'), { cat: 'Surroundings' })
   ],
 
   /*
@@ -210,12 +210,21 @@ window.HAVEN = {
     Nearby places, by name. Add `note` only with a verified distance or
     travel time, e.g. 'About 10 minutes by car'.
   */
-  nearby: [], // { group: 'Restaurants', name: '...', note: '' }
+  /* Approximate road distances from Clipsham Views, researched from public
+     listings and maps. PROTOTYPE: check each with the host before launch. */
+  nearby: [
+    { group: 'Restaurants', name: 'Masvingo town centre', note: 'about 5 km · cafés, grills and takeaways' },
+    { group: 'Shopping', name: 'Supermarkets and shops in town', note: 'about 5 km' },
+    { group: 'Business district', name: 'Masvingo CBD', note: 'about 5 km along the Beitbridge road' },
+    { group: 'Airport', name: 'Masvingo Airport (domestic)', note: 'about 10 km · international flights via Harare, about 300 km' },
+    { group: 'Nature', name: 'Lake Mutirikwi and Kyle Recreational Park', note: 'about 30 km' },
+    { group: 'Culture', name: 'Great Zimbabwe National Monument', note: 'about 25 km · UNESCO World Heritage Site' }
+  ],
 
   experiences: [
-    Object.assign(ph('hills-dusk', 'Hills at dusk', 'Green hills and pale boulders under an amber evening sky', 'Scott Osborn / Unsplash'), { title: 'Nature', text: 'Granite country, lakes and open skies around Masvingo, with your host’s suggestions for the day.' }),
-    Object.assign(ph('lemons', 'Market basket', 'A woven basket of lemons on a dark surface', 'Hayley Maxwell / Unsplash'), { title: 'Culture', text: 'Great Zimbabwe’s stone heritage, markets and local craft, recommended by your host.' }),
-    Object.assign(own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'), { title: 'Food', text: 'Where to eat nearby, from long lunches to a quick dinner after a flight.' }),
+    Object.assign(ph('savanna-hills', 'Savanna and hills', 'A green mountain rising over dry golden savanna under a blue sky', 'Avel Chuklanov / Unsplash'), { title: 'Nature', text: 'Granite country, lakes and open skies around Masvingo, with your host’s suggestions for the day.' }),
+    Object.assign(ph('pottery', 'Local craft', 'Hands shaping wet clay on a workbench', 'Alex Jones / Unsplash'), { title: 'Culture', text: 'Great Zimbabwe’s stone heritage, markets and local craft, recommended by your host.' }),
+    Object.assign(ph('shared-table', 'A shared table', 'Plates of grilled food, salads and pasta on a sunlit wooden table', 'Monaz Nazary / Unsplash'), { title: 'Food', text: 'Where to eat nearby, from long lunches to a quick dinner after a flight.' }),
     Object.assign(own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'), { title: 'Business', text: 'Getting around Masvingo for meetings, with a quiet place to work when you are back.' })
   ]
 };

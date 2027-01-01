@@ -403,12 +403,12 @@
     // location
     var c = C.contact;
     $('#map-msg').innerHTML = c.address
-      ? '<p><b>' + esc(c.address) + '</b></p>' + (c.mapUrl ? '<a class="btn" href="' + esc(c.mapUrl) + '" target="_blank" rel="noopener">Open in maps</a>' : '')
+      ? '<p><b>' + esc(c.address) + '</b></p>' + (c.mapUrl ? '<div class="map-btns"><a class="btn book" href="' + esc(c.mapUrl) + '" target="_blank" rel="noopener">Open in maps ↗</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(c.address) + '" target="_blank" rel="noopener">Directions ↗</a></div>' : '')
       : '<p><b>The map goes here</b> once the address is confirmed.</p><p class="small muted">It will show the property and the places below, with no distances until they are checked.</p>';
     var near = C.nearby.length ? C.nearby : (P ? ['Restaurants', 'Shopping', 'Business district', 'Airport', 'Nature', 'Culture'].map(function (g) { return { group: g, name: '' }; }) : []);
     if (!near.length) $('#near').remove();
     else $('#near').innerHTML = near.map(function (n) {
-      return '<li><span>' + esc(n.group) + '</span><span class="muted">' + (n.name ? esc(n.name) + (n.note ? ' · ' + esc(n.note) : '') : TBC) + '</span></li>';
+      return '<li><span>' + esc(n.group) + '</span>' + (n.name ? '<span class="near-v"><b>' + esc(n.name) + '</b>' + (n.note ? '<small>' + esc(n.note) + '</small>' : '') + '</span>' : TBC) + '</li>';
     }).join('');
     $('#exps').innerHTML = C.experiences.map(function (x, i) {
       return '<article class="rv" style="--d:' + (i * 0.08) + 's">' + fig(x, 'r45') + '<h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + SAMPLE + '</p></article>';

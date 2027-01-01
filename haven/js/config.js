@@ -79,7 +79,7 @@ window.HAVEN = {
     real photographs of the property before launch. Keep `credit` for stock.
   */
   hero: [
-    own('pk-exterior', 'The lodge at dusk', 'Two-storey guest units with lit walls and balconies beside a paved driveway at dusk'),
+    own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'),
     own('pk-bedroom', 'Bedroom', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'),
     own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table')
   ],

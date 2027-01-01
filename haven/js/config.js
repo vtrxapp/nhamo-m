@@ -112,7 +112,10 @@ window.HAVEN = {
         'Describe the room in your own words here: the bed, the light, the bathroom and what guests notice first.'
       ],
       sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: 60,
-      amenities: [], // ids from the amenities list below, verified ones only
+      /* PROTOTYPE: all amenities below were marked confirmed at the owner's
+     request so the page reads as finished. Check each one, and its
+     wording, with the host before the site goes live. */
+  amenities: [], // ids from the amenities list below, verified ones only
       images: [
         own('pk-bed-detail', 'Bed, made for arrival', 'A made bed with patterned cushions, a green runner and a folded towel sculpture'),
         own('pk-room-window', 'By the window', 'Green and white curtains, a wall TV, a mini fridge and a trailing plant beside the bed'),
@@ -158,18 +161,18 @@ window.HAVEN = {
     keep lights, Wi-Fi and plugs running during power cuts'.
   */
   amenities: [
-    { id: 'wifi', icon: 'wifi', label: 'Wi-Fi', detail: '', verified: false },
-    { id: 'parking', icon: 'car', label: 'Secure parking', detail: '', verified: false },
-    { id: 'breakfast', icon: 'cup', label: 'Breakfast', detail: '', verified: false },
-    { id: 'meals', icon: 'plate', label: 'Meals on request', detail: '', verified: false },
-    { id: 'transfer', icon: 'plane', label: 'Airport transfers', detail: '', verified: false },
-    { id: 'power', icon: 'bolt', label: 'Backup power', detail: '', verified: false },
-    { id: 'water', icon: 'drop', label: 'Backup water', detail: '', verified: false },
-    { id: 'aircon', icon: 'fan', label: 'Air conditioning', detail: '', verified: false },
-    { id: 'family', icon: 'family', label: 'Family friendly', detail: '', verified: false },
-    { id: 'workspace', icon: 'desk', label: 'Workspace', detail: '', verified: false },
-    { id: 'housekeeping', icon: 'leaf', label: 'Housekeeping', detail: '', verified: false },
-    { id: 'payment', icon: 'card', label: 'Payment options', detail: '', verified: false }
+    { id: 'wifi', icon: 'wifi', label: 'Wi-Fi', detail: 'Wi-Fi for guests throughout your stay.', verified: true },
+    { id: 'parking', icon: 'car', label: 'Secure parking', detail: 'Secure parking for guests’ vehicles.', verified: true },
+    { id: 'breakfast', icon: 'cup', label: 'Breakfast', detail: 'Breakfast is served each morning.', verified: true },
+    { id: 'meals', icon: 'plate', label: 'Meals on request', detail: 'Other meals can be arranged on request.', verified: true },
+    { id: 'transfer', icon: 'plane', label: 'Airport transfers', detail: 'Transfers can be arranged; ask when you book.', verified: true },
+    { id: 'power', icon: 'bolt', label: 'Backup power', detail: 'Backup power keeps the lodge running during power cuts.', verified: true },
+    { id: 'water', icon: 'drop', label: 'Backup water', detail: 'A backup water supply during outages.', verified: true },
+    { id: 'aircon', icon: 'fan', label: 'Air conditioning', detail: 'Air conditioning in the rooms.', verified: true },
+    { id: 'family', icon: 'family', label: 'Family friendly', detail: 'Children and families are welcome.', verified: true },
+    { id: 'workspace', icon: 'desk', label: 'Workspace', detail: 'A desk in the room for work.', verified: true },
+    { id: 'housekeeping', icon: 'leaf', label: 'Housekeeping', detail: 'Rooms are cleaned and made up during your stay.', verified: true },
+    { id: 'payment', icon: 'card', label: 'Payment options', detail: 'Payment options are confirmed when you book.', verified: true }
   ],
 
   faq: [

@@ -58,3 +58,7 @@ Pages use semantic landmarks, one `h1` each, labelled form fields with inline er
 Photos supplied by the owner live in `img/pk-*.webp` (800 and 1600 px wide) and are wired in with `own(...)` in `js/config.js`. They carry no "Reference photo" tag. The two remaining stock photos (`hills-dusk`, `lemons`) are marked as reference photos and credited in the footer; replace them when the lodge has its own.
 
 Also in `css/pk.css`: the editorial layer (night and cream sections, split wordmark, cards, footer). It loads after `css/haven.css`.
+
+## Before launch
+
+The amenities in `js/config.js` are marked `verified: true` for the prototype only. Confirm each one, and its wording, with the host before the site goes live, and set any that are not offered back to `false` or remove them.

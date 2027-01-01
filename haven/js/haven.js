@@ -7,6 +7,27 @@
   var page = document.body.getAttribute('data-page');
   document.documentElement.classList.add('js');
 
+  // links within the site skip the splash on the home page
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+    try { var u = new URL(a.href, location.href); if (u.origin === location.origin && /(^|\/)(index\.html)?$/.test(u.pathname)) sessionStorage.setItem('pk-nosplash', '1'); } catch (err) {}
+  });
+
+  // opening splash (home page): hold the name, then wipe up into the hero
+  (function () {
+    var html = document.documentElement;
+    if (!html.classList.contains('splashing')) return;
+    var done = false;
+    function out() {
+      if (done) return; done = true;
+      html.classList.add('splash-out');
+      setTimeout(function () { html.classList.remove('splashing', 'splash-out'); }, 1100);
+    }
+    setTimeout(out, 1900);
+    ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, out, { once: true, passive: true }); });
+  })();
+
   /* ---------- helpers ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }

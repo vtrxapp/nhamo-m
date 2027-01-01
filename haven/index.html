@@ -16,8 +16,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/haven.css">
 <link rel="stylesheet" href="css/pk.css">
+<script>
+  /* Splash: on arrival from outside the site, never with reduced motion. */
+  (function () {
+    try {
+      var r = document.referrer, inside = false;
+      if (r) { var u = new URL(r); inside = u.origin === location.origin && u.pathname !== location.pathname; }
+      if (sessionStorage.getItem('pk-nosplash')) { sessionStorage.removeItem('pk-nosplash'); inside = true; }
+      if (!inside && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('splashing');
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body data-page="home">
+<div class="splash" aria-hidden="true">
+  <p class="sp-word"><span class="sp-m"><span>PK</span></span> <span class="sp-m"><span style="--i:1">VILLA</span></span> <span class="sp-m"><span style="--i:2">LODGE</span></span></p>
+  <p class="sp-place"><span>Masvingo · Zimbabwe</span></p>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">

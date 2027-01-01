@@ -200,3 +200,29 @@ h2.giant, .giant { font: 300 clamp(58px, 9.5vw, 156px)/.92 var(--sans); letter-s
 .legal .built a { text-decoration: underline; text-underline-offset: 3px; }
 .legal .built a:hover { color: var(--night); }
 @media (max-width: 760px) { .foot.clay { padding-bottom: 110px; } .foot.clay .legal { flex-direction: column; gap: 6px; } }
+
+/* opening splash */
+.splash { display: none; }
+html.splashing { overflow: hidden; }
+html.splashing .splash {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  position: fixed; inset: 0; z-index: 300; background: var(--night); color: #FFF0CA;
+  transition: transform 1s cubic-bezier(.76, 0, .24, 1);
+  animation: sp-safety 0s 6s forwards; /* never stays if scripts fail */
+}
+.sp-word { margin: 0; font: 400 clamp(46px, 10.5vw, 168px)/1 var(--mark); letter-spacing: .01em; text-align: center; white-space: nowrap; }
+.sp-m { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; }
+.sp-m > span { display: inline-block; transform: translateY(110%); animation: sp-up 1s var(--ease) calc(.15s + var(--i, 0) * .12s) forwards; }
+.sp-place { margin: 0; overflow: hidden; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: #cdbfa6; }
+.sp-place span { display: block; transform: translateY(110%); animation: sp-up .9s var(--ease) .7s forwards; }
+html.splash-out .splash { transform: translateY(-100%); }
+html.splash-out .sp-word, html.splash-out .sp-place { opacity: 0; transform: translateY(-40px); transition: opacity .5s ease, transform 1s cubic-bezier(.76, 0, .24, 1); }
+@keyframes sp-up { to { transform: none; } }
+@keyframes sp-safety { to { visibility: hidden; } }
+@media (max-width: 560px) { .sp-word { white-space: normal; font-size: 17vw; line-height: 1.02; padding: 0 var(--gut); } }
+
+/* the hero waits for the splash, then reveals */
+html.splashing .hero .mask > span, html.splashing .hero .rv { transition-delay: calc(var(--d, 0s) + 2.1s) !important; }
+html.splashing .hero .slides { transform: scale(1.08); }
+.hero .slides { transition: transform 2.2s cubic-bezier(.22, 1, .36, 1); }
+html.splash-out .hero .slides { transform: none; }

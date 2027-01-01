@@ -46,7 +46,7 @@ window.HAVEN = {
   },
 
   contact: {
-    whatsapp: '', // international format, digits only, e.g. '2637XXXXXXXX'
+    whatsapp: '263778692700', // international format, digits only, e.g. '2637XXXXXXXX'
     phone: '+263 77 869 2700',    // as it should be displayed, e.g. '+263 7X XXX XXXX'
     email: 'pkvilla@gmail.com',
     address: '1997 Clipsham Views, Clipsham, Masvingo',  // street, suburb, city

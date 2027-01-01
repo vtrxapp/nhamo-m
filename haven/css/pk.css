@@ -381,3 +381,28 @@ html.splash-out .hero .slides { transform: none; }
   .js .fig.wipe > .cap { opacity: 1; }
   .tp-img img { transform: none; }
 }
+
+/* amenities: rows rise in, icons draw themselves, a ring pulses once */
+.good li.gd { position: relative; grid-template-columns: 52px minmax(0, 1fr); align-items: start; padding: 24px 12px 24px 0; isolation: isolate; }
+.good li.gd::before { content: ''; position: absolute; inset: 0 -12px; z-index: -1; background: var(--cream2); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
+.gd-ic { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(156, 74, 43, .28); display: grid; place-items: center; transition: background .45s var(--ease), border-color .45s; }
+.gd-ic svg { margin: 0; width: 24px; height: 24px; stroke: var(--clay); transition: stroke .45s, transform .6s var(--ease); }
+.gd-ic::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--clay); opacity: 0; pointer-events: none; }
+.js .gd { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.js .gd.in { opacity: 1; transform: none; }
+.js .gd .gd-ic svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.6, 0, .2, 1); transition-delay: calc(var(--d, 0s) + .3s); }
+.js .gd.in .gd-ic svg * { stroke-dashoffset: 0; }
+.js .gd.in .gd-ic::after { animation: pk-ring 1.4s ease-out calc(var(--d, 0s) + 1.1s) 1 both; }
+@keyframes pk-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+.js .gd b, .js .gd p { transition: transform .5s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .good li.gd:hover::before { transform: scaleX(1); }
+  .good li.gd:hover .gd-ic { background: var(--clay); border-color: var(--clay); }
+  .good li.gd:hover .gd-ic svg { stroke: var(--cream); transform: rotate(-8deg) scale(1.08); }
+  .good li.gd:hover b { transform: translateX(6px); }
+  .good li.gd:hover p { transform: translateX(6px); transition-delay: .04s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .gd, .js .gd .gd-ic svg * { opacity: 1; transform: none; stroke-dashoffset: 0; transition: none; }
+  .js .gd.in .gd-ic::after { animation: none; }
+}

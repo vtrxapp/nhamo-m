@@ -223,7 +223,7 @@
       addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(paint); } }, { passive: true });
       paint();
     });
-    var rv = $$('.rv, .mask, .wipe');
+    var rv = $$('.rv, .mask, .wipe, .gd');
     if (reduce || !('IntersectionObserver' in window)) { rv.forEach(function (e) { e.classList.add('in'); }); }
     else {
       var revealer = new IntersectionObserver(function (es) {
@@ -522,8 +522,8 @@
     // amenities
     var am = C.amenities.filter(function (a) { return a.verified || P; });
     if (!am.length) $('#good').remove();
-    else $('#good-list').innerHTML = am.map(function (a) {
-      return '<li>' + icon(a.icon) + '<div><b>' + esc(a.label) + (a.verified ? '' : ' ' + TBC) + '</b><p>' + (a.detail ? esc(a.detail) : 'Details to confirm with the host.') + '</p></div></li>';
+    else $('#good-list').innerHTML = am.map(function (a, i) {
+      return '<li class="gd" style="--d:' + (i % 4 * 0.07 + Math.floor(i / 4) * 0.05).toFixed(2) + 's"><span class="gd-ic">' + icon(a.icon).replace(/<(path|circle|rect|line|polyline|ellipse)\b/g, '<$1 pathLength="1"') + '</span>' + '<div><b>' + esc(a.label) + (a.verified ? '' : ' ' + TBC) + '</b><p>' + (a.detail ? esc(a.detail) : 'Details to confirm with the host.') + '</p></div></li>';
     }).join('');
 
     // photo tour
@@ -538,7 +538,8 @@
     }
 
     // gallery
-    var G = C.gallery || [], cats = [];
+    var G = $('#grid') ? (C.gallery || []) : [], cats = [];
+    if (G.length) {
     G.forEach(function (g) { if (cats.indexOf(g.cat) < 0) cats.push(g.cat); });
     var sizes = ['w', 't', 's', 's', '', 't', 'w', '', 's', '', 't', 's', 'w', ''];
     $('#filters').innerHTML = ['All'].concat(cats).map(function (c, i) { return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
@@ -559,6 +560,7 @@
       });
     });
     if (!G.some(function (g) { return !g.src; })) { var gn = $('#gallery-note'); if (gn) gn.remove(); }
+    }
 
     // location
     var c = C.contact;

@@ -188,16 +188,7 @@ window.HAVEN = {
   ],
 
   faq: [
-    { q: 'Is Wi-Fi available?', a: '', verified: false },
-    { q: 'Is there secure parking?', a: '', verified: false },
-    { q: 'Is breakfast included?', a: '', verified: false },
-    { q: 'Can I arrange an airport transfer?', a: '', verified: false },
-    { q: 'Are other meals available?', a: '', verified: false },
-    { q: 'What happens during a power cut?', a: '', verified: false },
-    { q: 'Is there backup water?', a: '', verified: false },
-    { q: 'Which payment methods do you accept?', a: '', verified: false },
     { q: 'What are the check-in and checkout times?', a: '', verified: false },
-    { q: 'Is PK Villa Lodge suitable for families with children?', a: '', verified: false },
     { q: 'How do I reach the host before and during my stay?', a: '', verified: false },
     { q: 'Is my booking confirmed when I send an enquiry?', a: 'Not yet. An enquiry asks us to check availability. We reply to confirm the dates, the room and the rate, and your stay is confirmed only once we have both agreed.', verified: true }
   ],

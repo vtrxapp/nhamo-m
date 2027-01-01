@@ -17,7 +17,7 @@ window.NR = {
     email: 'ngadyargroup@outlook.com',
     phone: '+263 79 100 1926',          // Harare
     phoneCapeTown: '+27 73 820 4035',
-    whatsapp: '263791001926',          // international format without +, e.g. '2637xxxxxxxx'
+    whatsapp: '27738204035',           // international format without +, e.g. '2637xxxxxxxx'
     address: 'Harare, Zimbabwe'
   },
 

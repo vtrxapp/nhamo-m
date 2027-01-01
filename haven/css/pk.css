@@ -293,3 +293,91 @@ html.splash-out .hero .slides { transform: none; }
 @keyframes pk-pulse { from { transform: scale(1); opacity: .55; } to { transform: scale(3.2); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .pkmap .pin .pulse { animation: none; opacity: 0; } .js .rv.in .pkmap .roads path { animation: none; } }
+
+/* ---------- motion layer ---------- */
+/* hero: each photo wipes in over the last, with a slow zoom */
+.hero .slide { opacity: 1; clip-path: inset(0 0 0 100%); transition: clip-path 1.5s cubic-bezier(.77, 0, .18, 1); z-index: 0; }
+.hero .slide.on { clip-path: inset(0); z-index: 2; }
+.hero .slide.was { clip-path: inset(0); z-index: 1; transition: none; }
+.hero .slide img { transform: scale(1.14); transition: transform 9s cubic-bezier(.2, .6, .3, 1); }
+.hero .slide.on img, .hero .slide.was img { transform: scale(1); }
+.hero .dots button { position: relative; }
+.hero .dots button[aria-current=true]::before { background: rgba(243, 234, 215, .4); }
+.hero .dots button::after { content: ''; position: absolute; left: 8px; top: 21px; width: 28px; height: 2px; background: var(--cream); transform: scaleX(0); transform-origin: left; }
+.hero .dots button[aria-current=true]::after { animation: pk-fill 7s linear forwards; }
+@keyframes pk-fill { to { transform: scaleX(1); } }
+
+/* photos uncover themselves as they arrive */
+.js .fig.wipe > .px { clip-path: inset(0 0 100% 0); transition: clip-path 1.3s cubic-bezier(.77, 0, .18, 1); transition-delay: var(--d, 0s); }
+.js .fig.wipe.in > .px { clip-path: inset(0 0 -10% 0); }
+.js .fig.wipe > .cap { opacity: 0; transition: opacity .6s ease 1s; }
+.js .fig.wipe.in > .cap { opacity: 1; }
+.js .fig.wipe img { transform: scale(1.12); transition: transform 1.8s var(--ease); }
+.js .fig.wipe.in img { transform: none; }
+.room-card .fig-link:hover .fig.wipe.in img { transform: scale(1.05); }
+
+/* big titles: letters rise one after another */
+.js h2.giant.mask.letters > span { transform: none; }
+.giant .wd { display: inline-block; white-space: nowrap; }
+.js .giant.letters i { display: inline-block; font-style: normal; transform: translateY(105%) rotate(8deg); transform-origin: left bottom; transition: transform 1s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--d, 0s) + var(--c) * .035s); }
+.js .giant.letters.in i { transform: none; }
+.count { font-style: normal; font-variant-numeric: tabular-nums; }
+
+/* the photo after the welcome grows to full width */
+.bleed.grow { background: var(--night); }
+.bleed.grow .fig { will-change: clip-path; }
+.bleed.grow .fig img { will-change: transform; }
+
+/* photo tour */
+.tour { position: relative; background: var(--night); color: var(--cream); }
+.tour-pin { padding: clamp(64px, 9vw, 120px) 0 clamp(40px, 6vw, 80px); }
+.tour.pinned .tour-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding: calc(var(--head) + 24px) 0 28px; box-sizing: border-box; }
+.tour-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 0 var(--gut); margin-bottom: clamp(18px, 3vh, 36px); }
+.tour-head h2 { font: 300 clamp(34px, 4.4vw, 64px)/1 var(--sans); letter-spacing: -.03em; margin: 0; color: var(--cream); }
+.tour-head .chips-row { margin-bottom: 12px; }
+.tour-count { margin: 0; font: 400 clamp(18px, 1.6vw, 22px) var(--sans); color: #8a7d66; white-space: nowrap; }
+.tour-count b { font: 400 clamp(54px, 7vw, 104px)/.8 var(--mark); color: var(--cream); font-weight: 400; }
+.tour-track { display: flex; gap: clamp(14px, 2.4vw, 36px); padding: 0 var(--gut); flex: 1; min-height: 0; outline: none; }
+.tour.pinned .tour-track { will-change: transform; padding-right: 18vw; }
+.tp { margin: 0; flex: 0 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.tour.pinned .tp { width: min(64vw, calc((100vh - 300px) * 1.5)); height: 100%; }
+.tp-img { position: relative; overflow: hidden; flex: 1; min-height: 0; border-radius: 4px; background: #2a241b; }
+.tp-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
+.tp figcaption { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline; opacity: .45; transition: opacity .6s var(--ease); }
+.tp.on figcaption { opacity: 1; }
+.tp-num { grid-row: span 2; font: 400 clamp(28px, 3vw, 44px)/1 var(--mark); color: var(--ember); }
+.tp b { font: 400 clamp(19px, 1.6vw, 24px)/1.2 var(--sans); }
+.tp-text { color: #b9ab92; font-size: 16px; }
+.tour-bar { margin: 22px var(--gut) 0; height: 2px; background: rgba(243, 234, 215, .14); }
+.tour-bar span { display: block; height: 100%; background: var(--ember); transform: scaleX(0); transform-origin: left; }
+/* not pinned (phones, reduced motion, no script): a swipeable row */
+.tour:not(.pinned) .tour-track { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scroll-padding: 0 var(--gut); }
+.tour:not(.pinned) .tour-track::-webkit-scrollbar { display: none; }
+.tour:not(.pinned) .tp { width: min(84vw, 620px); scroll-snap-align: start; }
+.tour:not(.pinned) .tp-img { flex: none; aspect-ratio: 4 / 3; }
+.tour:not(.pinned) .tp figcaption { opacity: 1; }
+@media (max-width: 760px) {
+  .tour-head { align-items: flex-start; flex-wrap: wrap; }
+  .tour-head > div { min-width: 0; }
+  .tour:not(.pinned) .tp { scroll-snap-align: center; }
+  .tour:not(.pinned) .tp-img { aspect-ratio: 4 / 5; }
+}
+
+/* the round label that follows the mouse over photos */
+.cursor-view { position: fixed; left: 0; top: 0; z-index: 60; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--night); font: 500 14px var(--sans); letter-spacing: .02em; pointer-events: none; opacity: 0; scale: .4; transition: opacity .3s, scale .4s var(--ease); }
+.cursor-view.on { opacity: 1; scale: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor { cursor: none; }
+  .room-card .has-cursor .go { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .slide { clip-path: none; opacity: 0; transition: opacity .01s; }
+  .hero .slide.on { opacity: 1; }
+  .hero .slide img { transform: none; }
+  .hero .dots button::after { display: none; }
+  .hero .dots button[aria-current=true]::before { background: var(--cream); }
+  .js .fig.wipe > .px, .js .fig.wipe img, .js .giant.letters i { clip-path: none; transform: none; transition: none; }
+  .js .fig.wipe > .cap { opacity: 1; }
+  .tp-img img { transform: none; }
+}

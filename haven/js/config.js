@@ -84,6 +84,18 @@ window.HAVEN = {
     own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table')
   ],
 
+  // The walk-through on the home page: the lodge's own photos, captioned with what each one shows.
+  tour: [
+    Object.assign(own('pk-exterior', 'Arrival', 'Two-storey guest units with lit walls and balconies beside a paved driveway at dusk'), { text: 'The lodge at dusk, lit up along the driveway.' }),
+    Object.assign(own('pk-lounge', 'The lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table'), { text: 'Leather sofas, a glass table and a chandelier.' }),
+    Object.assign(own('pk-bedroom', 'Bedrooms', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'), { text: 'Double beds with dark timber headboards and green runners.' }),
+    Object.assign(own('pk-bed-detail', 'Made for arrival', 'A made bed with patterned cushions, a green runner and a folded towel sculpture'), { text: 'Cushions, fresh linen and a folded towel to welcome you.' }),
+    Object.assign(own('pk-bedroom-warm', 'Evening', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'), { text: 'Bedside lamps, an armchair and white roses in the evening light.' }),
+    Object.assign(own('pk-bathroom', 'Bathrooms', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail'), { text: 'Wood-effect tiles, a basin on a timber cabinet and a towel rail.' }),
+    Object.assign(own('pk-room-desk', 'A place to work', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'), { text: 'A mirrored desk, a kettle tray and a wall TV.' }),
+    Object.assign(own('pk-room-window', 'By the window', 'Green and white curtains, a wall TV, a mini fridge and a trailing plant beside the bed'), { text: 'Green and white curtains and a trailing plant beside the bed.' })
+  ],
+
   gallery: [
     Object.assign(own('pk-exterior', 'The lodge at dusk', 'Two-storey guest units with lit walls and balconies beside a paved driveway at dusk'), { cat: 'Outdoor' }),
     Object.assign(own('pk-bedroom', 'Bedroom', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'), { cat: 'Bedrooms' }),

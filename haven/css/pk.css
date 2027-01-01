@@ -182,3 +182,9 @@ h2.giant, .giant { font: 300 clamp(58px, 9.5vw, 156px)/.92 var(--sans); letter-s
 .plats .plat-link a { text-decoration: none; }
 .plats .plat-link a:hover { color: var(--clay); }
 .cream2 .plats, .cream2 .plats div { border-color: #d4c3a4; }
+
+/* an odd last room card runs the full width */
+@media (min-width: 761px) {
+  .rooms-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .rooms-grid > :last-child:nth-child(odd) .fig.r54 { aspect-ratio: 21 / 9; }
+}

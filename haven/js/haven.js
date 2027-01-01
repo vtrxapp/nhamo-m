@@ -34,7 +34,9 @@
   function room(id) { return C.rooms.filter(function (r) { return r.id === id; })[0]; }
   function rate(r) {
     if (!r) return '';
-    return has(r.rateFrom) ? 'From ' + esc(C.stay.currency) + ' ' + esc(r.rateFrom) + ' per night' : 'Rate on request';
+    if (!has(r.rateFrom)) return 'Rate on request';
+    var cur = C.stay.currency === 'USD' ? 'US$' : esc(C.stay.currency) + ' ';
+    return 'From ' + cur + esc(r.rateFrom) + ' a night';
   }
   function brand() { return esc(C.brand.name); }
 
@@ -328,7 +330,7 @@
         '<a href="room.html#' + esc(r.id) + '" class="fig-link" aria-label="View ' + esc(r.name) + '">' + fig(r.images[0], 'r54') + '<span class="go" aria-hidden="true">Room details ↗</span></a>' +
         '<div class="rc-foot"><h3><a href="room.html#' + esc(r.id) + '">' + esc(r.name) + '</a></h3>' +
         '<div class="chips">' + chip('Size', r.size) + chip('Sleeps', r.sleeps) + '<span class="chip">' + rate(r) + '</span></div></div>' +
-        '<p class="rc-type"><span>' + esc(r.type) + '</span> ' + esc(r.short) + SAMPLE + '</p></article>';
+        '<p class="rc-type">' + (r.type.toLowerCase() === r.name.toLowerCase() ? '' : '<span>' + esc(r.type) + '</span> ') + esc(r.short) + SAMPLE + '</p></article>';
     }).join('');
 
     // host

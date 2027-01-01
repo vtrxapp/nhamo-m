@@ -103,12 +103,12 @@ window.HAVEN = {
   */
   rooms: [
     {
-      id: 'msasa', name: 'Msasa', type: 'Standard room',
+      id: 'standard', name: 'Standard Room', type: 'Standard room',
       short: 'A calm, well-made room for short stays and work trips.',
       description: [
-        'A quiet room for resting well between days out or meetings. Describe what makes it yours here: what you see from the bed, what the floor is made of, where the morning light falls.'
+        'Describe the room in your own words here: the bed, the light, the bathroom and what guests notice first.'
       ],
-      sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
+      sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: 60,
       amenities: [], // ids from the amenities list below, verified ones only
       images: [
         own('pk-bed-detail', 'Bed, made for arrival', 'A made bed with patterned cushions, a green runner and a folded towel sculpture'),
@@ -118,62 +118,32 @@ window.HAVEN = {
       ]
     },
     {
-      id: 'mukwa', name: 'Mukwa', type: 'Deluxe room',
-      short: 'More space to settle in, with room to unpack properly.',
+      id: 'executive', name: 'Executive Room', type: 'Executive room',
+      short: 'More space to settle in, with a desk to work at.',
       description: [
-        'A generous room for longer stays. Replace this with the real details: the furniture, the textiles, the light, and what guests notice first when they walk in.'
+        'Describe the room in your own words here, and list a desk, Wi-Fi or backup power only once they are confirmed.'
       ],
-      sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
-      amenities: [],
+      sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: 100,
+      amenities: [], // ids from the amenities list below, verified ones only
       images: [
         own('pk-bedroom', 'Bedroom', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'),
         own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'),
-        own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail'),
-        own('pk-room-window', 'By the window', 'Green and white curtains, a wall TV, a mini fridge and a trailing plant beside the bed')
-      ]
-    },
-    {
-      id: 'mopane', name: 'Mopane', type: 'Executive suite',
-      short: 'A separate place to work and a separate place to rest.',
-      description: [
-        'For business travellers and longer stays. Describe the real layout here, and only list a desk, fast Wi-Fi or backup power once they are confirmed.'
-      ],
-      sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
-      amenities: [],
-      images: [
-        own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table'),
-        own('pk-bedroom', 'Bedroom', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'),
-        own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'),
+        own('pk-room-window', 'By the window', 'Green and white curtains, a wall TV, a mini fridge and a trailing plant beside the bed'),
         own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail')
       ]
     },
     {
-      id: 'muhacha', name: 'Muhacha', type: 'Family suite',
-      short: 'Room for everyone to have their own corner.',
+      id: 'presidential', name: 'Presidential Suite', type: 'Presidential suite',
+      short: 'Our largest space, with a sitting area to spread out in.',
       description: [
-        'For families and friends travelling together. Add the confirmed sleeping arrangement, cot availability and anything parents should know.'
+        'Describe the suite in your own words here: the layout, the sitting area and anything that makes it special.'
       ],
-      sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
-      amenities: [],
+      sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: 200,
+      amenities: [], // ids from the amenities list below, verified ones only
       images: [
-        own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'),
-        own('pk-bed-detail', 'Bed, made for arrival', 'A made bed with patterned cushions, a green runner and a folded towel sculpture'),
-        own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail'),
-        own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table')
-      ]
-    },
-    {
-      id: 'marula', name: 'Marula', type: 'Private cottage',
-      short: 'A cottage of its own in the garden, for privacy and long stays.',
-      description: [
-        'A self-contained place to call home for a while. Describe its real setting, kitchen and outdoor space here once confirmed.'
-      ],
-      sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
-      amenities: [],
-      images: [
-        own('pk-exterior', 'The lodge at dusk', 'Two-storey guest units with lit walls and balconies beside a paved driveway at dusk'),
         own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table'),
         own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'),
+        own('pk-bed-detail', 'Bed, made for arrival', 'A made bed with patterned cushions, a green runner and a folded towel sculpture'),
         own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail')
       ]
     }

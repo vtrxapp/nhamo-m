@@ -5,7 +5,7 @@ A static site for a boutique guest house: plain HTML, CSS and JavaScript, with n
 | Page | What it is |
 | --- | --- |
 | `index.html` | Home: hero, rooms, host story, philosophy, practical info, gallery, location, reviews, FAQ, booking band |
-| `room.html#<id>` | One room, chosen by the hash, e.g. `room.html#mukwa` |
+| `room.html#<id>` | One room, chosen by the hash, e.g. `room.html#executive` |
 | `book.html#<id>` | Four-step enquiry form; the room in the hash is preselected |
 
 ## Changing content
@@ -26,8 +26,8 @@ The images in `img/` are **licensed stock photos from Unsplash** (Unsplash Licen
 
 To use real photos:
 
-1. Export each photo at 800 px and 1600 px wide as WebP, e.g. `img/msasa-bed-800.webp` and `img/msasa-bed-1600.webp`.
-2. In `config.js`, replace the entry with `ph('msasa-bed', 'Bedroom', 'Describe the photo for screen readers', 'Photographer name', false)`. The final `false` removes the "Reference photo" tag.
+1. Export each photo at 800 px and 1600 px wide as WebP, e.g. `img/standard-bed-800.webp` and `img/standard-bed-1600.webp`.
+2. In `config.js`, replace the entry with `ph('standard-bed', 'Bedroom', 'Describe the photo for screen readers', 'Photographer name', false)`. The final `false` removes the "Reference photo" tag.
 3. Delete stock files that are no longer used.
 
 If an entry has no `src`, the site falls back to a drawn concept image (`js/scenes.js`) captioned "Concept image".

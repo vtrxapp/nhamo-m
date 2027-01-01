@@ -333,6 +333,13 @@
         '<p class="rc-type">' + (r.type.toLowerCase() === r.name.toLowerCase() ? '' : '<span>' + esc(r.type) + '</span> ') + esc(r.short) + SAMPLE + '</p></article>';
     }).join('');
 
+    // services and events
+    var sv = C.services || [];
+    if (sv.length) {
+      $('#services-list').innerHTML = sv.map(function (x, i) { return '<li class="rv" style="--d:' + (i * .05) + 's"><span>' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + esc(x) + '</li>'; }).join('');
+      if (C.contact.email) $('#events-cta').href = 'mailto:' + C.contact.email + '?subject=' + encodeURIComponent('Event enquiry · ' + C.brand.name);
+    } else if ($('#events')) $('#events').remove();
+
     // host
     var h = C.host;
     $('#host-photo').outerHTML = fig(h.portrait || { scene: 'portrait', tone: 1, label: 'Host portrait to come' }, 'r45 rv');

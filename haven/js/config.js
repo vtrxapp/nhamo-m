@@ -101,6 +101,9 @@ window.HAVEN = {
     sleeps, beds, size and rateFrom stay null until verified.
     rateFrom is a number in stay.currency; null shows "Rate on request".
   */
+  /* What the lodge offers besides rooms, from the lodge's own Facebook page. */
+  services: ['Bed and breakfast stays', 'Conferences', 'Business expos', 'Meetings', 'Weddings', 'Birthdays and celebrations'],
+
   rooms: [
     {
       id: 'standard', name: 'Standard Room', type: 'Standard room',

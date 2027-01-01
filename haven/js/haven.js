@@ -183,6 +183,23 @@
       if (key) { var path = key.split('.'), v = C; path.forEach(function (k) { v = v && v[k]; }); if (v) im = v; }
       el.outerHTML = fig(im, el.className);
     });
+    // statement text that lights up word by word as it scrolls through the screen
+    $$('.scrub').forEach(function (el) {
+      var words = el.textContent.trim().split(/\s+/);
+      el.setAttribute('aria-label', el.textContent.trim());
+      el.innerHTML = words.map(function (w) { return '<span aria-hidden="true">' + esc(w) + '</span>'; }).join(' ');
+      if (reduce) { el.classList.add('done'); return; }
+      var spans = $$('span', el), q = false;
+      function paint() {
+        q = false;
+        var r = el.getBoundingClientRect(), vh = innerHeight;
+        var p = Math.min(1, Math.max(0, (vh * .9 - r.top) / (r.height + vh * .45)));
+        var lit = Math.round(p * spans.length);
+        spans.forEach(function (s, i) { s.classList.toggle('on', i < lit); });
+      }
+      addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(paint); } }, { passive: true });
+      paint();
+    });
     var rv = $$('.rv, .mask');
     if (reduce || !('IntersectionObserver' in window)) { rv.forEach(function (e) { e.classList.add('in'); }); }
     else {
@@ -306,16 +323,12 @@
     $('#room-count').textContent = C.rooms.length;
     $('#room-word').textContent = C.rooms.length === 1 ? 'Place to stay' : 'Places to stay';
     $('#stay-list').innerHTML = C.rooms.map(function (r, i) {
-      var f = [['sleeps', 'Sleeps'], ['beds', 'Beds'], ['size', 'Size']].map(function (k) {
-        return has(r[k[0]]) ? '<span><span class="k">' + k[1] + '</span> ' + esc(r[k[0]]) + '</span>' : (P ? '<span><span class="k">' + k[1] + '</span> ' + TBC + '</span>' : '');
-      }).join('');
-      return '<article class="room-row">' +
-        '<a href="room.html#' + esc(r.id) + '" class="fig-link rv" aria-label="View ' + esc(r.name) + '">' + fig(r.images[0], i % 2 ? 'r45' : 'r43') + '</a>' +
-        '<div class="rv" style="--d:.1s"><span class="room-type">' + esc(r.type) + '</span>' +
-        '<h3><a href="room.html#' + esc(r.id) + '">' + esc(r.name) + '</a></h3>' +
-        '<p class="measure">' + esc(r.short) + SAMPLE + '</p>' +
-        '<div class="facts">' + f + '<span><span class="k">Rate</span> ' + rate(r) + '</span></div>' +
-        '<div class="btns"><a class="btn" href="room.html#' + esc(r.id) + '" data-roll>View room details</a><a class="btn solid" href="book.html#' + esc(r.id) + '" data-roll>Book this room</a></div></div></article>';
+      var chip = function (k, v) { return '<span class="chip">' + k + ' ' + (has(v) ? '<b>' + esc(v) + '</b>' : (P ? TBC : '')) + '</span>'; };
+      return '<article class="room-card rv" style="--d:' + (i % 2 ? '.1s' : '0s') + '">' +
+        '<a href="room.html#' + esc(r.id) + '" class="fig-link" aria-label="View ' + esc(r.name) + '">' + fig(r.images[0], 'r54') + '<span class="go" aria-hidden="true">Room details ↗</span></a>' +
+        '<div class="rc-foot"><h3><a href="room.html#' + esc(r.id) + '">' + esc(r.name) + '</a></h3>' +
+        '<div class="chips">' + chip('Size', r.size) + chip('Sleeps', r.sleeps) + '<span class="chip">' + rate(r) + '</span></div></div>' +
+        '<p class="rc-type"><span>' + esc(r.type) + '</span> ' + esc(r.short) + SAMPLE + '</p></article>';
     }).join('');
 
     // host
@@ -378,6 +391,8 @@
       }).join('') + '</div>';
     }
     var plats = C.platforms.length ? C.platforms.map(function (p) {
+      var link = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + ' ↗</a>' : esc(p.name);
+      if (!has(p.score)) return '<div class="plat-link"><b>' + link + '</b>' + (p.note ? '<span class="small muted">' + esc(p.note) + '</span>' : '') + '</div>';
       return '<div><b>' + esc(p.score) + (p.scale ? ' <small class="small">/ ' + esc(p.scale) + '</small>' : '') + '</b>' + (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a>' : esc(p.name)) + (p.count ? ' · ' + esc(p.count) + ' reviews' : '') + '</div>';
     }).join('') : (P ? [1, 2, 3].map(function () { return '<div><b>—</b>Review platform ' + TBC + '</div>'; }).join('') : '');
     if (plats) $('#plats').innerHTML = plats; else $('#plats').remove();
@@ -569,7 +584,7 @@
     function sendStep() {
       if (!st.ref) {
         var d = new Date();
-        st.ref = 'HVN-' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
+        st.ref = 'PKV-' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
       }
       var msg = message(), c = C.contact, wa = c.whatsapp ? c.whatsapp.replace(/\D/g, '') : '';
       $('#ref').textContent = st.ref;

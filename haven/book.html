@@ -3,38 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book your stay · The Haven</title>
-<meta name="claude:search" content="Booking enquiry page for The Haven, a concept boutique guest house website for Zimbabwe. Guests choose dates, guests and a room, add their details, and get a ready-to-send WhatsApp or email enquiry with a reference code, never a fake confirmation. A four-step form with a live summary panel.">
-<meta name="description" content="Send a booking enquiry to The Haven, a boutique guest house in Zimbabwe. Choose your dates, guests and room, and we will confirm availability and the rate.">
-<meta name="theme-color" content="#30291F">
+<title>Book your stay · PK Villa Lodge</title>
+<meta name="claude:search" content="Booking enquiry page for PK Villa Lodge, a boutique lodge website for Masvingo, Zimbabwe. Guests choose dates, guests and a room, add their details, and get a ready-to-send WhatsApp or email enquiry with a reference code, never a fake confirmation. A four-step form with a live summary panel.">
+<meta name="description" content="Send a booking enquiry to PK Villa Lodge, a boutique lodge in Masvingo, Zimbabwe. Choose your dates, guests and room, and we will confirm availability and the rate.">
+<meta name="theme-color" content="#17140F">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/haven.css">
+<link rel="stylesheet" href="css/pk.css">
 </head>
 <body data-page="book" data-head="solid">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head solid">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="The Haven, home"><b data-brand>The Haven</b><small data-place>Zimbabwe</small></a>
+    <a class="brand" href="index.html" aria-label="PK Villa Lodge, home"><b data-brand>PK Villa Lodge</b></a>
     <nav class="nav" aria-label="Main">
-      <a href="index.html#stay" data-roll>Stay</a>
-      <a href="index.html#story" data-roll>Our story</a>
-      <a href="index.html#experiences" data-roll>Experiences</a>
-      <a href="index.html#gallery" data-roll>Gallery</a>
-      <a href="#contact" data-roll>Contact</a>
+      <span class="navbox">
+        <a href="index.html#stay" data-roll>Rooms</a>
+        <a href="index.html#story" data-roll>About</a>
+        <a href="index.html#location" data-roll>Masvingo</a>
+        <a href="#contact" data-roll>Contact</a>
+      </span>
+      <a class="btn book" href="book.html" data-roll>Book now ↗</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
-  <div class="top"><span class="brand"><b data-brand>The Haven</b></span><button class="menu-btn close" type="button" style="display:inline-flex">Close</button></div>
+  <div class="top"><span class="brand"><b data-brand>PK Villa Lodge</b></span><button class="menu-btn close" type="button" style="display:inline-flex">Close</button></div>
   <nav aria-label="Mobile">
-    <a href="index.html#stay">Stay</a><a href="index.html#story">Our story</a><a href="index.html#experiences">Experiences</a><a href="index.html#gallery">Gallery</a><a href="#contact">Contact</a>
+    <a href="index.html#stay">Rooms</a><a href="index.html#story">About</a><a href="index.html#gallery">Gallery</a><a href="index.html#location">Masvingo</a><a href="#contact">Contact</a><a href="book.html">Book now</a>
   </nav>
   <div class="foot"><span data-contact="whatsapp"></span><span data-contact="email"></span></div>
 </div>
@@ -121,17 +124,20 @@
   </div>
 </main>
 
-<footer class="foot" id="contact" style="margin-top:clamp(64px,9vw,120px)">
+<footer class="foot clay" id="contact">
   <div class="wrap">
-    <p class="big" data-brand>The Haven</p>
-    <div class="coursing" aria-hidden="true"></div>
-    <div class="cols">
-      <div><h4>Visit</h4><ul><li data-contact="address"></li></ul></div>
-      <div><h4>Talk to us</h4><ul><li data-contact="whatsapp"></li><li data-contact="phone"></li><li data-contact="email"></li></ul></div>
-      <div><h4>Explore</h4><ul><li><a href="index.html#stay">Stay</a></li><li><a href="index.html#story">Our story</a></li><li><a href="index.html#gallery">Gallery</a></li></ul></div>
-      <div><h4>Follow</h4><ul><li data-contact="instagram"></li><li data-contact="facebook"></li></ul></div>
+    <div class="fcols">
+      <div><span class="chips-row"><span class="chip num">1</span><span class="chip">Menu</span></span>
+        <ul class="flinks"><li><a href="index.html#stay">Rooms</a></li><li><a href="index.html#story">About</a></li><li><a href="index.html#gallery">Gallery</a></li><li><a href="book.html">Book now</a></li></ul></div>
+      <div><span class="chips-row"><span class="chip num">2</span><span class="chip">Socials</span></span>
+        <ul class="flinks"><li data-contact="instagram"></li><li data-contact="facebook"></li></ul></div>
+      <div class="fr"><span class="chips-row"><span class="chip num">3</span><span class="chip">Contact</span></span>
+        <ul class="flinks"><li data-contact="email"></li><li data-contact="phone"></li><li data-contact="whatsapp"></li><li data-contact="address"></li></ul></div>
     </div>
-    <div class="legal"><span>© <span data-year>2026</span> <span data-brand>The Haven</span> · <span data-place>Zimbabwe</span></span><span data-credits></span></div>
+  </div>
+  <div class="marquee big" aria-hidden="true"><div class="track"><span>PK VILLA LODGE</span><span>PK VILLA LODGE</span><span>PK VILLA LODGE</span><span>PK VILLA LODGE</span></div></div>
+  <div class="wrap">
+    <div class="legal"><span>© <span data-year>2027</span> <span data-brand>PK Villa Lodge</span> · <span data-place>Masvingo, Zimbabwe</span></span><span data-credits></span></div>
   </div>
 </footer>
 

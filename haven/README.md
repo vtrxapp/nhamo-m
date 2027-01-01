@@ -1,4 +1,4 @@
-# The Haven, Zimbabwe: guest house website prototype
+# PK Villa Lodge, Zimbabwe: guest house website prototype
 
 A static site for a boutique guest house: plain HTML, CSS and JavaScript, with no build step and no dependencies apart from two Google Fonts. Open `index.html` in a browser, or serve the folder from any static host.
 
@@ -12,7 +12,7 @@ A static site for a boutique guest house: plain HTML, CSS and JavaScript, with n
 
 Everything a host would edit is in **`js/config.js`**. No page needs editing for content.
 
-- **Brand**: `brand.name` and `brand.place`. Also find and replace "The Haven" in the `<title>` and meta tags at the top of the three HTML files.
+- **Brand**: `brand.name` and `brand.place`. Also find and replace "PK Villa Lodge" in the `<title>` and meta tags at the top of the three HTML files.
 - **Contact**: `contact.whatsapp` (digits only, international format), `phone`, `email`, `address`, `mapUrl`. Enquiries are sent by WhatsApp or email, so the enquiry buttons stay disabled until at least one of these is filled in.
 - **Rooms**: `rooms[]`. Leave `sleeps`, `beds`, `size` and `rateFrom` as `null` until they are confirmed. A `null` rate shows "Rate on request".
 - **Amenities and FAQ**: an item appears on the live site only when `verified: true`, and its `detail` or `a` should state exactly what is true.
@@ -41,7 +41,7 @@ If an entry has no `src`, the site falls back to a drawn concept image (`js/scen
 - [ ] Mark amenities and FAQ answers `verified: true` only once they are confirmed, including backup power, backup water and payment methods
 - [ ] Set `brand.siteUrl` so the canonical, Open Graph and structured-data tags are complete
 - [ ] Have a native speaker check the greeting "Mauya · Siyalemukela · Welcome"
-- [ ] Replace "The Haven" in the HTML meta tags if the name changes
+- [ ] Replace "PK Villa Lodge" in the HTML meta tags if the name changes
 
 ## Honesty rules built in
 
@@ -52,3 +52,9 @@ If an entry has no `src`, the site falls back to a drawn concept image (`js/scen
 ## Accessibility and motion
 
 Pages use semantic landmarks, one `h1` each, labelled form fields with inline errors, visible focus and 48 px touch targets. The menu and photo viewer trap focus and close with Escape. Scroll reveals, parallax, the hero crossfade and letter animations are all turned off when the visitor's system asks for reduced motion.
+
+## Photos of the lodge
+
+Photos supplied by the owner live in `img/pk-*.webp` (800 and 1600 px wide) and are wired in with `own(...)` in `js/config.js`. They carry no "Reference photo" tag. The two remaining stock photos (`hills-dusk`, `lemons`) are marked as reference photos and credited in the footer; replace them when the lodge has its own.
+
+Also in `css/pk.css`: the editorial layer (night and cream sections, split wordmark, cards, footer). It loads after `css/haven.css`.

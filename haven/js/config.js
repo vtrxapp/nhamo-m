@@ -1,5 +1,5 @@
 /*
-  THE HAVEN — site configuration
+  PK VILLA LODGE — site configuration
   ------------------------------------------------------------------
   Everything a host would change lives in this one file: the name,
   contacts, rooms, amenities, FAQ, reviews and nearby places.
@@ -19,7 +19,7 @@
   Photo helper. ph(file, label, alt, credit) points at img/<file>-800.webp
   and img/<file>-1600.webp. `ref: true` marks stock photography that does
   not show the property: it is captioned "Reference photo" until replaced
-  with real photos of The Haven (then drop `ref`).
+  with real photos of PK Villa Lodge (then drop `ref`).
 */
 function ph(file, label, alt, credit, ref) {
   return {
@@ -29,6 +29,9 @@ function ph(file, label, alt, credit, ref) {
   };
 }
 
+/* Photos of the lodge itself: no "Reference photo" tag, no stock credit. */
+function own(file, label, alt) { var p = ph(file, label, alt, '', false); delete p.credit; return p; }
+
 window.HAVEN = {
   preview: {
     on: true,
@@ -36,20 +39,20 @@ window.HAVEN = {
   },
 
   brand: {
-    name: 'The Haven',
-    place: 'Zimbabwe',
+    name: 'PK Villa Lodge',
+    place: 'Masvingo, Zimbabwe',
     greeting: 'Mauya · Siyalemukela · Welcome', // have a native speaker confirm before launch
-    siteUrl: '' // e.g. 'https://thehaven.co.zw' (used for SEO tags)
+    siteUrl: '' // e.g. 'https://pkvillalodge.co.zw' (used for SEO tags)
   },
 
   contact: {
     whatsapp: '', // international format, digits only, e.g. '2637XXXXXXXX'
-    phone: '',    // as it should be displayed, e.g. '+263 7X XXX XXXX'
+    phone: '+263 77 869 2700',    // as it should be displayed, e.g. '+263 7X XXX XXXX'
     email: '',
-    address: '',  // street, suburb, city
-    mapUrl: '',   // a Google Maps or OpenStreetMap link to the property
+    address: '1997 Clipsham Views, Clipsham, Masvingo',  // street, suburb, city
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=PK+Villa+Lodge+Clipsham+Masvingo',   // a Google Maps or OpenStreetMap link to the property
     instagram: '',
-    facebook: '',
+    facebook: 'https://www.facebook.com/p/PK-VILLA-61578862864549/',
     replyTime: '' // only what you can promise, e.g. 'within a few hours, 7am to 9pm'
   },
 
@@ -76,26 +79,21 @@ window.HAVEN = {
     real photographs of the property before launch. Keep `credit` for stock.
   */
   hero: [
-    ph('verandah-mountains', 'Terrace, late afternoon', 'Two sun loungers with folded towels on a terrace above dry hills'),
-    ph('bedroom-sunlit', 'Bedroom, morning light', 'Sunlight across a wooden floor and a low bed beside tall garden windows'),
-    ph('garden-path', 'Garden path', 'A red-earth path between clipped hedges and flowering shrubs')
+    own('pk-exterior', 'The lodge at dusk', 'Two-storey guest units with lit walls and balconies beside a paved driveway at dusk'),
+    own('pk-bedroom', 'Bedroom', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'),
+    own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table')
   ],
 
   gallery: [
-    Object.assign(ph('bedroom-garden', 'Bedroom opening onto a garden', 'A timber bedroom with a dark bedspread and a doorway onto green planting'), { cat: 'Bedrooms' }),
-    Object.assign(ph('deck-firewood', 'Deck and firewood', 'Stacked firewood on a wooden deck beside a railing', 'Josh Faggart / Unsplash'), { cat: 'Outdoor' }),
-    Object.assign(ph('bath-palm', 'Freestanding bath', 'A freestanding bath against a textured wall with a potted palm'), { cat: 'Bathrooms' }),
-    Object.assign(ph('lemons', 'Woven basket', 'A woven basket of lemons on a dark surface', 'Hayley Maxwell / Unsplash'), { cat: 'Details' }),
-    Object.assign(ph('living-wood', 'Sitting room', 'A pale sofa, round wooden side tables and a knitted pouffe'), { cat: 'Living' }),
-    Object.assign(ph('garden-path', 'Garden path', 'A red-earth path between clipped hedges and flowering shrubs'), { cat: 'Garden' }),
-    Object.assign(ph('dining', 'Dining table', 'A wooden dining table and chairs in a bright room with glass doors', 'Clay Banks / Unsplash'), { cat: 'Dining' }),
-    Object.assign(ph('hills-dusk', 'Hills at dusk', 'Green hills and pale boulders under an amber evening sky', 'Scott Osborn / Unsplash'), { cat: 'Surroundings' }),
-    Object.assign(ph('bedroom-benches', 'Bedroom', 'A made bed with a pair of orange upholstered benches at its foot'), { cat: 'Bedrooms' }),
-    Object.assign(ph('verandah-mountains', 'Terrace', 'Two sun loungers with folded towels on a terrace above dry hills'), { cat: 'Outdoor' }),
-    Object.assign(ph('bath-white', 'Bathroom', 'A white bathroom with a freestanding bath, a basin and a plant'), { cat: 'Bathrooms' }),
-    Object.assign(ph('living-plants', 'Reading corner', 'A small sitting room with bookshelves, a grey sofa and hanging plants'), { cat: 'Living' }),
-    Object.assign(ph('tea', 'Tea and flowers', 'A white teacup beside a vase of pink flowers', 'Larisa Birta / Unsplash'), { cat: 'Details' }),
-    Object.assign(ph('tree-golden', 'Evening light', 'A lone tree on open grassland under a dramatic sunset sky', 'Johannes Plenio / Unsplash'), { cat: 'Surroundings' })
+    Object.assign(own('pk-exterior', 'The lodge at dusk', 'Two-storey guest units with lit walls and balconies beside a paved driveway at dusk'), { cat: 'Outdoor' }),
+    Object.assign(own('pk-bedroom', 'Bedroom', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'), { cat: 'Bedrooms' }),
+    Object.assign(own('pk-bed-detail', 'Bed, made for arrival', 'A made bed with patterned cushions, a green runner and a folded towel sculpture'), { cat: 'Details' }),
+    Object.assign(own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table'), { cat: 'Living' }),
+    Object.assign(own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail'), { cat: 'Bathrooms' }),
+    Object.assign(own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'), { cat: 'Bedrooms' }),
+    Object.assign(own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'), { cat: 'Details' }),
+    Object.assign(own('pk-room-window', 'By the window', 'Green and white curtains, a wall TV, a mini fridge and a trailing plant beside the bed'), { cat: 'Bedrooms' }),
+    Object.assign(ph('hills-dusk', 'Hills at dusk', 'Green hills and pale boulders under an amber evening sky', 'Scott Osborn / Unsplash'), { cat: 'Surroundings' })
   ],
 
   /*
@@ -113,10 +111,10 @@ window.HAVEN = {
       sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
       amenities: [], // ids from the amenities list below, verified ones only
       images: [
-        ph('bedroom-classic', 'Bedroom', 'A double bed with an upholstered headboard and bench, between two windows'),
-        ph('pillows', 'Bed linen', 'Striped and rust-coloured cushions against a timber headboard'),
-        ph('bath-white', 'Bathroom', 'A white bathroom with a freestanding bath, a basin and a plant'),
-        ph('tea', 'Morning tea', 'A white teacup beside a vase of pink flowers', 'Larisa Birta / Unsplash')
+        own('pk-bed-detail', 'Bed, made for arrival', 'A made bed with patterned cushions, a green runner and a folded towel sculpture'),
+        own('pk-room-window', 'By the window', 'Green and white curtains, a wall TV, a mini fridge and a trailing plant beside the bed'),
+        own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail'),
+        own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe')
       ]
     },
     {
@@ -128,10 +126,10 @@ window.HAVEN = {
       sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
       amenities: [],
       images: [
-        ph('bedroom-sunlit', 'Bedroom', 'Sunlight across a wooden floor and a low bed beside tall garden windows'),
-        ph('living-doors', 'Sitting corner', 'A deep sofa and a palm beside tall wooden doors', 'Matthias Koch / Unsplash'),
-        ph('bath-palm', 'Bathroom', 'A freestanding bath against a textured wall with a potted palm'),
-        ph('lemons', 'Woven detail', 'A woven basket of lemons on a dark surface', 'Hayley Maxwell / Unsplash')
+        own('pk-bedroom', 'Bedroom', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'),
+        own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'),
+        own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail'),
+        own('pk-room-window', 'By the window', 'Green and white curtains, a wall TV, a mini fridge and a trailing plant beside the bed')
       ]
     },
     {
@@ -143,10 +141,10 @@ window.HAVEN = {
       sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
       amenities: [],
       images: [
-        ph('living-wood', 'Lounge', 'A pale sofa, round wooden side tables and a knitted pouffe'),
-        ph('bedroom-garden', 'Bedroom', 'A timber bedroom with a dark bedspread and a doorway onto green planting'),
-        ph('bath-white', 'Bathroom', 'A white bathroom with a freestanding bath, a basin and a plant'),
-        ph('verandah-mountains', 'Terrace', 'Two sun loungers with folded towels on a terrace above dry hills')
+        own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table'),
+        own('pk-bedroom', 'Bedroom', 'A double bed with a dark-red timber headboard, green runner, wardrobe and mini fridge on a tiled floor'),
+        own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'),
+        own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail')
       ]
     },
     {
@@ -158,10 +156,10 @@ window.HAVEN = {
       sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
       amenities: [],
       images: [
-        ph('bedroom-benches', 'Main bedroom', 'A made bed with a pair of orange upholstered benches at its foot'),
-        ph('living-plants', 'Family room', 'A small sitting room with bookshelves, a grey sofa and hanging plants'),
-        ph('dining', 'Table', 'A wooden dining table and chairs in a bright room with glass doors', 'Clay Banks / Unsplash'),
-        ph('garden-path', 'Garden', 'A red-earth path between clipped hedges and flowering shrubs')
+        own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'),
+        own('pk-bed-detail', 'Bed, made for arrival', 'A made bed with patterned cushions, a green runner and a folded towel sculpture'),
+        own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail'),
+        own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table')
       ]
     },
     {
@@ -173,10 +171,10 @@ window.HAVEN = {
       sleeps: null, beds: null, size: null, bathroom: null, view: null, rateFrom: null,
       amenities: [],
       images: [
-        ph('deck-firewood', 'Deck', 'Stacked firewood on a wooden deck beside a railing', 'Josh Faggart / Unsplash'),
-        ph('living-doors', 'Living space', 'A deep sofa and a palm beside tall wooden doors', 'Matthias Koch / Unsplash'),
-        ph('bed-linen', 'Bedroom', 'A linen-covered bed on a low timber base with scattered cushions'),
-        ph('garden-tropical', 'Garden', 'Palms and flowering beds along a garden walk', 'Annie Spratt / Unsplash')
+        own('pk-exterior', 'The lodge at dusk', 'Two-storey guest units with lit walls and balconies beside a paved driveway at dusk'),
+        own('pk-lounge', 'Lounge', 'A sitting area with leather sofas, a glass coffee table, a chandelier and a dressing table'),
+        own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'),
+        own('pk-bathroom', 'Bathroom', 'A bathroom with wood-effect wall tiles, a basin on a timber cabinet and a towel rail')
       ]
     }
   ],
@@ -211,7 +209,7 @@ window.HAVEN = {
     { q: 'Is there backup water?', a: '', verified: false },
     { q: 'Which payment methods do you accept?', a: '', verified: false },
     { q: 'What are the check-in and checkout times?', a: '', verified: false },
-    { q: 'Is The Haven suitable for families with children?', a: '', verified: false },
+    { q: 'Is PK Villa Lodge suitable for families with children?', a: '', verified: false },
     { q: 'How do I reach the host before and during my stay?', a: '', verified: false },
     { q: 'Is my booking confirmed when I send an enquiry?', a: 'Not yet. An enquiry asks us to check availability. We reply to confirm the dates, the room and the rate, and your stay is confirmed only once we have both agreed.', verified: true }
   ],
@@ -223,7 +221,9 @@ window.HAVEN = {
   reviews: [],
 
   /* Verified platform listings and their live aggregate scores. */
-  platforms: [], // { name: 'Booking.com', score: '9.4', scale: '10', count: 120, url: '...' }
+  platforms: [
+    { name: 'Airbnb', url: 'https://www.airbnb.com/rooms/1574371561524554661', note: 'Also bookable through a partner listing' }
+  ], // { name: 'Booking.com', score: '9.4', scale: '10', count: 120, url: '...' }
 
   /*
     Nearby places, by name. Add `note` only with a verified distance or
@@ -231,18 +231,10 @@ window.HAVEN = {
   */
   nearby: [], // { group: 'Restaurants', name: '...', note: '' }
 
-  /* Images for the four philosophy columns, in order. */
-  philosophy: [
-    ph('bed-linen', 'Comfort', 'A linen-covered bed on a low timber base with scattered cushions'),
-    ph('coffee', 'Warmth', 'Three people raising coffee cups over a wooden table'),
-    ph('lemons', 'Authenticity', 'A woven basket of lemons on a dark surface', 'Hayley Maxwell / Unsplash'),
-    ph('pillows', 'Attention to detail', 'Striped and rust-coloured cushions against a timber headboard')
-  ],
-
   experiences: [
-    Object.assign(ph('nyanga', 'Nyanga, Zimbabwe', 'Mist over forested hills in Nyanga, Zimbabwe', 'Trust "Tru" Katsande / Unsplash'), { title: 'Nature', text: 'Walks, hills and open space near the property, listed once the location is confirmed.' }),
-    Object.assign(ph('lemons', 'Market basket', 'A woven basket of lemons on a dark surface', 'Hayley Maxwell / Unsplash'), { title: 'Culture', text: 'Galleries, markets and craft that are worth your time, recommended by your host.' }),
-    Object.assign(ph('coffee', 'Coffee', 'Three people raising coffee cups over a wooden table'), { title: 'Food', text: 'Where to eat nearby, from long lunches to a quick dinner after a flight.' }),
-    Object.assign(ph('cafe', 'Somewhere to meet', 'A café with timber tables, hanging baskets and plants under a glass roof'), { title: 'Business', text: 'How to reach the business district and getting around for meetings.' })
+    Object.assign(ph('hills-dusk', 'Hills at dusk', 'Green hills and pale boulders under an amber evening sky', 'Scott Osborn / Unsplash'), { title: 'Nature', text: 'Granite country, lakes and open skies around Masvingo, with your host’s suggestions for the day.' }),
+    Object.assign(ph('lemons', 'Market basket', 'A woven basket of lemons on a dark surface', 'Hayley Maxwell / Unsplash'), { title: 'Culture', text: 'Great Zimbabwe’s stone heritage, markets and local craft, recommended by your host.' }),
+    Object.assign(own('pk-bedroom-warm', 'Bedroom, evening light', 'A bed with folded towels, bedside lamps, an armchair and white roses in warm evening light'), { title: 'Food', text: 'Where to eat nearby, from long lunches to a quick dinner after a flight.' }),
+    Object.assign(own('pk-room-desk', 'Desk and wardrobe', 'A mirrored desk with a kettle tray, an upholstered chair, a wall TV and a tall wardrobe'), { title: 'Business', text: 'Getting around Masvingo for meetings, with a quiet place to work when you are back.' })
   ]
 };

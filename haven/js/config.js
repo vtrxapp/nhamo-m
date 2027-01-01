@@ -42,7 +42,7 @@ window.HAVEN = {
     name: 'PK Villa Lodge',
     place: 'Masvingo, Zimbabwe',
     greeting: 'Mauya · Siyalemukela · Welcome', // have a native speaker confirm before launch
-    siteUrl: '' // e.g. 'https://pkvillalodge.co.zw' (used for SEO tags)
+    siteUrl: 'https://pkvillalodge.com' // used for SEO tags
   },
 
   contact: {

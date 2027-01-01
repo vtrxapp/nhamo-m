@@ -194,7 +194,12 @@ window.HAVEN = {
     Real reviews only, with the guest's permission to show their name.
     { quote: '...', name: 'First name', from: 'Country', platform: 'Booking.com', url: '...', rating: 10, scale: 10 }
   */
-  reviews: [],
+  reviews: [
+    // Public Google reviews of PK Villa Lodge, quoted as written.
+    { quote: 'Good accommodation and hospitable. Quite affordable.', name: 'Tavonga M.', rating: 4, platform: 'Google', url: 'https://www.google.com/maps/search/?api=1&query=PK+Villa+Lodge+Masvingo' },
+    { quote: 'Wonderful resting', name: 'Tatenda D.', rating: 5, platform: 'Google', url: 'https://www.google.com/maps/search/?api=1&query=PK+Villa+Lodge+Masvingo' },
+    { quote: 'Clean place', name: 'Jethro M.', rating: 4, platform: 'Google', url: 'https://www.google.com/maps/search/?api=1&query=PK+Villa+Lodge+Masvingo' }
+  ],
 
   /* Verified platform listings and their live aggregate scores. */
   platforms: [

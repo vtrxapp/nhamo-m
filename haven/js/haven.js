@@ -416,8 +416,9 @@
 
     // reviews
     if (C.reviews.length) {
-      $('#reviews-body').innerHTML = '<div class="revs">' + C.reviews.map(function (r) {
-        return '<article><p class="quote">“' + esc(r.quote) + '”</p><p>' + esc(r.name) + (r.from ? ', ' + esc(r.from) : '') + (r.platform ? ' · <a href="' + esc(r.url || '#') + '" target="_blank" rel="noopener">' + esc(r.platform) + '</a>' : '') + '</p></article>';
+      $('#reviews-body').innerHTML = '<div class="revs">' + C.reviews.map(function (r, i) {
+        var stars = r.rating ? '<p class="stars" aria-label="' + r.rating + ' out of 5 stars">' + '★★★★★'.slice(0, r.rating) + '<span>' + '★★★★★'.slice(r.rating) + '</span></p>' : '';
+        return '<article class="rev rv" style="--d:' + (i * .08) + 's">' + stars + '<p class="quote">“' + esc(r.quote) + '”</p><p class="who"><b>' + esc(r.name) + '</b>' + (r.from ? ', ' + esc(r.from) : '') + (r.platform ? '<a href="' + esc(r.url || '#') + '" target="_blank" rel="noopener">' + esc(r.platform) + ' review ↗</a>' : '') + '</p></article>';
       }).join('') + '</div>';
     }
     var plats = C.platforms.length ? C.platforms.map(function (p) {

@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/links";
 import { ArrowUp, X } from "lucide-react";
-import * as m from "motion/react-m";
 import {
   useEffect,
   useRef,
@@ -17,8 +16,6 @@ import { greeting, reply, suggestions, type Answer } from "@/content/assistant";
 type Message = { id: number } & (
   { from: "visitor"; text: string } | { from: "assistant"; answer: Answer }
 );
-
-const ease = [0.22, 0.8, 0.24, 1] as const;
 
 /** Lifts the panel above the on-screen keyboard, which iOS draws over the page. */
 function useKeyboardInset() {
@@ -70,14 +67,14 @@ function AnswerBubble({
         <div className="mt-3 flex flex-wrap gap-2 pb-1">
           {answer.links.map((link) =>
             link.href.startsWith("/") ? (
-              <Link
+              <SmartLink
                 key={link.label}
                 href={link.href}
                 onClick={onFollow}
                 className={linkClass}
               >
                 {link.label}
-              </Link>
+              </SmartLink>
             ) : (
               <a
                 key={link.label}
@@ -212,12 +209,11 @@ export default function ChatPanel({
         className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-4 text-[0.975rem] leading-normal"
       >
         {messages.map((message) => (
-          <m.div
+          <div
             key={message.id}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease }}
-            className={message.from === "visitor" ? "flex justify-end" : ""}
+            className={`animate-[appear_0.45s_var(--ease-out-soft)_both] ${
+              message.from === "visitor" ? "flex justify-end" : ""
+            }`}
           >
             <span className="sr-only">
               {message.from === "visitor" ? "You: " : "Assistant: "}
@@ -232,7 +228,7 @@ export default function ChatPanel({
                 onFollow={() => onClose(false)}
               />
             )}
-          </m.div>
+          </div>
         ))}
 
         {typing ? (

@@ -3,7 +3,6 @@ import { Gloock, Hanken_Grotesk } from "next/font/google";
 import { Dock } from "@/components/layout/dock";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { MotionProvider } from "@/components/ui/motion";
 import { TouchFocus } from "@/components/ui/touch-focus";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -47,25 +46,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${gloock.variable} ${hanken.variable} antialiased`}
     >
       <body>
-        {/* Scroll reveals start hidden; without JavaScript, show everything. */}
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.wipe-in{clip-path:none!important}`}</style>
-        </noscript>
         <a
           href="#main"
           className="fixed top-3 left-3 z-50 -translate-y-24 bg-gold px-5 py-3 font-semibold text-green-deep focus:translate-y-0"
         >
           Skip to content
         </a>
-        <MotionProvider>
-          <Header />
-          <main id="main" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
-          <Dock />
-          <TouchFocus />
-        </MotionProvider>
+        <Header />
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <Footer />
+        <Dock />
+        <TouchFocus />
       </body>
     </html>
   );

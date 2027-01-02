@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/links";
 import { ArrowRight } from "lucide-react";
 import { Reveal, Wipe } from "@/components/ui/motion";
 import { Photo } from "@/components/ui/photo";
@@ -17,9 +17,9 @@ const heights = [
    pixels than the column is wide. */
 const sizes = [
   "(min-width: 1024px) 24vw, 76vw",
-  "(min-width: 1024px) 36vw, 142vw",
-  "(min-width: 1024px) 53vw, 142vw",
-  "(min-width: 1024px) 69vw, 142vw",
+  "(min-width: 1024px) 36vw, 80vw",
+  "(min-width: 1024px) 53vw, 80vw",
+  "(min-width: 1024px) 69vw, 80vw",
 ];
 
 export function Academics() {
@@ -47,7 +47,7 @@ export function Academics() {
             key={stage.slug}
             className="w-[76vw] max-w-[22rem] shrink-0 snap-start lg:row-span-2 lg:grid lg:w-auto lg:max-w-none lg:grid-rows-subgrid"
           >
-            <Link
+            <SmartLink
               href={`/academics/${stage.slug}`}
               className="group block lg:row-span-2 lg:grid lg:grid-rows-subgrid"
             >
@@ -72,7 +72,7 @@ export function Academics() {
                   />
                 </span>
               </div>
-            </Link>
+            </SmartLink>
           </li>
         ))}
       </ul>

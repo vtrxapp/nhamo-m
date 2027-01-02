@@ -2,10 +2,10 @@ import Image from "next/image";
 import type { Photo as PhotoType } from "@/content/home";
 
 /**
- * For full-bleed frames. On phones these are tall, so the photograph is scaled
- * to the height and needs more pixels than the screen is wide.
+ * For full-bleed frames. Tall phone crops could use more pixels than this, but
+ * the difference hardly shows and doubles the download.
  */
-export const FULL_BLEED = "(max-width: 767px) 170vw, 100vw";
+export const FULL_BLEED = "100vw";
 
 /** Fills its (positioned) parent. */
 export function Photo({

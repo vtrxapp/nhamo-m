@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/links";
 import { ArrowRight } from "lucide-react";
 import { DemoNote } from "@/components/ui/demo-note";
 import { Reveal, Wipe } from "@/components/ui/motion";
@@ -51,7 +51,7 @@ export function News() {
 
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
         <article className="lg:col-span-7">
-          <Link
+          <SmartLink
             href={`/news/${lead.slug}`}
             className="group block lg:sticky lg:top-28"
           >
@@ -69,13 +69,13 @@ export function News() {
               <p className="lede mt-4 max-w-[48ch]">{lead.excerpt}</p>
               <ReadMore />
             </div>
-          </Link>
+          </SmartLink>
         </article>
 
         <ul className="border-t border-charcoal/25 lg:col-span-5">
           {rest.map((article) => (
             <li key={article.slug} className="border-b border-charcoal/25">
-              <Link
+              <SmartLink
                 href={`/news/${article.slug}`}
                 className="group grid grid-cols-[minmax(0,1fr)_clamp(96px,11vw,168px)] gap-5 py-6"
               >
@@ -92,7 +92,7 @@ export function News() {
                 <div className="zoom relative aspect-4/5 self-start overflow-hidden">
                   <Photo photo={article.photo} sizes="320px" />
                 </div>
-              </Link>
+              </SmartLink>
             </li>
           ))}
         </ul>

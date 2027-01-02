@@ -1,82 +1,84 @@
 "use client";
 
-import {
-  LazyMotion,
-  MotionConfig,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import * as m from "motion/react-m";
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-const loadFeatures = () =>
-  import("motion/react").then((module) => module.domAnimation);
+/*
+ * Scroll motion without an animation library, to keep the page light on slow
+ * connections. Everything is visible in the HTML. Only once this code is
+ * running does it hide what is still below the fold, so nobody waits for a
+ * script to read the page. The movement itself is in globals.css.
+ */
 
-export function MotionProvider({ children }: { children: ReactNode }) {
-  return (
-    <LazyMotion features={loadFeatures} strict>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </LazyMotion>
+/** Calls back once, when the element first scrolls into view from below. */
+export function watchOnce(
+  element: Element,
+  { onWait, onSeen }: { onWait: () => void; onSeen: () => void },
+) {
+  let waiting = false;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        if (waiting) onSeen();
+        observer.disconnect();
+      } else if (!waiting && entry.boundingClientRect.top > 0) {
+        waiting = true;
+        onWait();
+      }
+    },
+    { rootMargin: "0px 0px -12% 0px" },
   );
+  observer.observe(element);
+  return () => observer.disconnect();
 }
 
-const soft = [0.22, 0.8, 0.24, 1] as const;
+const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Text and small blocks: a short rise, once. */
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-}: {
+function useEntrance() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || reducedMotion()) return;
+    return watchOnce(element, {
+      onWait: () => (element.dataset.entrance = "waiting"),
+      onSeen: () => (element.dataset.entrance = "seen"),
+    });
+  }, []);
+  return ref;
+}
+
+type EntranceProps = {
   children: ReactNode;
   className?: string;
+  /** Seconds. */
   delay?: number;
-}) {
+};
+
+const delayStyle = (delay: number) =>
+  ({ "--delay": `${delay}s` }) as CSSProperties;
+
+/** Text and small blocks: a short rise, once. */
+export function Reveal({ children, className = "", delay = 0 }: EntranceProps) {
   return (
-    <m.div
-      className={className}
-      data-reveal=""
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.85, delay, ease: soft }}
+    <div
+      ref={useEntrance()}
+      className={`reveal ${className}`}
+      style={delayStyle(delay)}
     >
       {children}
-    </m.div>
+    </div>
   );
 }
-
-const closed = "polygon(0% -14%, 100% -14%, 100% -14%, 50% 0%, 0% -14%)";
-const open = "polygon(0% -14%, 100% -14%, 100% 100%, 50% 114%, 0% 100%)";
 
 /**
  * Photography: uncovered by the chevron wipe. The observer sits on the outer
  * box because a fully clipped element never counts as visible.
  */
-export function Wipe({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
+export function Wipe({ children, className = "", delay = 0 }: EntranceProps) {
   return (
-    <m.div
-      className={className}
-      initial="closed"
-      whileInView="open"
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-    >
-      <m.div
-        className="wipe-in h-full"
-        variants={{ closed: { clipPath: closed }, open: { clipPath: open } }}
-        transition={{ duration: 1.2, delay, ease: [0.7, 0, 0.18, 1] }}
-      >
-        {children}
-      </m.div>
-    </m.div>
+    <div ref={useEntrance()} className={className} style={delayStyle(delay)}>
+      <div className="wipe-in h-full">{children}</div>
+    </div>
   );
 }
 
@@ -92,24 +94,53 @@ export function Parallax({
   amount?: number;
 }) {
   const frame = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: frame,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [`-${amount}%`, `${amount}%`],
-  );
+  const layer = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = frame.current;
+    if (!box || reducedMotion()) return;
+    let request = 0;
+    const draw = () => {
+      request = 0;
+      const { top, height } = box.getBoundingClientRect();
+      const progress =
+        (window.innerHeight - top) / (window.innerHeight + height);
+      const y = (Math.min(1, Math.max(0, progress)) * 2 - 1) * amount;
+      if (layer.current) {
+        layer.current.style.transform = `translate3d(0, ${y.toFixed(2)}%, 0)`;
+      }
+    };
+    const onScroll = () => {
+      request ||= requestAnimationFrame(draw);
+    };
+    // Only listens while the frame is near the screen.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        window.removeEventListener("scroll", onScroll);
+        if (entry.isIntersecting) {
+          window.addEventListener("scroll", onScroll, { passive: true });
+          draw();
+        }
+      },
+      { rootMargin: "10% 0px" },
+    );
+    observer.observe(box);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(request);
+    };
+  }, [amount]);
 
   return (
     <div ref={frame} className={`relative overflow-hidden ${className}`}>
-      <m.div
+      <div
+        ref={layer}
         className="parallax absolute inset-x-0"
-        style={{ y, top: `-${amount + 1}%`, bottom: `-${amount + 1}%` }}
+        style={{ top: `-${amount + 1}%`, bottom: `-${amount + 1}%` }}
       >
         {children}
-      </m.div>
+      </div>
     </div>
   );
 }

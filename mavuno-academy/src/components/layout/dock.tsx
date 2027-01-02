@@ -37,7 +37,10 @@ export function Dock() {
       .querySelectorAll("#enquiry, #contact, body > footer")
       .forEach((element) => observer.observe(element));
 
-    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.75);
+    // Gone means gone: the hero's last edge has passed under the header.
+    const hero = document.querySelector("[data-hero]");
+    const onScroll = () =>
+      setPast(!hero || hero.getBoundingClientRect().bottom <= 72);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {

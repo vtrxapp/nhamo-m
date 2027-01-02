@@ -13,11 +13,18 @@ export function Hero() {
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
 
-  // The other scenes only download once the first is on screen.
-  const onFirstLoad = () => setReady(true);
+  const [preload, setPreload] = useState(false);
+
+  // The next scene waits its turn, so it never competes with the first screen
+  // on a slow connection.
+  const onFirstLoad = () => {
+    setReady(true);
+    window.setTimeout(() => setPreload(true), 2500);
+  };
 
   return (
     <section
+      data-hero
       aria-label="Welcome to Mavuno Academy"
       className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-green-deep text-white"
     >
@@ -26,7 +33,7 @@ export function Hero() {
         index={index}
         previous={previous}
         sizes={FULL_BLEED}
-        preloadNext={ready}
+        preloadNext={preload}
         firstIsHero
         onFirstLoad={onFirstLoad}
       />

@@ -1,7 +1,6 @@
-import Link from "next/link";
 import jacarandas from "@/assets/photos/footer-jacaranda.jpg";
 import { Mark } from "@/components/ui/brand";
-import { ButtonLink } from "@/components/ui/links";
+import { SmartLink, ButtonLink } from "@/components/ui/links";
 import { Parallax } from "@/components/ui/motion";
 import { FULL_BLEED, Photo } from "@/components/ui/photo";
 import { SocialIcon } from "@/components/ui/social-icons";
@@ -98,9 +97,9 @@ export function Footer() {
                   return (
                     <li key={link.label}>
                       {link.href.startsWith("/") ? (
-                        <Link href={link.href} className={className}>
+                        <SmartLink href={link.href} className={className}>
                           {link.label}
-                        </Link>
+                        </SmartLink>
                       ) : (
                         <a href={link.href} className={className}>
                           {link.label}
@@ -134,9 +133,12 @@ export function Footer() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href="/privacy" className="py-2 underline underline-offset-4">
+          <SmartLink
+            href="/privacy"
+            className="py-2 underline underline-offset-4"
+          >
             Privacy Policy
-          </Link>
+          </SmartLink>
           <ul className="flex" aria-label="Social media">
             {site.socials.map((social) => (
               <li key={social.name}>

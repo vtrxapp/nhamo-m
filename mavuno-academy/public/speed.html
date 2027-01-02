@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Connection check</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f3ec;color:#202522;max-width:34rem}h1{font-size:1.5rem;color:#123b32}td{padding:8px 0;border-bottom:1px solid #b9c3ba}td+td{text-align:right;font-weight:600}table{width:100%;border-collapse:collapse}</style>
+<h1>Connection check</h1><p>Wait for “Finished”, then take a screenshot. Nothing is sent or saved.</p><table id="t"></table><p id="s">Measuring…</p>
+<script>
+const add=(a,b)=>{const r=t.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b},ms=n=>Math.round(n)+" ms";
+onload=()=>setTimeout(async()=>{const n=performance.getEntriesByType("navigation")[0];
+add("Before the request started",ms(n.fetchStart));add("Finding the address (DNS)",ms(n.domainLookupEnd-n.domainLookupStart));add("Connecting securely",ms(n.connectEnd-n.connectStart));add("Waiting for the server",ms(n.responseStart-n.requestStart));add("Protocol",n.nextHopProtocol||"unknown");
+try{const times=[];let id="";for(let i=0;i<5;i++){const a=performance.now(),r=await fetch("/speed.html?"+Math.random(),{method:"HEAD",cache:"no-store"});times.push(performance.now()-a);id=r.headers.get("x-vercel-id")||id}
+add("Round trip, best of 5",ms(Math.min(...times)));add("Round trip, worst of 5",ms(Math.max(...times)));add("Served from",id.split("::")[0]||"unknown");
+const a=performance.now(),b=await(await fetch("/opengraph-image.jpg?"+Math.random(),{cache:"no-store"})).blob(),d=performance.now()-a;add("Download speed",(b.size*8/d/1000).toFixed(2)+" Mbps");s.textContent="Finished."}catch(e){s.textContent="Stopped: "+e.message}},100)
+</script></html>

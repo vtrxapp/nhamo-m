@@ -16,6 +16,7 @@ export function PageHero({
 }) {
   return (
     <div
+      data-hero
       className={`relative flex items-end overflow-hidden bg-green text-white ${
         photo ? "min-h-[82svh]" : ""
       }`}

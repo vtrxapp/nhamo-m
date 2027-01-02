@@ -141,6 +141,24 @@
     transform: none;
   }
 }
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 @keyframes fill {
   from {
     transform: scaleX(0);
@@ -207,6 +225,24 @@
   }
   .stage-layer[data-state="previous"] {
     z-index: 1;
+  }
+
+  /* Entrances. See components/ui/motion.tsx. */
+  .reveal[data-entrance="waiting"] {
+    opacity: 0;
+  }
+  .reveal[data-entrance="seen"] {
+    animation: reveal 0.85s var(--delay) var(--ease-out-soft) both;
+  }
+  [data-entrance="waiting"] > .wipe-in {
+    clip-path: polygon(0 -14%, 100% -14%, 100% -14%, 50% 0%, 0 -14%);
+  }
+  [data-entrance="seen"] > .wipe-in {
+    animation: wipe 1.2s var(--delay) var(--ease-wipe) both;
+  }
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw 0.7s 0.25s ease-out both;
   }
 
   .hero-line {

@@ -1,7 +1,7 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { watchOnce } from "@/components/ui/motion";
 
 /**
  * Counts up once when scrolled into view. The final figure is what the server
@@ -18,25 +18,36 @@ export function CountUp({
 }) {
   const box = useRef<HTMLSpanElement>(null);
   const digits = useRef<HTMLSpanElement>(null);
-  const inView = useInView(box, { once: true, margin: "0px 0px -15% 0px" });
-  const reduced = useReducedMotion();
 
   useEffect(() => {
     const node = digits.current;
-    if (!node || reduced) return;
-    if (!inView) {
-      node.textContent = "0";
+    if (
+      !node ||
+      !box.current ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
-    const controls = animate(0, value, {
-      duration: 1.8,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (latest) => {
-        node.textContent = String(Math.round(latest));
-      },
+    let request = 0;
+    const count = () => {
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, now - start) / 1800);
+        node.textContent = String(Math.round(value * (1 - (1 - t) ** 4)));
+        if (t < 1) request = requestAnimationFrame(step);
+      };
+      request = requestAnimationFrame(step);
+    };
+    const stop = watchOnce(box.current, {
+      onWait: () => (node.textContent = "0"),
+      onSeen: count,
     });
-    return () => controls.stop();
-  }, [inView, reduced, value]);
+    return () => {
+      stop();
+      cancelAnimationFrame(request);
+      node.textContent = String(value);
+    };
+  }, [value]);
 
   const final = `${prefix}${value}${suffix}`;
   return (

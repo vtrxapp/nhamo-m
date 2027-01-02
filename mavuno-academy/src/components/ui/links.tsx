@@ -12,9 +12,18 @@ const styles = {
 export const buttonClass = (variant: keyof typeof styles) =>
   `inline-flex min-h-13 items-center justify-center gap-3 px-7 py-3 max-sm:px-3.5 text-center font-semibold leading-tight transition-[color,background-color,box-shadow,scale] duration-300 active:scale-[0.98] ${styles[variant]}`;
 
-/** Internal routes go through next/link, everything else is a plain anchor. */
-function SmartLink({ href, ...props }: ComponentProps<"a"> & { href: string }) {
-  if (href.startsWith("/")) return <Link href={href} {...props} />;
+/**
+ * Every link on the site. Sections of the home page ("/#news") are plain
+ * anchors, so tapping one scrolls at once without touching the network. Other
+ * pages go through next/link, fetched only when tapped.
+ */
+export function SmartLink({
+  href,
+  ...props
+}: ComponentProps<"a"> & { href: string }) {
+  if (href.startsWith("/") && !href.startsWith("/#")) {
+    return <Link prefetch={false} href={href} {...props} />;
+  }
   const external = href.startsWith("http");
   return (
     <a

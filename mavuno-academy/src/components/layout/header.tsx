@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/ui/brand";
-import { ButtonLink, buttonClass } from "@/components/ui/links";
+import { SmartLink, ButtonLink, buttonClass } from "@/components/ui/links";
 import { nav, site, whatsappLink } from "@/content/site";
 
 export function Header() {
@@ -27,13 +26,13 @@ export function Header() {
       }`}
     >
       <div className="flex items-center justify-between gap-4 px-gutter">
-        <Link href="/" aria-label={`${site.name}, home`}>
+        <SmartLink href="/" aria-label={`${site.name}, home`}>
           <Wordmark />
-        </Link>
+        </SmartLink>
 
         <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
           {nav.map((item) => (
-            <Link
+            <SmartLink
               key={item.href}
               href={item.href}
               className="py-2 text-[0.975rem] font-medium"
@@ -41,7 +40,7 @@ export function Header() {
               <span className="bg-[linear-gradient(var(--color-gold),var(--color-gold))] bg-[length:0_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 ease-out-soft hover:bg-[length:100%_1px]">
                 {item.label}
               </span>
-            </Link>
+            </SmartLink>
           ))}
           <ButtonLink
             href="/#enquiry"
@@ -86,24 +85,24 @@ export function Header() {
           <ul className="my-auto">
             {nav.map((item) => (
               <li key={item.href} className="border-b border-white/20">
-                <Link
+                <SmartLink
                   href={item.href}
                   onClick={close}
                   className="block py-3.5 font-display text-[clamp(1.75rem,7.6vw,2.6rem)] leading-tight"
                 >
                   {item.label}
-                </Link>
+                </SmartLink>
               </li>
             ))}
           </ul>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <Link
+            <SmartLink
               href="/#enquiry"
               onClick={close}
               className={buttonClass("gold")}
             >
               Enquire Now
-            </Link>
+            </SmartLink>
             <a
               href={whatsappLink()}
               target="_blank"

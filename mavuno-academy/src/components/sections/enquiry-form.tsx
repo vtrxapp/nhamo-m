@@ -1,7 +1,5 @@
 "use client";
 
-import { AnimatePresence } from "motion/react";
-import * as m from "motion/react-m";
 import {
   useRef,
   useState,
@@ -87,8 +85,7 @@ const subscribeToHash = (onChange: () => void) => {
   };
 };
 
-// The success panel mounts only once the form has animated out, so focus moves
-// when the heading appears rather than when the form is submitted.
+// Moves focus to the success message when it replaces the form.
 const focusOnMount = (node: HTMLElement | null) => {
   node?.focus({ preventScroll: true });
 };
@@ -221,186 +218,171 @@ export function EnquiryForm() {
         </div>
 
         <div className="p-6 sm:p-10 lg:col-span-8 lg:p-14">
-          <AnimatePresence mode="wait" initial={false}>
-            {sent ? (
-              <m.div
-                key="sent"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.22, 0.8, 0.24, 1] }}
-                className="flex min-h-[26rem] flex-col justify-center"
+          {sent ? (
+            <div
+              key="sent"
+              className="hero-appear flex min-h-[26rem] flex-col justify-center"
+            >
+              <svg
+                viewBox="0 0 64 48"
+                className="h-12 w-auto self-start"
+                fill="none"
+                aria-hidden="true"
               >
-                <svg
-                  viewBox="0 0 64 48"
-                  className="h-12 w-auto self-start"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <m.path
-                    d="M4 22 24 42 60 5"
-                    stroke="var(--color-green)"
-                    strokeWidth="5"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
-                  />
-                </svg>
-                <h4
-                  ref={focusOnMount}
-                  tabIndex={-1}
-                  className="display-lg mt-6 text-green outline-none"
-                >
-                  Thank you, {sent.guardian}.
-                </h4>
-                <p className="lede mt-4 max-w-[46ch]">
-                  Your {intent === "visit" ? "visit request" : "enquiry"} for{" "}
-                  {sent.student} ({sent.stage}, {sent.year}) is complete.
-                </p>
-                <DemoNote className="mt-5 max-w-[52ch] border-l-2 border-gold py-1 pl-4">
-                  This is a demonstration. Nothing has been sent or stored, and
-                  no school has received your details.
-                </DemoNote>
-                <button
-                  type="button"
-                  onClick={reset}
-                  className={`${buttonClass("green")} mt-8 self-start`}
-                >
-                  Start another enquiry
-                </button>
-              </m.div>
-            ) : (
-              <m.form
-                key="form"
-                ref={form}
-                noValidate
-                onSubmit={onSubmit}
-                onChange={onChange}
-                exit={{ opacity: 0, transition: { duration: 0.25 } }}
-                className="grid gap-x-10 gap-y-7 sm:grid-cols-2"
+                <path
+                  d="M4 22 24 42 60 5"
+                  stroke="var(--color-green)"
+                  strokeWidth="5"
+                  pathLength="1"
+                  className="draw"
+                />
+              </svg>
+              <h4
+                ref={focusOnMount}
+                tabIndex={-1}
+                className="display-lg mt-6 text-green outline-none"
               >
-                <fieldset className="sm:col-span-2">
-                  <legend className="text-[0.95rem] font-semibold">
-                    I would like to
-                  </legend>
-                  <div className="mt-3 grid gap-px bg-green shadow-[inset_0_0_0_1px_var(--color-green)] sm:grid-cols-2">
-                    {(
-                      [
-                        ["enquiry", "Make an enquiry"],
-                        ["visit", "Book a school visit"],
-                      ] as const
-                    ).map(([value, label]) => (
-                      <label
-                        key={value}
-                        className="m-px flex min-h-12 cursor-pointer items-center justify-center bg-ivory px-4 font-semibold text-green transition-colors has-checked:bg-green has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-green"
-                      >
-                        <input
-                          type="radio"
-                          name="intent"
-                          value={value}
-                          checked={intent === value}
-                          onChange={() => setChosen({ intent: value, hash })}
-                          className="sr-only"
-                        />
-                        {label}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <Field
-                  name="guardian"
-                  label="Parent or guardian name"
-                  error={errors.guardian}
-                >
-                  <input
-                    {...fieldProps("guardian")}
-                    autoComplete="name"
-                    required
-                  />
-                </Field>
-                <Field name="phone" label="Phone number" error={errors.phone}>
-                  <input
-                    {...fieldProps("phone")}
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    required
-                  />
-                </Field>
-                <Field
-                  name="email"
-                  label="Email address"
-                  error={errors.email}
-                  wide
-                >
-                  <input
-                    {...fieldProps("email")}
-                    type="email"
-                    autoComplete="email"
-                    required
-                  />
-                </Field>
-                <Field
-                  name="student"
-                  label="Student name"
-                  error={errors.student}
-                >
-                  <input
-                    {...fieldProps("student")}
-                    autoComplete="off"
-                    required
-                  />
-                </Field>
-                <Field name="school" label="Current school" optional>
-                  <input {...fieldProps("school")} autoComplete="off" />
-                </Field>
-                <Field
-                  name="year"
-                  label="Desired year of entry"
-                  error={errors.year}
-                >
-                  <select {...fieldProps("year")} defaultValue="" required>
-                    <option value="" disabled>
-                      Choose a year
-                    </option>
-                    {entryYears.map((year) => (
-                      <option key={year}>{year}</option>
-                    ))}
-                  </select>
-                </Field>
-                <Field
-                  name="stage"
-                  label="Educational stage"
-                  error={errors.stage}
-                >
-                  <select {...fieldProps("stage")} defaultValue="" required>
-                    <option value="" disabled>
-                      Choose a stage
-                    </option>
-                    {stages.map((stage) => (
-                      <option key={stage.slug}>{stage.name}</option>
-                    ))}
-                  </select>
-                </Field>
-                <Field name="message" label="Additional message" optional wide>
-                  <textarea {...fieldProps("message")} rows={3} />
-                </Field>
-
-                <div className="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center">
-                  <button
-                    type="submit"
-                    className={`${buttonClass("green")} shrink-0`}
-                  >
-                    {intent === "visit" ? "Request a visit" : "Send enquiry"}
-                  </button>
-                  <DemoNote className="text-stone">
-                    Demonstration form. Your details stay in this browser and
-                    are not sent to anyone.
-                  </DemoNote>
+                Thank you, {sent.guardian}.
+              </h4>
+              <p className="lede mt-4 max-w-[46ch]">
+                Your {intent === "visit" ? "visit request" : "enquiry"} for{" "}
+                {sent.student} ({sent.stage}, {sent.year}) is complete.
+              </p>
+              <DemoNote className="mt-5 max-w-[52ch] border-l-2 border-gold py-1 pl-4">
+                This is a demonstration. Nothing has been sent or stored, and no
+                school has received your details.
+              </DemoNote>
+              <button
+                type="button"
+                onClick={reset}
+                className={`${buttonClass("green")} mt-8 self-start`}
+              >
+                Start another enquiry
+              </button>
+            </div>
+          ) : (
+            <form
+              key="form"
+              ref={form}
+              noValidate
+              onSubmit={onSubmit}
+              onChange={onChange}
+              className="grid gap-x-10 gap-y-7 sm:grid-cols-2"
+            >
+              <fieldset className="sm:col-span-2">
+                <legend className="text-[0.95rem] font-semibold">
+                  I would like to
+                </legend>
+                <div className="mt-3 grid gap-px bg-green shadow-[inset_0_0_0_1px_var(--color-green)] sm:grid-cols-2">
+                  {(
+                    [
+                      ["enquiry", "Make an enquiry"],
+                      ["visit", "Book a school visit"],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <label
+                      key={value}
+                      className="m-px flex min-h-12 cursor-pointer items-center justify-center bg-ivory px-4 font-semibold text-green transition-colors has-checked:bg-green has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-green"
+                    >
+                      <input
+                        type="radio"
+                        name="intent"
+                        value={value}
+                        checked={intent === value}
+                        onChange={() => setChosen({ intent: value, hash })}
+                        className="sr-only"
+                      />
+                      {label}
+                    </label>
+                  ))}
                 </div>
-              </m.form>
-            )}
-          </AnimatePresence>
+              </fieldset>
+
+              <Field
+                name="guardian"
+                label="Parent or guardian name"
+                error={errors.guardian}
+              >
+                <input
+                  {...fieldProps("guardian")}
+                  autoComplete="name"
+                  required
+                />
+              </Field>
+              <Field name="phone" label="Phone number" error={errors.phone}>
+                <input
+                  {...fieldProps("phone")}
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                />
+              </Field>
+              <Field
+                name="email"
+                label="Email address"
+                error={errors.email}
+                wide
+              >
+                <input
+                  {...fieldProps("email")}
+                  type="email"
+                  autoComplete="email"
+                  required
+                />
+              </Field>
+              <Field name="student" label="Student name" error={errors.student}>
+                <input {...fieldProps("student")} autoComplete="off" required />
+              </Field>
+              <Field name="school" label="Current school" optional>
+                <input {...fieldProps("school")} autoComplete="off" />
+              </Field>
+              <Field
+                name="year"
+                label="Desired year of entry"
+                error={errors.year}
+              >
+                <select {...fieldProps("year")} defaultValue="" required>
+                  <option value="" disabled>
+                    Choose a year
+                  </option>
+                  {entryYears.map((year) => (
+                    <option key={year}>{year}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field
+                name="stage"
+                label="Educational stage"
+                error={errors.stage}
+              >
+                <select {...fieldProps("stage")} defaultValue="" required>
+                  <option value="" disabled>
+                    Choose a stage
+                  </option>
+                  {stages.map((stage) => (
+                    <option key={stage.slug}>{stage.name}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field name="message" label="Additional message" optional wide>
+                <textarea {...fieldProps("message")} rows={3} />
+              </Field>
+
+              <div className="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center">
+                <button
+                  type="submit"
+                  className={`${buttonClass("green")} shrink-0`}
+                >
+                  {intent === "visit" ? "Request a visit" : "Send enquiry"}
+                </button>
+                <DemoNote className="text-stone">
+                  Demonstration form. Your details stay in this browser and are
+                  not sent to anyone.
+                </DemoNote>
+              </div>
+            </form>
+          )}
 
           <div className="mt-10 border-t border-green/30 pt-5 lg:hidden">
             <p className="font-semibold text-green">Fees and payment</p>

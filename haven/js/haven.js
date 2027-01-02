@@ -176,8 +176,8 @@
     if (rest.length) parts.push('Photography: ' + rest.map(esc).join(' · ') + '.');
     $$('[data-credits]').forEach(function (e) { if (parts.length) e.innerHTML = parts.join(' '); else e.remove(); });
 
-    // prototype notice
-    if (P && store('haven-proto') !== 'off') {
+    // prototype notice: switched off at the client's request (the "To confirm" tags still show)
+    if (false && P && store('haven-proto') !== 'off') {
       var n = document.createElement('div');
       n.className = 'proto';
       n.setAttribute('role', 'note');

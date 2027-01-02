@@ -195,10 +195,15 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
 
   // the dock slides in shortly after the page settles, and steps up above the phone booking bar
-  setTimeout(function () { dock.classList.add('show'); }, document.documentElement.classList.contains('splashing') ? 2600 : 600);
-  var mbar = $('.mbar'), q = false;
+  // the dock appears once the guest has scrolled past the hero (or a short way down pages without one)
+  var hero = $('.hero'), mbar = $('.mbar'), q = false;
+  function past() {
+    var edge = hero ? hero.offsetTop + hero.offsetHeight * 0.8 : innerHeight * 0.5;
+    return scrollY + 1 > edge - innerHeight * 0.2 || !panel.hidden;
+  }
   function place() {
     q = false;
+    dock.classList.toggle('show', past());
     var lift = mbar && mbar.classList.contains('show') && getComputedStyle(mbar).display !== 'none';
     var h = lift ? mbar.getBoundingClientRect().height : 0;
     dock.style.setProperty('--lift', h + 'px');

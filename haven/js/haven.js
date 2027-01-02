@@ -529,7 +529,12 @@
       dots.innerHTML = H.map(function (im, i) { return '<button type="button" aria-label="Show photo ' + (i + 1) + ': ' + esc(im.label) + '" aria-current="' + (i ? 'false' : 'true') + '"></button>'; }).join('');
       $$('button', dots).forEach(function (d, i) { d.addEventListener('click', function () { go(i); restart(); }); });
     }
-    function restart() { clearInterval(timer); if (!reduce && H.length > 1) timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 7000); }
+    // warm the next photo before it fades in, so it never pops in half-loaded
+    function warm(n) { var im = $$('.slide', slides)[(n + H.length) % H.length]; im = im && im.querySelector('img'); if (im && im.loading === 'lazy') { im.loading = 'eager'; } }
+    // the slideshow rests while the hero is off screen, so nothing changes under you as you scroll back up
+    var heroOn = true;
+    function restart() { clearInterval(timer); if (!reduce && H.length > 1 && heroOn) { warm(cur + 1); timer = setInterval(function () { if (!document.hidden) { go(cur + 1); warm(cur + 1); } }, 7000); } }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { var v = en[0].isIntersecting; if (v !== heroOn) { heroOn = v; restart(); } }, { threshold: 0.15 }).observe($('.hero'));
     restart();
 
     // rooms

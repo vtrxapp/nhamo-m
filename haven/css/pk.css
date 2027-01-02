@@ -37,7 +37,7 @@ body { background: var(--ivory); }
 
 /* header */
 .site-head { color: var(--cream); }
-.site-head.solid { background: rgba(23, 20, 15, .94); color: var(--cream); box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.site-head.solid { background: rgba(23, 20, 15, .96); color: var(--cream); box-shadow: none; }
 .site-head .wrap { max-width: none; }
 .brand b { font: 400 clamp(22px, 2.2vw, 30px)/1 var(--mark); text-transform: uppercase; letter-spacing: .02em; }
 .brand small { display: none; }
@@ -296,11 +296,14 @@ html.splash-out .hero .slides { transform: none; }
 
 /* ---------- motion layer ---------- */
 /* hero: each photo wipes in over the last, with a slow zoom */
-.hero .slide { opacity: 1; clip-path: inset(0 0 0 100%); transition: clip-path 1.5s cubic-bezier(.77, 0, .18, 1); z-index: 0; }
-.hero .slide.on { clip-path: inset(0); z-index: 2; }
-.hero .slide.was { clip-path: inset(0); z-index: 1; transition: none; }
-.hero .slide img { transform: scale(1.14); transition: transform 9s cubic-bezier(.2, .6, .3, 1); }
-.hero .slide.on img, .hero .slide.was img { transform: scale(1); }
+.hero { contain: paint; }
+.hero .slides { backface-visibility: hidden; }
+/* a slow, even crossfade: the new photo dissolves in over the last one, which stays put underneath */
+.hero .slide { opacity: 0; z-index: 0; transition: opacity 2.4s cubic-bezier(.45, 0, .2, 1); will-change: opacity; backface-visibility: hidden; }
+.hero .slide.on { opacity: 1; z-index: 2; }
+.hero .slide.was { opacity: 1; z-index: 1; transition: opacity 0s 2.4s; }
+.hero .slide img { transform: scale3d(1.06, 1.06, 1); transition: transform 12s cubic-bezier(.25, .1, .25, 1); will-change: transform; backface-visibility: hidden; }
+.hero .slide.on img, .hero .slide.was img { transform: scale3d(1, 1, 1); }
 .hero .dots button { position: relative; }
 .hero .dots button[aria-current=true]::before { background: rgba(243, 234, 215, .4); }
 .hero .dots button::after { content: ''; position: absolute; left: 8px; top: 21px; width: 28px; height: 2px; background: var(--cream); transform: scaleX(0); transform-origin: left; }
@@ -522,3 +525,8 @@ html.splash-out .hero .slides { transform: none; }
   .talk-dock.show .td-bot::after, .pc-msg, .pc-chips button { animation: none; }
   .pc-msg .dots i { animation: none; opacity: .7; }
 }
+
+/* phones: no live blur behind the nav */
+@media (max-width: 760px) { .navbox { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(23, 20, 15, .55); } }
+/* the Talk to us dock waits until the guest has scrolled past the hero */
+.talk-dock:not(.show) > * { pointer-events: none; }

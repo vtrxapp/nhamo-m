@@ -115,7 +115,7 @@ export function Footer() {
         </nav>
       </div>
 
-      <div className="small flex flex-col gap-5 border-t border-white/20 px-gutter pt-6 pb-10 text-white/85 lg:flex-row lg:items-center lg:justify-between">
+      <div className="small flex flex-col gap-5 border-t border-white/20 px-gutter pt-6 pb-10 text-white/85 lg:pb-20 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-x-6 gap-y-1 lg:flex-row lg:items-center">
           <p>
             &copy; {site.copyrightYear} {site.name}. A fictional school: this is

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useId, useRef, type KeyboardEvent } from "react";
+import { useId, useRef, type KeyboardEvent, type TouchEvent } from "react";
 import { Reveal } from "@/components/ui/motion";
 import { Stage, useStage } from "@/components/ui/stage";
 import { campusSpaces } from "@/content/home";
@@ -26,6 +26,23 @@ export function Campus() {
     tabs.current[target]?.focus();
   };
 
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = ({ touches }: TouchEvent) => {
+    touch.current =
+      touches.length === 1
+        ? { x: touches[0].clientX, y: touches[0].clientY }
+        : null;
+  };
+  const onTouchEnd = ({ changedTouches }: TouchEvent) => {
+    if (!touch.current) return;
+    const x = changedTouches[0].clientX - touch.current.x;
+    const y = changedTouches[0].clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.3) {
+      go(index + (x < 0 ? 1 : -1));
+    }
+  };
+
   return (
     <section
       id="campus"
@@ -47,7 +64,9 @@ export function Campus() {
           id={`${id}-panel`}
           role="tabpanel"
           aria-labelledby={`${id}-tab-${index}`}
-          className="relative aspect-4/5 overflow-hidden sm:aspect-4/3 lg:aspect-auto lg:h-[min(92svh,960px)]"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          className="relative aspect-4/5 touch-pan-y touch-pinch-zoom overflow-hidden sm:aspect-4/3 lg:aspect-auto lg:h-[min(92svh,960px)]"
         >
           <Stage
             photos={campusSpaces}
@@ -60,7 +79,12 @@ export function Campus() {
             className="absolute inset-0 z-3 bg-linear-to-t from-green-deep/95 via-green-deep/25 to-transparent lg:bg-linear-to-r lg:from-green-deep/95 lg:via-green-deep/65 lg:via-35%"
           />
           <div className="absolute inset-x-0 bottom-0 z-4 px-gutter pb-7 lg:left-auto lg:w-[30rem] lg:pb-14">
-            <p className="display-md lg:hidden">{space.name}</p>
+            <p
+              key={index}
+              className="display-md animate-[appear_0.7s_0.25s_var(--ease-out-soft)_both] lg:hidden"
+            >
+              {space.name}
+            </p>
             <p
               key={space.name}
               className="lede mt-2 max-w-[32ch] animate-[appear_0.7s_0.35s_var(--ease-out-soft)_both] lg:ml-auto"
@@ -102,7 +126,7 @@ export function Campus() {
           ))}
         </div>
 
-        {/* Small screens: step through with arrows. */}
+        {/* Small screens: swipe, or step through with arrows. */}
         <div className="flex items-center justify-between px-gutter py-5 lg:hidden">
           <p aria-live="polite" className="small">
             <span className="sr-only">{space.name}, </span>

@@ -4,6 +4,7 @@ import { ActionBar } from "@/components/layout/action-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { MotionProvider } from "@/components/ui/motion";
+import { TouchFocus } from "@/components/ui/touch-focus";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <ActionBar />
+          <TouchFocus />
         </MotionProvider>
       </body>
     </html>

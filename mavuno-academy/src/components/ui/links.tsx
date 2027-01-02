@@ -3,10 +3,10 @@ import { ArrowRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 const styles = {
-  gold: "bg-gold text-green-deep hover:bg-white",
-  green: "bg-green text-white hover:bg-green-deep",
+  gold: "bg-gold text-green-deep hover:bg-white active:bg-white",
+  green: "bg-green text-white hover:bg-green-deep active:bg-green-deep",
   outline:
-    "text-current shadow-[inset_0_0_0_1px_currentColor] hover:bg-white hover:text-green-deep hover:shadow-none",
+    "text-current shadow-[inset_0_0_0_1px_currentColor] hover:bg-white hover:text-green-deep hover:shadow-none active:bg-white active:text-green-deep",
 } as const;
 
 export const buttonClass = (variant: keyof typeof styles) =>

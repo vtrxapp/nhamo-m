@@ -159,6 +159,31 @@
   }
 }
 
+/* A link on a touch screen: the underline leaves, then draws itself again. */
+@keyframes redraw {
+  0% {
+    background-size: 100% 1px;
+    background-position: right bottom;
+  }
+  45% {
+    background-size: 0 1px;
+    background-position: right bottom;
+  }
+  46% {
+    background-size: 0 1px;
+    background-position: left bottom;
+  }
+  100% {
+    background-size: 100% 1px;
+    background-position: left bottom;
+  }
+}
+@keyframes nudge {
+  50% {
+    translate: 0.5rem;
+  }
+}
+
 @layer components {
   .stage-layer {
     position: absolute;
@@ -216,6 +241,23 @@
     }
   }
 
+  /* Touch screens: TouchFocus marks the item in the middle of the screen. */
+  @media (hover: none) {
+    .zoom img {
+      transition-duration: 1.8s;
+    }
+    .zoom[data-in-focus] img,
+    [data-in-focus] .zoom img {
+      transform: scale(1.07);
+    }
+    [data-in-focus] .link-line {
+      animation: redraw 1s 0.25s var(--ease-out-soft);
+    }
+    [data-in-focus] .link-line + svg {
+      animation: nudge 1s 0.45s var(--ease-out-soft);
+    }
+  }
+
   .field {
     width: 100%;
     border: 0;
@@ -270,6 +312,13 @@
       clip-path: polygon(0 -14%, 100% -14%, 100% -14%, 50% 0%, 0 -14%);
     }
   }
+}
+
+/* Out of the way while someone is typing in the enquiry form. Outside the
+   layers so it beats the button's own utility classes. */
+body:has(.field:focus) .back-to-top {
+  opacity: 0;
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

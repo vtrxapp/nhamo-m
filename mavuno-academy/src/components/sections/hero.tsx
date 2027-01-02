@@ -13,14 +13,8 @@ export function Hero() {
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
 
-  // The other scenes only download once the first is on screen, and not at all
-  // for visitors who have asked their browser to save data.
-  const onFirstLoad = () => {
-    const { connection } = navigator as Navigator & {
-      connection?: { saveData?: boolean };
-    };
-    if (!connection?.saveData) setReady(true);
-  };
+  // The other scenes only download once the first is on screen.
+  const onFirstLoad = () => setReady(true);
 
   return (
     <section
@@ -82,7 +76,7 @@ export function Hero() {
         </div>
 
         <div
-          className="hero-appear mt-9 flex items-center gap-x-10 border-t border-white/30 py-5 lg:mt-10"
+          className="hero-appear mt-9 flex items-center gap-x-1 md:gap-x-10 border-t border-white/30 py-5 lg:mt-10"
           style={{ animationDelay: "0.85s" }}
         >
           <p className="small hidden whitespace-nowrap md:block">
@@ -146,9 +140,9 @@ export function Hero() {
 
           <a
             href="#our-school"
-            className="small ml-auto hidden items-center gap-4 whitespace-nowrap md:flex"
+            className="small ml-auto flex items-center gap-4 whitespace-nowrap max-md:px-3"
           >
-            Scroll
+            <span className="max-md:sr-only">Scroll</span>
             <span
               aria-hidden="true"
               className="block h-9 w-px overflow-hidden bg-white/30"

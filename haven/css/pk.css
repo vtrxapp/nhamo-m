@@ -406,3 +406,47 @@ html.splash-out .hero .slides { transform: none; }
   .js .gd, .js .gd .gd-ic svg * { opacity: 1; transform: none; stroke-dashoffset: 0; transition: none; }
   .js .gd.in .gd-ic::after { animation: none; }
 }
+
+/* phones: the tour is pinned too, with a compact heading */
+@media (max-width: 760px) {
+  .tour.pinned .tour-pin { padding: calc(var(--head) + 14px) 0 calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .tour.pinned .tour-head > div { flex: 1; min-width: 0; }
+  .tour.pinned .tour-count { flex: none; }
+  .tour.pinned .tour-head { flex-wrap: nowrap; align-items: flex-end; margin-bottom: 14px; }
+  .tour.pinned .tour-head h2 { font-size: clamp(26px, 7.4vw, 34px); }
+  .tour.pinned .tour-head .chips-row { margin-bottom: 8px; }
+  .tour.pinned .tour-count b { font-size: 46px; }
+  .tour.pinned .tour-count { font-size: 15px; }
+  .tour.pinned .tp { width: 82vw; height: 100%; }
+  .tour.pinned .tp figcaption { column-gap: 12px; }
+  .tour.pinned .tp-num { font-size: 30px; }
+  .tour.pinned .tp b { font-size: 18px; }
+  .tour.pinned .tp-text { font-size: 14px; }
+  .tour.pinned .tour-bar { margin-top: 14px; }
+  .tour.pinned .tour-track { padding-right: 9vw; }
+}
+
+/* phones: the amenity in the middle of the screen lights up as you scroll */
+@media (hover: none), (pointer: coarse) {
+  .good li.gd.act::before { transform: scaleX(1); }
+  .good li.gd.act .gd-ic { background: var(--clay); border-color: var(--clay); }
+  .good li.gd.act .gd-ic svg { stroke: var(--cream); transform: rotate(-8deg) scale(1.08); }
+  .good li.gd.act b, .good li.gd.act p { transform: translateX(6px); }
+  .good li.gd::before { inset: 0 -20px; }
+}
+
+/* back to top */
+.to-top { position: fixed; right: 20px; bottom: 24px; z-index: 44; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--cream); cursor: pointer; box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .5); opacity: 0; transform: translateY(16px) scale(.8); pointer-events: none; transition: opacity .4s var(--ease), transform .5s var(--ease), bottom .45s var(--ease), background .3s; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+.to-top circle { fill: none; stroke-width: 2; }
+.to-top .tt-track { stroke: rgba(243, 234, 215, .16); }
+.to-top .tt-ring { stroke: var(--ember); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.to-top .tt-arrow { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transform-origin: 24px 24px; transition: transform .4s var(--ease); }
+.to-top:hover { background: var(--clay); }
+.to-top:hover .tt-arrow { transform: rotate(90deg) translateX(-3px); }
+.to-top:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .to-top { right: 14px; width: 50px; height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) { .to-top { transition: opacity .2s; transform: none; } }

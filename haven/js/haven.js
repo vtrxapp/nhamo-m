@@ -265,6 +265,7 @@
   /* ---------- extra motion: titles, counters, growing photo, tour, cursor, marquees ---------- */
   function fx() {
     var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    toTop();
     // big titles rise letter by letter
     $$('h2.giant.mask > span').forEach(function (sp) {
       var t = sp.textContent.trim(), n = 0;
@@ -319,16 +320,28 @@
     var tourPaint = tour(true);
     var lastY = scrollY, speed = 0, q = false;
     var mq = $$('.marquee .track').map(function (t) { return t.getAnimations ? t.getAnimations()[0] : null; }).filter(Boolean);
+    var gds = fine ? [] : $$('#good-list .gd'), gAct = null;
+    function goodPaint() {
+      if (!gds.length) return;
+      var mid = innerHeight * 0.5, best = null, bd = innerHeight * 0.22;
+      gds.forEach(function (g) { var r = g.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = g; } });
+      if (best !== gAct) { if (gAct) gAct.classList.remove('act'); if (best) best.classList.add('act'); gAct = best; }
+    }
     function loop() {
       q = false;
       growPaint();
+      goodPaint();
       if (tourPaint) tourPaint();
     }
     addEventListener('scroll', function () {
       speed = Math.min(8, speed + Math.abs(scrollY - lastY) / 30); lastY = scrollY;
       if (!q) { q = true; requestAnimationFrame(loop); }
     }, { passive: true });
-    addEventListener('resize', function () { if (tourPaint) tourPaint(true); loop(); });
+    var vw0 = innerWidth, vh0 = innerHeight;
+    addEventListener('resize', function () {
+      if (innerWidth !== vw0 || Math.abs(innerHeight - vh0) > 140) { vw0 = innerWidth; vh0 = innerHeight; if (tourPaint) tourPaint(true); }
+      loop();
+    });
     loop();
     // marquees speed up while scrolling, then settle
     if (mq.length) (function decay() {
@@ -361,12 +374,41 @@
     }
   }
 
+  /* Back to top: appears once you have scrolled a screen down; its ring shows how far down the page you are. */
+  function toTop() {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'to-top'; b.setAttribute('aria-label', 'Back to top');
+    b.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="tt-track" cx="24" cy="24" r="22"/><circle class="tt-ring" cx="24" cy="24" r="22" pathLength="1"/><path class="tt-arrow" d="M24 31V17M18 23l6-6 6 6"/></svg>';
+    document.body.appendChild(b);
+    var ring = $('.tt-ring', b), q = false, mbar = $('.mbar');
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.proto')) setTimeout(paint, 50); });
+    function paint() {
+      q = false;
+      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, scrollY / max);
+      ring.style.strokeDashoffset = (1 - p).toFixed(3);
+      b.classList.toggle('show', scrollY > innerHeight * 0.9);
+      // sit just above whatever is fixed along the bottom under it (the phone booking bar, the prototype note)
+      var br = b.getBoundingClientRect(), floor = innerHeight;
+      [mbar && mbar.classList.contains('show') ? mbar : null, $('.proto:not([hidden])')].forEach(function (o) {
+        if (!o) return; var r = o.getBoundingClientRect();
+        if (r.height && r.right > br.left && r.left < br.right && r.top < floor) floor = r.top;
+      });
+      b.style.bottom = floor < innerHeight ? (innerHeight - floor + 12) + 'px' : '';
+    }
+    addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(paint); } }, { passive: true });
+    addEventListener('resize', paint);
+    b.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      var f = $('.skip') || $('a, button'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+    });
+    paint();
+  }
+
   /* The tour: pinned and moved sideways by scrolling on wide screens, a swipe carousel on phones. */
   function tour(animate) {
     var sec = $('#tour'), track = $('#tour-track');
     if (!sec || !track) return null;
     var panels = $$('.tp', track), n = $('#tour-n'), bar = $('.tour-bar span', sec);
-    var wide = matchMedia('(min-width: 761px)');
     function setN(i) { var v = pad(i + 1); if (n.textContent !== v) n.textContent = v; panels.forEach(function (p, k) { p.classList.toggle('on', k === i); }); }
     // carousel mode: follow the swipe
     track.addEventListener('scroll', function () {
@@ -380,7 +422,7 @@
     if (!animate) return null;
     var dist = 0;
     function measure() {
-      var pin = wide.matches;
+      var pin = true;
       sec.classList.toggle('pinned', pin);
       track.style.transform = '';
       if (!pin) { sec.style.height = ''; return; }
@@ -388,7 +430,6 @@
       sec.style.height = (innerHeight + dist) + 'px';
     }
     measure();
-    if (wide.addEventListener) wide.addEventListener('change', measure);
     return function paint(remeasure) {
       if (remeasure === true) measure();
       if (!sec.classList.contains('pinned')) return;

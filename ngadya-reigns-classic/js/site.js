@@ -55,6 +55,29 @@
     header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
   }
 
+  /* ------------------------------------------------------------------------
+     Back to top: appears after the first screen. The gold ring fills as you
+     read down the page.
+     ------------------------------------------------------------------------ */
+  var toTop = doc.createElement('button');
+  toTop.type = 'button'; toTop.className = 'to-top'; toTop.setAttribute('aria-label', 'Back to top');
+  toTop.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23"/><circle cx="24" cy="24" r="23" pathLength="1"/></svg><span aria-hidden="true">&gt;</span>';
+  body.appendChild(toTop);
+  var topTick = false, drawTop = function () {
+    var y = window.scrollY, max = doc.documentElement.scrollHeight - window.innerHeight;
+    toTop.classList.toggle('is-on', y > window.innerHeight * 0.9);
+    toTop.style.setProperty('--read', Math.min(1, Math.max(0, max > 0 ? y / max : 0)).toFixed(3));
+    topTick = false;
+  };
+  var askTop = function () { if (!topTick) { topTick = true; requestAnimationFrame(drawTop); } };
+  window.addEventListener('scroll', askTop, { passive: true });
+  window.addEventListener('resize', askTop);
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    var b = $('.brand'); if (b) b.focus({ preventScroll: true });
+  });
+  drawTop();
+
   /* Current page in navigation */
   var page = body.getAttribute('data-page');
   $$('[data-nav]').forEach(function (a) {
@@ -223,13 +246,30 @@
         '<p>' + esc(s.summary) + '</p><ul class="tags">' + s.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></li>';
     }).join('');
 
+    // Phones and tablets: the details slide open and closed under the button
+    var slide = function (btn, open) {
+      var d = btn.parentNode.querySelector('.sector-detail');
+      btn.setAttribute('aria-pressed', String(open));
+      if (reduceMotion || !d.animate || window.innerWidth > 980) return;
+      var from = d._slide ? d.offsetHeight : open ? 0 : -1;
+      if (d._slide) d._slide.cancel();
+      d.classList.add('is-sliding');
+      var full = d.offsetHeight, shut = { height: '0px', paddingBottom: '0px', opacity: 0 };
+      var start = from > 0 ? { height: from + 'px', opacity: 1 } : open ? shut : { height: full + 'px', opacity: 1 };
+      var a = d._slide = d.animate([start, open ? { height: full + 'px', opacity: 1 } : shut], { duration: 620, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      a.onfinish = function () {
+        d.classList.remove('is-sliding'); d._slide = null;
+        // An open item above has closed, so bring the chosen one back if it moved off the top
+        if (open && btn.getBoundingClientRect().top < 0) window.scrollTo({ top: window.scrollY + btn.getBoundingClientRect().top - 90, behavior: 'smooth' });
+      };
+    };
     var current = -1, shown = -1, swapTimer;
     var activate = function (i, fromClick) {
       var btns = $$('.sector-btn', list);
-      if (fromClick && i === current && window.innerWidth <= 980) { btns[i].setAttribute('aria-pressed', 'false'); current = -1; return; }
+      if (fromClick && i === current && window.innerWidth <= 980) { slide(btns[i], false); current = -1; return; }
       if (i === current && shown === i) return;
       current = i;
-      btns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+      btns.forEach(function (b, k) { if ((b.getAttribute('aria-pressed') === 'true') !== (k === i)) slide(b, k === i); });
       if (!preview || window.innerWidth <= 980) return;
       shown = i;
       var s = NR.sectors[i], n = pad2(i + 1);

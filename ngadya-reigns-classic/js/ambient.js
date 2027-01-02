@@ -44,7 +44,12 @@
 
   var threads = [], sparks = [], fade = {};
   function build() {
-    W = window.innerWidth; H = window.innerHeight; small = W < 760;
+    // 100vh is the tallest the screen gets on a phone, so the artwork does not
+    // jump or redraw when the address bar slides in and out
+    cv.style.height = '100vh';
+    var w = window.innerWidth, h = Math.max(window.innerHeight, cv.offsetHeight);
+    if (w === W && h === H) { cv.style.height = H + 'px'; return; }
+    W = w; H = h; small = W < 760;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

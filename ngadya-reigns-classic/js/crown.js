@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Ngadya Reigns Group: gold crown on the home page (wide screens only)
+   Ngadya Reigns Group: gold crown on the home page
    --------------------------------------------------------------------------
    Draws the crown as a field of short-lived gold particles (WebGL2, no
    dependencies). Each one is born at a random point inside the crown, drifts
-   and fades, so the crown is always gently alive. The mouse stirs it. A click
-   scatters it, and it also scatters by itself every few seconds, then forms
-   again as new particles are born. It pauses when off screen. Visitors who
+   and fades, so the crown is always gently alive. The mouse or a finger stirs
+   it. A click or tap scatters it, and it also scatters by itself every few seconds, then forms
+   again as new particles are born. Wide screens show it to the right of the
+   title, tablets beside the title and phones above it. It pauses when off screen. Visitors who
    prefer reduced motion, or have no WebGL2, see a still gold crown.
    ========================================================================== */
 (function () {
@@ -13,7 +14,8 @@
   var doc = document, hero = doc.querySelector('.hero');
   var title = hero && hero.querySelector('h1'), actions = hero && hero.querySelector('.hero__ctas');
   if (!title || !actions || !window.matchMedia || !window.Path2D) return;
-  var wide = matchMedia('(min-width: 981px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  var wide = matchMedia('(min-width: 981px)'), phone = matchMedia('(max-width: 640px)');
+  var inner = hero.querySelector('.hero__inner'), still = matchMedia('(prefers-reduced-motion: reduce)');
 
   var DENSITY = 2.6, LIFE = 200, EVERY = 9, BURST = 1.6;   // per pixel, frames, seconds, strength
   var STRIDE = 32;                                         // position 2, velocity 2, life 4 (floats)
@@ -53,17 +55,17 @@
     'in vec2 aPos; in vec2 aVel; in vec4 aLife;',
     'out vec2 vPos; out vec2 vVel; out vec4 vLife;',
     'uniform vec2 uOrigin; uniform float uScale; uniform float uTime; uniform uint uFrame; uniform float uStep;',
-    'uniform vec2 uPointer; uniform vec2 uPointerVel; uniform float uBurst; uniform float uSeed;',
+    'uniform vec2 uPointer; uniform vec2 uPointerVel; uniform float uBurst; uniform float uSeed; uniform float uGentle;',
     HASH, NOISE, SHAPE,
     'void main() {',
     '  vec2 pos = aPos, vel = aVel, home = aLife.zw;',
     '  float age = aLife.x + uStep, span = aLife.y;',
     '  float a = vnoise(vec3(pos * 0.0012, uTime * 0.25)) * 9.42478;',
-    '  vec2 flow = vec2(cos(a), sin(a)) * 0.005;',
+    '  vec2 flow = vec2(cos(a), sin(a)) * 0.005 * uGentle;',
     '  vec2 off = pos - uPointer;',
     '  vec2 wake = uPointerVel * 10000.0 / (dot(off, off) + 10000.0) * 0.1;',
     '  float b = vnoise(vec3(pos * 0.006, uSeed)) * 9.42478;',
-    '  vel = vel * pow(0.95, uStep) + (flow + vec2(cos(b), sin(b)) * uBurst) * uStep + wake;',
+    '  vel = vel * pow(0.95, uStep) + (flow + vec2(cos(b), sin(b)) * uBurst * uGentle * uGentle) * uStep + wake;',
     '  pos += vel * uStep;',
     '  if (age >= span) {',
     '    vec3 r = vec3(0.5);',
@@ -82,7 +84,7 @@
   var DRAW = [
     '#version 300 es', 'precision highp float;',
     'in vec2 aPos; in vec4 aLife;',
-    'uniform vec2 uRes; uniform float uPoint;',
+    'uniform vec2 uRes; uniform float uPoint; uniform float uEdge;',
     'out vec4 vCol;',
     'void main() {',
     '  float ratio = aLife.x / max(aLife.y, 1.0);',
@@ -92,7 +94,7 @@
     '  vec3 c = mix(gold, light, 1.0 - smoothstep(0.0, 0.17, abs(g - 0.47)));',
     '  c = mix(c, dark, smoothstep(0.28, 0.0, g) * 0.6 + smoothstep(0.64, 1.0, g));',
     '  vec2 e = min(aPos, uRes - aPos);',
-    '  float a = fade * 0.9 * smoothstep(0.0, 70.0, min(e.x, e.y));',
+    '  float a = fade * 0.9 * smoothstep(0.0, uEdge, min(e.x, e.y));',
     '  vCol = vec4(c * a, a);',
     '  vec2 ndc = aPos / uRes * 2.0 - 1.0;',
     '  gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);',
@@ -113,16 +115,22 @@
     hero.insertBefore(cv, hero.querySelector('.hero__inner'));
   }
 
-  /* Centre the crown in the space to the right of the title */
+  /* Find the space for the crown: right of the text, beside the title, or above the text */
   function place() {
     var h = hero.getBoundingClientRect(), t = title.getBoundingClientRect(), a = actions.getBoundingClientRect();
-    cw = Math.max(230, Math.min(400, h.width * 0.25)); ch = cw * 142 / 182;
+    var x = a.left - h.left + a.width * 0.78, y = (t.top + a.bottom) / 2 - h.top;
+    cw = Math.max(230, Math.min(400, h.width * 0.25));
+    if (phone.matches) {
+      var bar = doc.querySelector('.site-header').offsetHeight, pad = parseFloat(getComputedStyle(inner).paddingTop);
+      cw = Math.min(150, h.width * 0.4); x = h.width / 2; y = inner.offsetTop + (bar + pad) / 2 - 6;
+    } else if (!wide.matches) { cw = 190; y = t.bottom - h.top - 92; }
+    ch = cw * 142 / 182;
     W = Math.round(cw * 1.9); H = Math.round(ch * 2.2); ox = (W - cw) / 2; oy = (H - ch) / 2;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    cv.style.left = Math.round(a.left - h.left + a.width * 0.78 - W / 2) + 'px';
-    cv.style.top = Math.round((t.top + a.bottom) / 2 - h.top - H / 2) + 'px';
+    cv.style.left = Math.round(x - W / 2) + 'px';
+    cv.style.top = Math.round(y - H / 2) + 'px';
   }
 
   function drawStill() {
@@ -152,8 +160,8 @@
     if (!gl) return false;
     upd = program(UPDATE, NONE, ['vPos', 'vVel', 'vLife']); drw = program(DRAW, FILL);
     if (!upd || !drw) { gl = null; return false; }
-    uu = uniforms(upd, ['uOrigin', 'uScale', 'uTime', 'uFrame', 'uStep', 'uPointer', 'uPointerVel', 'uBurst', 'uSeed']);
-    du = uniforms(drw, ['uRes', 'uPoint']);
+    uu = uniforms(upd, ['uOrigin', 'uScale', 'uTime', 'uFrame', 'uStep', 'uPointer', 'uPointerVel', 'uBurst', 'uSeed', 'uGentle']);
+    du = uniforms(drw, ['uRes', 'uPoint', 'uEdge']);
     bufs = [gl.createBuffer(), gl.createBuffer()];
     updVAO = [gl.createVertexArray(), gl.createVertexArray()]; drwVAO = [gl.createVertexArray(), gl.createVertexArray()];
     tf = gl.createTransformFeedback();
@@ -173,7 +181,7 @@
 
   /* Every particle starts unborn, so the crown builds up over the first seconds */
   function fill() {
-    count = Math.min(260000, Math.round(cw * ch * 0.6 * DENSITY));
+    count = Math.min(260000, Math.round(cw * ch * 0.6 * DENSITY * (phone.matches ? 1.35 : 1)));
     var data = new Float32Array(count * 8);
     for (var i = 0; i < count; i++) {
       var span = LIFE * (0.25 + 0.75 * Math.random());
@@ -190,7 +198,7 @@
 
   function step(now) {
     raf = 0;
-    if (!gl || !wide.matches || still.matches) return;
+    if (!gl || still.matches) return;
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60, s = Math.max(0.25, dt * 60);
     last = now; time += dt; since += dt; frame++;
     if (since > EVERY) scatter();
@@ -200,6 +208,7 @@
     gl.uniform1f(uu.uTime, time); gl.uniform1ui(uu.uFrame, frame); gl.uniform1f(uu.uStep, s);
     gl.uniform2f(uu.uPointer, mouse.x, mouse.y); gl.uniform2f(uu.uPointerVel, mouse.vx, mouse.vy);
     gl.uniform1f(uu.uBurst, burst); gl.uniform1f(uu.uSeed, seed);
+    gl.uniform1f(uu.uGentle, Math.min(1, cw / 260));   // a small crown drifts less, so it keeps its shape
     gl.bindVertexArray(updVAO[cur]);
     gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tf);
     gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, bufs[1 - cur]);
@@ -213,7 +222,7 @@
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(drw);
-    gl.uniform2f(du.uRes, W, H); gl.uniform1f(du.uPoint, Math.max(2, 1.5 * dpr));
+    gl.uniform2f(du.uRes, W, H); gl.uniform1f(du.uPoint, Math.max(2, 1.5 * dpr)); gl.uniform1f(du.uEdge, Math.min(70, ox * 0.8));
     gl.bindVertexArray(drwVAO[cur]); gl.drawArrays(gl.POINTS, 0, count); gl.bindVertexArray(null);
 
     burst *= Math.pow(0.86, s); if (burst < 0.01) burst = 0;
@@ -224,7 +233,7 @@
 
   /* Runs on load, and again when the window or the motion setting changes */
   function refresh() {
-    if (!begun || !wide.matches) return;
+    if (!begun) return;
     if (still.matches || !gl) {
       var live = !still.matches && !gl && !(cv && cv.isStill);
       gl = null; newCanvas(); place();
@@ -250,8 +259,12 @@
     var r = cv.getBoundingClientRect(), x = e.clientX - r.left - ox, y = e.clientY - r.top - oy;
     if (x > 0 && x < cw && y > 0 && y < ch) scatter();
   });
-  var wait;
-  window.addEventListener('resize', function () { clearTimeout(wait); wait = setTimeout(refresh, 150); });
+  // On phones the address bar slides in and out, which changes only the height: the crown carries on
+  var wait, width = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === width && !wide.matches) return;
+    width = window.innerWidth; clearTimeout(wait); wait = setTimeout(refresh, 150);
+  });
   doc.addEventListener('visibilitychange', function () { last = 0; schedule(); });
   if (still.addEventListener) still.addEventListener('change', refresh);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; last = 0; schedule(); }).observe(hero);

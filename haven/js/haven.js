@@ -389,7 +389,7 @@
       b.classList.toggle('show', scrollY > innerHeight * 0.9);
       // sit just above whatever is fixed along the bottom under it (the phone booking bar, the prototype note)
       var br = b.getBoundingClientRect(), floor = innerHeight;
-      [mbar && mbar.classList.contains('show') ? mbar : null, $('.proto:not([hidden])')].forEach(function (o) {
+      [mbar && mbar.classList.contains('show') ? mbar : null, $('.proto:not([hidden])'), $('.talk-dock.show')].forEach(function (o) {
         if (!o) return; var r = o.getBoundingClientRect();
         if (r.height && r.right > br.left && r.left < br.right && r.top < floor) floor = r.top;
       });

@@ -178,6 +178,13 @@
     background-position: left bottom;
   }
 }
+/* The assistant's three dots. */
+@keyframes typing {
+  50% {
+    opacity: 0.35;
+    translate: 0 -0.25rem;
+  }
+}
 @keyframes nudge {
   50% {
     translate: 0.5rem;

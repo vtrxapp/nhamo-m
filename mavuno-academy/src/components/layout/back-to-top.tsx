@@ -1,19 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-/** Appears once the visitor is well down the page. */
-export function BackToTop({ raised }: { raised: boolean }) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () =>
-      setVisible(window.scrollY > window.innerHeight * 1.5);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+/** Rides above the chat and WhatsApp buttons on phones, beside them elsewhere. */
+export function BackToTop({
+  visible,
+  raised,
+}: {
+  visible: boolean;
+  raised: boolean;
+}) {
   // The home page is long. Skip most of it and glide only the last screen, so
   // the trip is quick from anywhere.
   const toTop = () => {
@@ -31,9 +25,9 @@ export function BackToTop({ raised }: { raised: boolean }) {
       onClick={toTop}
       aria-label="Back to top"
       inert={!visible}
-      className={`back-to-top fixed right-3 bottom-4 z-30 grid size-12 place-items-center bg-green-deep text-gold shadow-[inset_0_0_0_1px_var(--color-gold)] transition-[translate,opacity,visibility,background-color,color] duration-500 ease-out-soft hover:bg-gold hover:text-green-deep active:bg-gold active:text-green-deep ${
+      className={`back-to-top fixed right-3 bottom-5 z-30 grid size-12 place-items-center rounded-full bg-green-deep text-gold shadow-[inset_0_0_0_1px_var(--color-gold)] transition-[translate,opacity,visibility,background-color,color] duration-500 ease-out-soft hover:bg-gold hover:text-green-deep active:bg-gold active:text-green-deep ${
         visible ? "visible opacity-100" : "invisible translate-y-6 opacity-0"
-      } ${visible && raised ? "max-md:-translate-y-14" : ""}`}
+      } ${visible && raised ? "max-sm:-translate-y-16" : ""}`}
     >
       {/* The chevrons of the frieze, pointing up. */}
       <svg

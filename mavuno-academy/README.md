@@ -25,6 +25,7 @@ to touch a component.
 | Hero photographs, statistics, student life, campus, community, student stories, admissions steps, entry years | `home.ts` |
 | Academic programmes, ages and grades | `stages.ts` |
 | News articles | `news.ts` |
+| What the chat assistant knows | `assistant.ts` |
 | Colours, type sizes and motion | `src/app/globals.css` |
 
 To add a news article, add an entry to `articles` in `news.ts`. Its page, the
@@ -39,6 +40,9 @@ home page listing and the sitemap follow.
 - **Enquiry form.** It validates and shows a success screen but sends nothing.
   Connect it in `onSubmit` in `src/components/sections/enquiry-form.tsx`, then
   rewrite the demonstration notes and the privacy page.
+- **Chat assistant.** It matches keywords to the answers in `assistant.ts` and
+  has no AI service behind it. Replace the answers marked `undecided` (fees,
+  boarding, transport, uniform, exams, term dates) with real ones.
 - **Demonstration content.** The statistics, student stories, news, campus
   spaces, ages and fees are all placeholders.
 - **Photography.** See `CREDITS.md`.

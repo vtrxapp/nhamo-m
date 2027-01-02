@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gloock, Hanken_Grotesk } from "next/font/google";
-import { ActionBar } from "@/components/layout/action-bar";
+import { Dock } from "@/components/layout/dock";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { MotionProvider } from "@/components/ui/motion";
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
-          <ActionBar />
+          <Dock />
           <TouchFocus />
         </MotionProvider>
       </body>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "What this website collects",
-    text: "Nothing. Mavuno Academy is a fictional school and this is a concept website. The enquiry form runs entirely in your browser. What you type is not sent, saved or shared.",
+    text: "Nothing. Mavuno Academy is a fictional school and this is a concept website. The enquiry form and the chat assistant run entirely in your browser. What you type is not sent, saved or shared.",
   },
   {
     title: "Links to other services",

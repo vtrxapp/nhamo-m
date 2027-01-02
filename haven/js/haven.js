@@ -555,7 +555,7 @@
     var h = C.host;
     $('#host-photo').outerHTML = fig(h.portrait || { scene: 'portrait', tone: 1, label: 'Host portrait to come' }, 'r45 rv wipe');
     $('#host-text').innerHTML = h.story.length
-      ? h.story.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + (h.name ? '<p class="sig">' + esc(h.name) + (h.role ? ', ' + esc(h.role) : '') + '</p>' : '')
+      ? h.story.map(function (p, i) { return '<p>' + esc(p) + (h.sample && i === h.story.length - 1 ? SAMPLE : '') + '</p>'; }).join('') + (h.name || h.role ? '<p class="sig">' + esc(h.name || '') + (h.name && h.role ? ', ' : '') + esc(h.role || '') + '</p>' : '')
       : '<p class="placeholder">Your introduction goes here, in your own words: who you are, why you opened ' + brand() + ', what hospitality means to you, and how you look after guests before, during and after their stay.</p>' +
         '<p class="placeholder">A real photograph of you or your team sits beside it. Guests booking from abroad want to know who will open the door.</p>' +
         '<p class="sig">Host name ' + TBC + '</p>';

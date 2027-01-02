@@ -64,11 +64,19 @@ window.HAVEN = {
     houseNotes: []       // short verified notes, e.g. 'No smoking indoors'
   },
 
+  /* PROTOTYPE: a stock portrait and sample words stand in for the host, for
+     presentation only. The photo is tagged "Reference photo" and the text
+     "Sample copy". Replace both with the real host's photo and words. */
   host: {
     name: '',      // e.g. 'Tendai' — real name only
-    role: '',      // e.g. 'Your host'
-    portrait: null, // { src: 'img/host.webp', alt: '...' } — real photo only
-    story: []      // paragraphs in the host's own voice
+    role: 'Your host',
+    portrait: ph('host-portrait', 'Stand-in for the host', 'A smiling woman with short natural hair, gold hoop earrings and a white top', 'Unsplash'),
+    sample: true,  // tag the story "Sample copy" until the host writes their own
+    story: [
+      'Welcome to PK Villa Lodge. We wanted Masvingo to have a place that feels calm, clean and personal, somewhere you can arrive after a long road and properly rest.',
+      'Tell us when you are arriving and what brings you to town, whether it is a night on the way south, a week of meetings or a family celebration, and we will have your room ready.',
+      'However long you stay, we hope you leave feeling looked after, and that you come back.'
+    ]
   },
 
   /*

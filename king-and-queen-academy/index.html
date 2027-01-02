@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King and Queen Academy</title>
+<meta name="description" content="King and Queen Academy. A school that treats every child as someone who will cross the whole board.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5a0d1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%235a0d1e'/%3E%3Cpath fill='%23f3942d' d='M16 78V34l17 16 17-30 17 30 17-16v44Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="pawn" viewBox="0 0 100 100"><path d="M50 20a15 15 0 0 1 9 27l-1 1 9 28H33l9-28-1-1a15 15 0 0 1 9-27ZM26 80h48v11H26Z"/></symbol>
+      <symbol id="rook" viewBox="0 0 100 100"><path d="M27 15h11v8h7v-8h10v8h7v-8h11v23l-8 6v32H35V44l-8-6ZM22 80h56v11H22Z"/></symbol>
+      <symbol id="knight" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M44 9l9 9c18 3 24 22 21 58H32c0-16 15-20 14-33l-13 9-12-7 5-14 15-12ZM44 27a3.4 3.4 0 1 0 .1 0ZM24 80h54v11H24Z"/></symbol>
+      <symbol id="bishop" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 7a6 6 0 0 1 4 10c10 8 16 18 16 27 0 8-5 13-11 15l5 17H36l5-17c-6-2-11-7-11-15 0-9 6-19 16-27a6 6 0 0 1 4-10ZM58 29 47 42l4 3 11-13ZM24 80h52v11H24Z"/></symbol>
+      <symbol id="queen" viewBox="0 0 100 100"><path d="M50 8a6 6 0 0 1 3 11l9 24 8-19a6 6 0 1 1 6 2L66 76H34L24 26a6 6 0 1 1 6-2l8 19 9-24a6 6 0 0 1 3-11ZM22 80h56v11H22Z"/></symbol>
+      <symbol id="king" viewBox="0 0 100 100"><path d="M45 5h10v9h9v9h-9v10c17-8 29 1 25 17-2 9-10 14-12 26H32c-2-12-10-17-12-26-4-16 8-25 25-17V23h-9v-9h9ZM22 80h56v11H22Z"/></symbol>
+      <symbol id="mark" viewBox="0 0 100 100"><path d="M6 86V30l22 20L50 12l22 38 22-20v56Z"/><path class="cut" d="M46 42h8v9h9v8h-9v17h-8V59h-9v-8h9Z"/></symbol>
+    </defs>
+  </svg>
+<header class="top">
+  <a class="brand" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg><span>King and Queen <span>Academy</span></span></a>
+  <nav aria-label="Main">
+    <a href="#journey">The journey</a>
+    <a href="#pieces">The pieces</a>
+    <a href="#life">School life</a>
+    <a class="btn small" href="#move">Your move</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wide" aria-labelledby="h1">
+    <div class="board">
+      <div class="say">
+        <h1 id="h1">Raise a king. <span>Raise a queen.</span></h1>
+        <p>A school that treats every child as someone who will cross the whole board.</p>
+        <div class="acts"><a class="btn" href="#move">Make your move</a><a class="link" href="#journey">See the journey</a></div>
+      </div>
+      <div class="sq photo q"><img src="img/queen-420.webp" srcset="img/queen-420.webp 420w, img/queen-800.webp 800w" sizes="(max-width: 899px) 50vw, 25vw" width="800" height="800" alt="A schoolgirl in a maroon beret, blazer and striped tie, looking straight at the camera" fetchpriority="high"></div>
+      <div class="sq d a1"><svg class="pc " aria-hidden="true"><use href="#queen"/></svg></div>
+      <div class="sq l a2"></div>
+      <div class="sq d a3"></div>
+      <div class="sq photo k"><img src="img/king-420.webp" srcset="img/king-420.webp 420w, img/king-800.webp 800w" sizes="(max-width: 899px) 50vw, 25vw" width="800" height="800" alt="A smiling boy with a backpack, holding an exercise book" ></div>
+      <div class="sq l a4"><svg class="pc " aria-hidden="true"><use href="#king"/></svg></div>
+      <div class="sq d b1"><svg class="pc " aria-hidden="true"><use href="#pawn"/></svg></div>
+      <div class="sq l b2"><svg class="pc " aria-hidden="true"><use href="#pawn"/></svg></div>
+      <div class="sq d b3"><svg class="pc go" aria-hidden="true"><use href="#pawn"/></svg></div>
+      <div class="sq l b4"><svg class="pc " aria-hidden="true"><use href="#pawn"/></svg></div>
+      <div class="sq d b5"><svg class="pc " aria-hidden="true"><use href="#pawn"/></svg></div>
+    </div>
+  </section>
+
+  <section class="journey" id="journey" aria-labelledby="h-j">
+    <div class="intro">
+      <h2 id="h-j">A pawn that keeps going becomes a queen.</h2>
+      <p>It is the best rule in chess, and a good way to think about school. A child starts small, takes one square at a time, and is treated from the first day as someone who will get there.</p>
+    </div>
+    <div class="ranks wide">
+      <div class="file" aria-hidden="true"><div class="walker"><svg class="pc is-pawn" aria-hidden="true"><use href="#pawn"/></svg><svg class="pc is-queen" aria-hidden="true"><use href="#queen"/></svg></div></div>
+      <ol>
+        <li class="rank">
+          <div class="rank-text">
+            <h3>First moves</h3>
+            <p class="stage">Early years</p>
+            <p>Play, songs, stories and learning to share. The habits that everything else stands on.</p>
+          </div>
+        </li>
+        <li class="rank">
+          <div class="rank-text">
+            <h3>Crossing the board</h3>
+            <p class="stage">Primary</p>
+            <p>Reading becomes knowing. Children find out what they are good at, and keep working at what they are not.</p>
+          </div>
+        </li>
+        <li class="rank">
+          <div class="rank-text">
+            <h3>Holding the centre</h3>
+            <p class="stage">Secondary</p>
+            <p>Harder subjects, bigger questions, and teachers who notice when a learner goes quiet.</p>
+          </div>
+        </li>
+        <li class="rank">
+          <div class="rank-text">
+            <h3>Promotion</h3>
+            <p class="stage">Senior years</p>
+            <p>They arrive at the far side able to go in any direction they choose.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pieces" id="pieces" aria-labelledby="h-p">
+    <div class="inner">
+      <h2 id="h-p">No two pieces move alike.</h2>
+      <p class="lead">Neither do children. So we teach all the moves. Pick a piece to see where it can go.</p>
+      <div class="play">
+        <div class="moves" data-piece="rook" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="mover"><svg class="pc " aria-hidden="true"><use href="#rook"/></svg></span></div>
+        <div class="told">
+          <div class="tabs" role="tablist" aria-label="Pieces">
+          <button type="button" role="tab" id="t-rook" aria-controls="panel" aria-selected="true" data-title="Straight and strong" data-text="Reading, writing and number, every day, until they are solid. It moves in plain lines and holds up everything around it."><svg class="pc " aria-hidden="true"><use href="#rook"/></svg><span>Rook</span></button>
+          <button type="button" role="tab" id="t-knight" aria-controls="panel" aria-selected="false" tabindex="-1" data-title="Sideways on purpose" data-text="Art, music and making things. The only piece that can jump over whatever is in its way."><svg class="pc " aria-hidden="true"><use href="#knight"/></svg><span>Knight</span></button>
+          <button type="button" role="tab" id="t-bishop" aria-controls="panel" aria-selected="false" tabindex="-1" data-title="The long view" data-text="Science and good questions. From one corner it can see right across to the other."><svg class="pc " aria-hidden="true"><use href="#bishop"/></svg><span>Bishop</span></button>
+          <button type="button" role="tab" id="t-queen" aria-controls="panel" aria-selected="false" tabindex="-1" data-title="Every direction" data-text="Sport, clubs and leading others. She goes wherever she is needed, as far as she is needed."><svg class="pc " aria-hidden="true"><use href="#queen"/></svg><span>Queen</span></button>
+          <button type="button" role="tab" id="t-king" aria-controls="panel" aria-selected="false" tabindex="-1" data-title="One careful step" data-text="Character. He never moves far, but the whole game depends on where he stands."><svg class="pc " aria-hidden="true"><use href="#king"/></svg><span>King</span></button>
+          </div>
+          <div id="panel" role="tabpanel" aria-labelledby="t-rook" tabindex="0">
+            <h3>Straight and strong</h3>
+            <p>Reading, writing and number, every day, until they are solid. It moves in plain lines and holds up everything around it.</p>
+          </div>
+          <noscript><p><strong>Rook. Straight and strong.</strong> Reading, writing and number, every day, until they are solid. It moves in plain lines and holds up everything around it.</p><p><strong>Knight. Sideways on purpose.</strong> Art, music and making things. The only piece that can jump over whatever is in its way.</p><p><strong>Bishop. The long view.</strong> Science and good questions. From one corner it can see right across to the other.</p><p><strong>Queen. Every direction.</strong> Sport, clubs and leading others. She goes wherever she is needed, as far as she is needed.</p><p><strong>King. One careful step.</strong> Character. He never moves far, but the whole game depends on where he stands.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="life" id="life" aria-labelledby="h-l">
+    <h2 id="h-l">Nobody plays alone.</h2>
+    <div class="wide"><div class="board pics">
+      <figure class="sq photo p-chess"><img src="img/chess-640.webp" srcset="img/chess-640.webp 640w, img/chess-1200.webp 1200w" sizes="(max-width: 899px) 100vw, 50vw" width="1200" height="676" alt="A girl and a boy facing each other over a chessboard" loading="lazy" decoding="async"></figure>
+      <div class="sq d w1"><p>Think first.</p></div>
+      <figure class="sq photo p-teach"><img src="img/teacher-420.webp" srcset="img/teacher-420.webp 420w, img/teacher-800.webp 800w" sizes="(max-width: 899px) 50vw, 25vw" width="800" height="800" alt="A teacher leaning over to help a boy with his writing" loading="lazy" decoding="async"></figure>
+      <div class="sq l w2"><svg class="pc " aria-hidden="true"><use href="#knight"/></svg></div>
+      <figure class="sq photo p-run"><img src="img/run-420.webp" srcset="img/run-420.webp 420w, img/run-800.webp 800w" sizes="(max-width: 899px) 50vw, 25vw" width="800" height="800" alt="Two runners side by side on a red track" loading="lazy" decoding="async"></figure>
+      <div class="sq o w3"><p>Then be brave.</p></div>
+      <div class="sq d w4"><svg class="pc " aria-hidden="true"><use href="#rook"/></svg></div>
+      <figure class="sq photo p-art"><img src="img/art-420.webp" srcset="img/art-420.webp 420w, img/art-800.webp 800w" sizes="(max-width: 899px) 50vw, 25vw" width="800" height="800" alt="A boy in a checked shirt drawing at an easel" loading="lazy" decoding="async"></figure>
+      <figure class="sq photo p-sen"><img src="img/senior-420.webp" srcset="img/senior-420.webp 420w, img/senior-800.webp 800w" sizes="(max-width: 899px) 50vw, 25vw" width="800" height="800" alt="A senior student in a white shirt and red tie" loading="lazy" decoding="async"></figure>
+      <div class="sq l w5"></div>
+      <div class="sq d w6"><p>Shake hands after.</p></div>
+    </div></div>
+  </section>
+
+  <section class="move" id="move" aria-labelledby="h-m">
+    <div class="inner">
+      <div>
+        <h2 id="h-m">Your move.</h2>
+        <p class="lead">Tell us a little about your child. WhatsApp will open with the message written, and nothing is sent until you press send.</p>
+      </div>
+      <form id="enquiry" novalidate>
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Please enter your name.</p></div>
+        <div class="f"><label for="age">Your child’s age</label><input id="age" name="age" inputmode="numeric" maxlength="2" required aria-describedby="e-age"><p class="err" id="e-age" hidden>Please enter an age in years, such as 6.</p></div>
+        <div class="f"><label for="note">What would you like to know? <span>(optional)</span></label><textarea id="note" name="note" rows="3"></textarea></div>
+        <button class="btn dark" type="submit">Continue on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="strip" aria-hidden="true"><svg class="pc " aria-hidden="true"><use href="#rook"/></svg><svg class="pc " aria-hidden="true"><use href="#knight"/></svg><svg class="pc " aria-hidden="true"><use href="#bishop"/></svg><svg class="pc " aria-hidden="true"><use href="#queen"/></svg><svg class="pc " aria-hidden="true"><use href="#king"/></svg><svg class="pc " aria-hidden="true"><use href="#bishop"/></svg><svg class="pc " aria-hidden="true"><use href="#knight"/></svg><svg class="pc " aria-hidden="true"><use href="#rook"/></svg></div>
+  <div class="foot">
+    <p class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><span>King and Queen <span>Academy</span></span></p>
+    <p>Design prototype. The words are a draft and the photographs are stock, until the school supplies its own.</p>
+    <p>Built by <a href="https://zvikolabz.dev">zvikolabz.dev</a></p>
+  </div>
+</footer>
+
+<a class="talk" href="https://wa.me/" target="_blank" rel="noreferrer"><svg class="pc " aria-hidden="true"><use href="#king"/></svg><span><b>Talk to us</b><small>Opens WhatsApp</small></span></a>
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-forest: #263f35;
+  --color-forest-deep: #1b2e27;
+  --color-sand: #d8c6a8;
+  --color-sand-pale: #ebe2d2;
+  --color-ivory: #f4f1e9;
+  --color-earth: #806b55;
+  --color-earth-deep: #665341;
+  --color-charcoal: #262925;
+  --color-sage: #a7b2a0;
+  --color-sage-pale: #e1e4d9;
+  --color-alert: #8c2f1b;
+
+  --font-display: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-gutter: clamp(1.25rem, 4.4vw, 4.5rem);
+  --spacing-section: clamp(5.25rem, 9.5vw, 10rem);
+
+  --ease-settle: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-open: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /*
+   * The paper colour the page sits on. Each section sets a tone on the body,
+   * and only the surfaces that show it glide there: the .paper sheets and the
+   * shutters still covering a photograph. (Animating the variable itself would
+   * restyle the whole page on every frame.)
+   */
+  body {
+    --paper: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .paper {
+    background-color: var(--paper);
+    transition: background-color 1.1s var(--ease-settle);
+  }
+  body[data-tone="sand"] {
+    --paper: var(--color-sand-pale);
+  }
+  body[data-tone="sage"] {
+    --paper: var(--color-sage-pale);
+  }
+  body[data-tone="white"] {
+    --paper: #fbfaf6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-ivory);
+  }
+  button,
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  dialog {
+    color: inherit;
+  }
+}
+
+@layer components {
+  /* Editorial scale: one very large voice, then a long drop to quiet text. */
+  .type-mega {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3.05rem, 9.6vw, 10.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+  .type-hero {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3.05rem, min(8.3vw, 14.5svh), 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+  .type-xl {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 6.4vw, 6.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .type-lg {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.15rem, 4vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+  }
+  .type-md {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.65rem, 2.4vw, 2.35rem);
+    line-height: 1.14;
+    letter-spacing: -0.012em;
+  }
+  .type-sm {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.35rem, 1.6vw, 1.55rem);
+    line-height: 1.2;
+  }
+  .text-quiet {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--color-earth);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.7rem 0;
+    font-size: 1.0625rem;
+    color: var(--color-charcoal);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-forest);
+    box-shadow: 0 2px 0 0 var(--color-forest);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-alert);
+    box-shadow: 0 1px 0 0 var(--color-alert);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23263f35' stroke-width='1.4'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+      no-repeat right 0.25rem center / 0.8rem;
+  }
+  textarea.field {
+    resize: vertical;
+  }
+}
+
+/* A line of text whose rule is drawn from the left. */
+.rule-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+    no-repeat;
+  padding-bottom: 0.2em;
+  transition: background-size 0.7s var(--ease-settle);
+}
+.rule-link-quiet {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+    no-repeat;
+  padding-bottom: 0.2em;
+  transition: background-size 0.7s var(--ease-settle);
+}
+
+/* Photographs breathe very slightly under the pointer. */
+.breathe img {
+  transition: scale 1.8s var(--ease-settle);
+}
+@media (hover: hover) {
+  .group\/look:hover .breathe img,
+  .group\/look:focus-visible .breathe img {
+    scale: 1.035;
+  }
+  .group\/look:hover .rule-link-quiet,
+  a:hover > .rule-link-quiet,
+  a[aria-current="page"] > .rule-link-quiet {
+    background-size: 100% 1px;
+  }
+  a:hover > .rule-link,
+  button:hover > .rule-link {
+    animation: redraw 0.9s var(--ease-settle);
+  }
+}
+/* Touch screens have no hover: whatever passes mid-screen gets it instead. */
+[data-in-focus] .breathe img,
+[data-in-focus].breathe img {
+  scale: 1.035;
+}
+[data-in-focus] .rule-link-quiet {
+  background-size: 100% 1px;
+}
+@keyframes redraw {
+  0% {
+    background-size: 100% 1px;
+    background-position: 100% 100%;
+  }
+  45% {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+  46% {
+    background-size: 0 1px;
+    background-position: 0 100%;
+  }
+  100% {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+}
+
+/* Words that travel over a photograph carry their own shade with them. */
+.carried {
+  position: relative;
+}
+.carried::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -7rem -9rem;
+  background: radial-gradient(
+    closest-side,
+    rgb(27 46 39 / 0.82),
+    rgb(27 46 39 / 0.6) 45%,
+    transparent
+  );
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Text: a short rise, once. */
+  .reveal {
+    transition:
+      opacity 1.1s var(--ease-settle) var(--delay, 0s),
+      translate 1.3s var(--ease-settle) var(--delay, 0s);
+  }
+  .reveal[data-entrance="waiting"] {
+    opacity: 0;
+    translate: 0 1.75rem;
+    transition: none;
+  }
+
+  /*
+   * Photographs: light arriving between stone columns. Four shutters in the
+   * paper colour stand over the picture and narrow to nothing, so only
+   * transforms are animated.
+   */
+  .shutters {
+    position: absolute;
+    inset: -1px;
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    pointer-events: none;
+  }
+  .shutters > i {
+    background-color: var(--paper);
+    transform-origin: 100% 50%;
+    margin-right: -1px;
+    transition: transform 1.15s var(--ease-open)
+      calc(var(--delay, 0s) + var(--i) * 0.09s);
+  }
+  [data-entrance] > .shutters {
+    display: grid;
+  }
+  [data-entrance="waiting"] > .shutters > i {
+    transition: background-color 1.1s var(--ease-settle);
+  }
+  [data-entrance="seen"] > .shutters > i {
+    transform: scaleX(0);
+  }
+  [data-entrance] > .breathe img,
+  [data-entrance] > .drift img {
+    will-change: auto;
+  }
+
+  /* Depth: the picture drifts inside its frame as the page moves. */
+  @supports (animation-timeline: view()) {
+    .drift > * {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .expand {
+      animation: expand linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 48%;
+    }
+    .carried {
+      animation: carried linear both;
+      animation-timeline: view();
+    }
+    .sink {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(0, -5%, 0);
+    }
+    to {
+      transform: translate3d(0, 5%, 0);
+    }
+  }
+  @keyframes carried {
+    0% {
+      opacity: 0;
+    }
+    22%,
+    60% {
+      opacity: 1;
+    }
+    76%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes expand {
+    from {
+      clip-path: inset(12% 20% 12% 20%);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes sink {
+    to {
+      opacity: 0.25;
+      transform: translate3d(0, -12%, 0);
+    }
+  }
+
+  /* Hero: three things happen, in order. The picture settles, the lamps in
+     the building come on, and the words rise. */
+  .hero-settle {
+    animation: hero-settle 3.6s var(--ease-settle) both;
+  }
+  .hero-lamps {
+    animation: hero-lamps 4.5s ease-in-out 0.9s both;
+  }
+  .hero-line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.14em;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .hero-line > span {
+    display: block;
+    animation: hero-rise 1.5s var(--ease-settle) calc(0.15s + var(--i) * 0.13s)
+      both;
+  }
+  .hero-fade {
+    animation: hero-fade 1.4s ease-out 0.8s both;
+  }
+  .scroll-cue {
+    animation: scroll-cue 2.8s var(--ease-open) infinite;
+  }
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.07);
+    }
+  }
+  @keyframes hero-lamps {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translate3d(0, 108%, 0);
+    }
+  }
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes scroll-cue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: 50% 0;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: 50% 0;
+    }
+    51% {
+      transform: scaleY(1);
+      transform-origin: 50% 100%;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: 50% 100%;
+    }
+  }
+
+  /* The walking line on the plan. */
+  .walk {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 3.4s var(--ease-open) 0.3s;
+  }
+  [data-entrance="waiting"] .walk {
+    stroke-dashoffset: 1;
+  }
+
+  .menu[open] {
+    animation: menu-open 0.8s var(--ease-open);
+  }
+  .menu[open] .menu-item {
+    animation: menu-item 0.95s var(--ease-settle)
+      calc(0.28s + var(--i) * 0.055s) both;
+  }
+  .lightbox[open] {
+    animation: hero-fade 0.45s ease-out;
+  }
+  .lightbox-photo {
+    animation: lightbox-photo 0.7s var(--ease-settle);
+  }
+  @keyframes menu-open {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1.6rem, 0);
+    }
+  }
+  @keyframes lightbox-photo {
+    from {
+      opacity: 0;
+      transform: translate3d(calc(var(--from, 1) * 2.5rem), 0, 0);
+    }
+  }
+
+  details.faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.5s var(--ease-settle),
+      content-visibility 0.5s allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+  }
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ------------------------------------------------------ page transitions */
+
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: page-out 0.28s ease-in both;
+}
+::view-transition-new(.page) {
+  animation: page-in 0.6s var(--ease-settle) 0.14s both;
+}
+::view-transition-group(.morph) {
+  animation-duration: 0.75s;
+  animation-timing-function: var(--ease-open);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* The gallery strip hides its scrollbar; arrows and dragging replace it. */
+.strip {
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+dialog::backdrop {
+  background: transparent;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
